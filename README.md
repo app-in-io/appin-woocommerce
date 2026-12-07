@@ -73,11 +73,35 @@ Only `publish` products are indexed. Draft, pending, or private products are aut
 
 ### Local Development
 
-Override the API URL in `wp-config.php`:
+Override the API URL with the `appinio_api_url` filter (the plugin honours no constant):
 
 ```php
-define('APPINIO_API_URL', 'http://api.search.local/v1');
+add_filter('appinio_api_url', fn () => 'http://api.app-in.local/v1');
 ```
+
+The monorepo dev harness does this in a mu-plugin. To run the WooCommerce Marketplace
+edition from a checkout, add `add_filter('appinio_search_edition', fn () => 'woo');`.
+
+## Two builds
+
+One codebase ships as two zips. `src/Edition/` holds every difference.
+
+| | wordpress.org build | WooCommerce Marketplace build |
+|---|---|---|
+| Zip | `appinio-search.zip` (`release.yml`, wordpress.org SVN) | `appinio-search-woo.zip` (`.github/scripts/build-woo.sh`, release asset only) |
+| Edition | `wporg` | `woo` (the script rewrites the `boot()` call in the main file) |
+| Billing | Appinio dashboard (Stripe) | WooCommerce.com, from the plugin's billing panel (`Admin/WooBilling.php`) |
+| API calls | — | every request carries `X-Appinio-Distribution: woo-marketplace` |
+| Dashboard links | yes | none |
+| Translations | language packs from translate.wordpress.org | compiled `.mo` bundled in `languages/` |
+| Updates | wordpress.org | WooCommerce.com (`Update URI` header stops wordpress.org updates) |
+| Plugin name | full wordpress.org name | `Appinio Search` (no "WooCommerce": trademark rule) |
+| Extra files | `readme.txt` | short `readme.txt` (no dashboard links) + `changelog.txt` (generated from `CHANGELOG.md`; its top version must equal the header) |
+
+The wordpress.org build never contains `src/Edition/WooMarketplaceEdition.php` or
+`src/Admin/WooBilling.php` (`.distignore`, `.gitattributes`); CI proves the wordpress.org tree loads
+without them (`php .github/scripts/smoke-wporg.php <tree>`). Build the Woo zip locally with
+`bash .github/scripts/build-woo.sh` (needs `gettext` for `msgfmt`).
 
 ## Architecture
 
@@ -91,13 +115,15 @@ src/
   Sync/ProductSync.php    Real-time hooks + Action Scheduler debounce
   Sync/BulkSync.php       Background bulk sync/delete
   Admin/SettingsPage.php  WP admin settings + sync dashboard
+  Admin/WooBilling.php    Woo build only: plan + WooCommerce.com subscription panel
+  Edition/                wordpress.org vs WooCommerce Marketplace build
   Admin/ButtonSettings.php  AI search button settings (label, colours, icon)
   Frontend/SearchWidget.php   Search dropdown widget (<semantic-search>)
   Frontend/SearchButton.php   AI search button (<semantic-search-button>): shortcode + block
   Frontend/SearchResults.php  AI-powered /?s= results page
 ```
 
-Namespace: `AppinioIo`
+Namespace: `Appinio`
 
 ## License
 

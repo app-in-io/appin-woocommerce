@@ -32,6 +32,10 @@ jobs:
       - name: Static analysis
         run: composer analyse
 
+      # The WooCommerce.com QIT security test runs these sniffs (WordPress.Security + WordPress.DB).
+      - name: Security sniffs
+        run: composer lint:security
+
       - name: Run tests
         run: vendor/bin/phpunit
 
@@ -55,16 +59,57 @@ jobs:
           git archive HEAD | tar x --directory=dist/appinio-search
           find dist -type f | sort
 
+      # The Woo-only classes are not in this tree. Load it with its own autoloader and check
+      # that edition resolution does not reach for them (a fatal on every request if it did).
+      - name: Smoke-check the wordpress.org tree
+        run: php .github/scripts/smoke-wporg.php dist/appinio-search
+
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: ./dist/appinio-search
 
-  # Translations: `.po` (+ `.pot`) are source and committed; `.mo` are build artifacts compiled
-  # during release/deploy packaging (release.yml, deploy-wordpress-org.yml) and never committed.
-  # Bundled `.mo` ship as a fallback — community locales arrive via translate.wordpress.org
-  # language packs, which take priority since WP 4.6. This job keeps the source honest and the
-  # build reproducible.
+  # The WooCommerce Marketplace zip: built the same way the release builds it, then checked
+  # for the files and headers that make it the Woo build.
+  woo-build:
+    name: WooCommerce Marketplace build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
+
+      - name: Build the Woo zip
+        run: bash .github/scripts/build-woo.sh
+
+      - name: Check the Woo zip
+        run: |
+          unzip -q appinio-search-woo.zip -d woo-check
+          main=woo-check/appinio-search/appinio-search.php
+          grep -q "boot(__FILE__, 'woo')" "$main"
+          grep -Eq '^ \* Plugin Name: +Appinio Search$' "$main"
+          grep -Eq '^ \* Requires Plugins: +woocommerce$' "$main"
+          grep -Eq '^ \* Tested up to: +[0-9]' "$main"
+          grep -Eq '^ \* Update URI: +https://woocommerce\.com/$' "$main"
+          version="$(sed -nE 's/^ \* Version: +([0-9][^ ]*)$/\1/p' "$main")"
+          # No `! cmd` and no `a && b` checks here: `bash -e` ignores a failure in both, so
+          # such a check could never fail the step.
+          top="$(grep -m1 -E '^[0-9]{4}-[0-9]{2}-[0-9]{2} - version ' woo-check/appinio-search/changelog.txt)"
+          test -n "$version"
+          test "${top##* - version }" = "$version"
+          test -f woo-check/appinio-search/readme.txt
+          if grep -q "my\.app-in\.io" woo-check/appinio-search/readme.txt; then
+            echo "::error::the Woo readme.txt links to the Appinio dashboard"
+            exit 1
+          fi
+          ls woo-check/appinio-search/languages/*.mo
+
+  # Translations: `.po` (+ `.pot`) are source and committed; `.mo` are never committed. The
+  # wordpress.org build ships no `.mo` (language packs come from translate.wordpress.org); only
+  # the WooCommerce Marketplace build bundles them (.github/scripts/build-woo.sh). This job keeps
+  # the source honest and the build reproducible.
   i18n:
     name: Translations (PO valid, MO built, none committed)
     runs-on: ubuntu-latest

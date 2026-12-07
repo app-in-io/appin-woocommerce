@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
 # Single source of truth for the translation build. Compiles the committed
-# languages/*.po sources into <dest>/<base>.mo. Used by release.yml (into the
-# zip tree), deploy-wordpress-org.yml (into the SVN workspace) and test.yml
-# (into /tmp, as a build-smoke + validation). `.mo` are build artifacts and are
-# never committed — see .gitignore.
+# languages/*.po sources into <dest>/<base>.mo. Used by build-woo.sh (the
+# WooCommerce Marketplace zip, the only build that bundles `.mo`) and test.yml
+# (into /tmp, as a build-smoke + validation). The wordpress.org build ships no
+# `.mo`. `.mo` are build artifacts and are never committed — see .gitignore.
 #
 # Usage: compile-translations.sh <dest-dir>
 #
