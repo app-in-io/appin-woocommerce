@@ -25,7 +25,7 @@ WordPress/WooCommerce plugin that:
 2. Provides bulk sync and bulk delete via admin settings page
 3. Embeds the `<semantic-search>` Web Component from CDN for frontend search
    and the "AI search button" (`<semantic-search-button>`) as a block + shortcode, with admin settings (since 1.1.0)
-4. All API calls go through `Api/Client.php` with `X-API-Key` + `X-Platform: woocommerce` + `X-Site-Language` headers
+4. All API calls go through `Api/Client.php` with `X-API-Key` + `X-Platform: woocommerce` + `X-Site-Language` headers, plus `X-Appinio-Distribution: woo-marketplace` in the WooCommerce Marketplace build (see "Two builds")
 
 ## Structure
 
@@ -39,6 +39,8 @@ src/
   Sync/ProductSync.php          ← Real-time hooks + Action Scheduler debounce (5s)
   Sync/BulkSync.php             ← Background batch sync/delete (20/batch)
   Admin/SettingsPage.php        ← WP admin settings + sync dashboard
+  Admin/WooBilling.php          ← Woo build only: plan + WooCommerce.com subscription panel
+  Edition/                      ← Edition (interface), WpOrgEdition, WooMarketplaceEdition, Editions::resolve()
   Admin/ButtonSettings.php      ← "AI Search Button" settings: label (Polylang/WPML), colours, icon
   Frontend/SearchWidget.php     ← Enqueues search.js from CDN, renders <semantic-search>
   Frontend/SearchButton.php     ← <semantic-search-button>: shortcode + dynamic block, admin colours as inline CSS
@@ -89,11 +91,18 @@ vendor/bin/phpunit --filter=ClassName  # run specific test
 
 ## CI
 
-- **Test workflow**: PHP 8.2-8.4 matrix on PRs, plus WordPress Plugin Check and an i18n job
+- **Test workflow**: PHP 8.2-8.4 matrix on PRs (tests, phpstan, `composer lint:security`), plus
+  WordPress Plugin Check with the wordpress.org smoke check (`smoke-wporg.php`), the Woo build
+  job, and an i18n job
 - **A published GitHub Release fans out to TWO workflows**, both on `release: [published]`:
-  - `release.yml` — inject version → `git archive` zip → GitHub Release asset + R2 CDN
-    (`cdn.app-in.io/plugins/appinio-search.zip`) → Slack notify
-  - `deploy-wordpress-org.yml` — inject version → SVN publish to wordpress.org (`appinio-search`)
+  - `release.yml` — inject version → CHANGELOG gate → `git archive` zip → GitHub Release asset +
+    R2 CDN (`cdn.app-in.io/plugins/appinio-search.zip`) → Woo zip (release asset only; skipped
+    for pre-releases) → Slack notify
+  - `deploy-wordpress-org.yml` — inject version → CHANGELOG gate → SVN publish to wordpress.org
+    (`appinio-search`)
+- **CHANGELOG gate**: both workflows stop before anything ships unless `CHANGELOG.md` has a released
+  `## [X.Y.Z] - date` section for the tag (`woo-changelog.py CHANGELOG.md /dev/null X.Y.Z`). So move
+  `[Unreleased]` into the version section in the release PR, before tagging. Pre-releases skip it.
 - **Never re-cut a published tag — bump the patch instead.** 10up's `deploy.sh` early-exits **0** when
   `tags/$VERSION` already exists in SVN, and that check runs *before* the trunk rsync. So re-tagging
   a version that already shipped leaves wordpress.org serving the OLD bits while `release.yml`
@@ -120,31 +129,64 @@ This plugin is an API client for the Appinio API:
 - `DELETE /v1/index/products` — remove a product
 - `POST /v1/search/products` — results-page takeover (`searchProducts()`, short timeout, no retries)
 - `GET /v1/index/counts` — index reconciliation (`Api\Client::getCounts()`): live Qdrant counts + `pending` in-flight jobs + `reconciled` freshness flag + last index status. Consumed by `Sync\RemoteIndexState` (30s transient cache) to power the "Indexed in search" dashboard row + drift badge. Secret key only.
+- Woo build only (`Admin\WooBilling`, `WooMarketplaceEdition`): `POST /v1/woo/connected` (instead of `/v1/plugin/connected`), `GET /v1/woo/billing[?refresh=1]` (8 s; 20 s with refresh, no retry), `POST /v1/woo/subscribe {return_url}` (50 s, one attempt) → `confirmation_url` on woocommerce.com (409 `{code: contract_live|own_billing_source}`; `contract_live` also while the API holds the purchase lock; 422 foreign return_url), `POST /v1/woo/cancel` (35 s, one attempt). Every `/v1/woo/*` call carries `X-Appinio-Distribution: woo-marketplace` and `X-Platform: woocommerce`; the API refuses it otherwise.
 - API Key: `sk_live_...` format, stored in `wp_options` as `appinio_api_key`
 - Platform: `woocommerce` (selects `WooCommerceProductData` DTO on the API side)
 
 Field mapping is defined in `Mapper/ProductMapper.php` and must match the WooCommerce platform's expected fields in the API.
 
+## Two builds (wordpress.org + WooCommerce Marketplace)
+
+One codebase, two zips. Every difference lives in `src/Edition/`:
+
+- The main file calls `boot(__FILE__, 'wporg')`. `.github/scripts/build-woo.sh` rewrites it to
+  `'woo'`, renames the plugin to `Appinio Search` (WooCommerce trademark rules forbid "WooCommerce"
+  in a product name), adds `Tested up to` (from `readme.txt`) and
+  `Update URI: https://woocommerce.com/` after `Requires Plugins`, bundles compiled `.mo`, writes
+  `changelog.txt` (top version must equal the header `Version`, or the build fails), replaces
+  `readme.txt` with a short one without dashboard links (QIT Validation needs a readme), and zips
+  `appinio-search-woo.zip` (GitHub Release asset only — never R2, never wordpress.org; skipped
+  for pre-releases). `changelog.txt` lists releases from `FIRST_WOO_VERSION` in
+  `woo-changelog.py` on (the older wordpress.org history stays off WooCommerce.com). It edits
+  the header with `awk`, not `sed` (BSD sed on macOS writes a literal `n` for `\n`). No global
+  constant chooses the edition (wordpress.org review).
+- The Woo edition sends `X-Appinio-Distribution: woo-marketplace` on every request, signals
+  `/v1/woo/connected`, shows the WooCommerce.com billing panel (`Admin/WooBilling.php`), and
+  never links to my.app-in.io (WooCommerce.com forbids links to billing outside it).
+- `src/Edition/WooMarketplaceEdition.php` and `src/Admin/WooBilling.php` are export-ignored and
+  dist-ignored: the wordpress.org build must not ship billing code it cannot use. So no code that
+  ships in both builds may read a constant or a static of a Woo-only class (that loads the class →
+  fatal in the wordpress.org build); `::class` is safe. CI runs `.github/scripts/smoke-wporg.php`
+  on the `git archive` tree to prove it.
+- Both editions keep the folder and text domain `appinio-search`.
+
 ## Translations
 
-Community-driven via translate.wordpress.org — **we do NOT bundle compiled translations**:
+Community-driven via translate.wordpress.org — **the wordpress.org build does NOT bundle compiled
+translations** (the WooCommerce Marketplace build does, see "Two builds"):
 
-- **`.po` + `.pot` are source (committed); `.mo` are never shipped.** The WordPress.org reviewer
+- **`.po` + `.pot` are source (committed); the wordpress.org build ships no `.mo`.** The WordPress.org reviewer
   rejects bundled translation files (`.po`/`.mo`) — the directory generates and delivers them as
   language packs, so a plugin must not ship its own. The distributed zip (`release.yml`) and the
   WP.org SVN deploy (`deploy-wordpress-org.yml`) carry **only the `.pot` template**; `.po` are
   export-ignored (`/languages/*.po`) and `.mo` are both git-ignored and dist-ignored
-  (`/languages/*.mo` in `.gitattributes` + `.distignore`). No compile-and-bundle step runs in
-  either workflow.
+  (`/languages/*.mo` in `.gitattributes` + `.distignore`). Neither wordpress.org path compiles
+  anything. Only the WooCommerce Marketplace zip compiles and bundles `.mo` (`build-woo.sh`, run
+  by `release.yml`).
   - **Trade-off:** direct installs from the R2 CDN zip (not from the WP.org directory) get English
     only, since language packs auto-deliver **only** to installs from wordpress.org.
-- Text domain **must** equal the slug (`appinio-search`) so language packs resolve. No
-  `load_plugin_textdomain()` call — WordPress JIT-loads matching translations (compliant because
-  `Requires at least ≥ 4.6`).
+- Text domain **must** equal the slug (`appinio-search`) so language packs resolve. The
+  wordpress.org build has no `load_plugin_textdomain()` call — WordPress JIT-loads matching
+  translations (compliant because `Requires at least ≥ 4.6`). **Exception: the WooCommerce
+  Marketplace build** calls it (`WooMarketplaceEdition::loadTranslations()`) for its bundled
+  `.mo`, because WooCommerce.com serves no language packs.
 - CI (`i18n` job) validates `.po` (`msgfmt -c`), guards that no `.mo` is committed, and smoke-compiles
-  each `.po` (via `.github/scripts/compile-translations.sh` — **CI validation only**, no longer used
-  for packaging). When strings change: edit the `.po`; refresh the template with
-  `wp i18n make-pot . languages/appinio-search.pot`. For a **local** test build, compile with
+  each `.po` (via `.github/scripts/compile-translations.sh`, which `build-woo.sh` also uses to
+  package the Woo zip). When strings change: refresh the template with
+  `wp i18n make-pot . languages/appinio-search.pot --exclude=vendor,tests,build,.github` (run it on
+  the full checkout, so the Woo-only files are scanned too: both builds share one template), merge
+  it into each `.po` (`msgmerge --update --no-fuzzy-matching`) and translate the new entries.
+  No local wp-cli: `docker run --rm -v "$PWD":/app -w /app wordpress:cli wp i18n make-pot …`. For a **local** test build, compile with
   `msgfmt -o languages/<f>.mo languages/<f>.po` (the `.mo` stay untracked — do not commit them).
 - **Post-approval runbook** (submitting our locales to the community system — no CI/API path exists
   for this, it is manual): on translate.wordpress.org, open the plugin's translation project →

@@ -6,6 +6,7 @@ namespace Appinio\Tests\Admin;
 
 use Appinio\Admin\Registration;
 use Appinio\Admin\SettingsPage;
+use Appinio\Edition\WooMarketplaceEdition;
 use Appinio\Sync\IndexState;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
@@ -91,6 +92,20 @@ class SettingsPageTest extends TestCase
         $output = ob_get_clean();
 
         self::assertStringContainsString('href="https://my.app-in.io"', $output);
+    }
+
+    public function test_the_woo_build_shows_no_dashboard_link(): void
+    {
+        Functions\when('get_option')->justReturn('');
+        $page = new SettingsPage(edition: new WooMarketplaceEdition);
+
+        ob_start();
+        $page->renderApiKeyField();
+        $page->renderPublicKeyField();
+        $output = ob_get_clean();
+
+        self::assertStringNotContainsString('my.app-in.io', $output);
+        self::assertStringContainsString('Registering above fills it in for you.', $output);
     }
 
     public function test_registration_card_shown_when_no_api_key(): void

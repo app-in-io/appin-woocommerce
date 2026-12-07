@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Appinio\Api;
 
+use Appinio\Edition\Edition;
 use Appinio\I18n\LanguageResolver;
+use Appinio\Plugin;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -22,6 +24,7 @@ final class Client
 
     public function __construct(
         private LanguageResolver $lang = new LanguageResolver,
+        private ?Edition $edition = null,
     ) {
         $this->apiUrl = self::apiUrl();
         $this->apiKey = get_option('appinio_api_key', '');
@@ -160,7 +163,8 @@ final class Client
 
     /**
      * Tell the API the store just connected (the merchant saved their API key), so a
-     * dashboard-first account can claim the founding trial. Secret-key authenticated
+     * dashboard-first account can claim the founding trial (wordpress.org build) or the
+     * account is kept on WooCommerce.com billing (Woo Marketplace build). Secret-key authenticated
      * (the header is added by request() from the stored key). Best-effort control-plane
      * ping — no auto-retry (maxRetries=1): a failure must never disrupt saving the key.
      *
@@ -168,11 +172,52 @@ final class Client
      */
     public function pluginConnected(string $homeUrl): array
     {
-        return $this->request('POST', '/plugin/connected', [
+        return $this->request('POST', $this->edition()->connectedEndpoint(), [
             'home_url' => $homeUrl,
             'wp_version' => get_bloginfo('version'),
             'wc_version' => defined('WC_VERSION') ? WC_VERSION : null,
         ], 15, 1);
+    }
+
+    /**
+     * The account's plan and WooCommerce.com contract (Woo Marketplace build). With
+     * `$refresh` the API first re-reads the contract from WooCommerce.com. The settings page
+     * waits for this call, so there is no retry and the timeout is short (8 s). A refresh
+     * waits longer (20 s): the API's own read of WooCommerce.com may take up to 15 s, and a
+     * merchant who just paid must not see "Could not load your plan".
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function wooBilling(bool $refresh = false): array
+    {
+        return $this->request('GET', '/woo/billing' . ($refresh ? '?refresh=1' : ''), [], $refresh ? 20 : 8, 1);
+    }
+
+    /**
+     * Start a Pro purchase on WooCommerce.com. On success the body carries the
+     * `confirmation_url` where the merchant confirms and pays. One attempt only
+     * (maxRetries=1): a retry would start a second purchase. The timeout (50 s) outwaits
+     * the API, which may make three WooCommerce.com calls in a row (read the old pending
+     * purchase, cancel it, create the new one), each up to 15 s. A shorter timeout says
+     * "Could not reach WooCommerce.com" while the API still finishes the purchase.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function wooSubscribe(string $returnUrl): array
+    {
+        return $this->request('POST', '/woo/subscribe', ['return_url' => $returnUrl], 50, 1);
+    }
+
+    /**
+     * Cancel the WooCommerce.com subscription: no more renewals, Pro lasts until the
+     * paid term ends. One attempt only (maxRetries=1). The timeout (35 s) outwaits the
+     * API, which may make two WooCommerce.com calls in a row, each up to 15 s.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function wooCancel(): array
+    {
+        return $this->request('POST', '/woo/cancel', [], 35, 1);
     }
 
     /**
@@ -196,6 +241,7 @@ final class Client
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
             'X-Platform' => 'woocommerce',
+            ...$this->edition()->requestHeaders(),
         ];
 
         // Registration endpoints are keyless (a fresh install has no key yet). Omit the
@@ -266,5 +312,10 @@ final class Client
             'status' => $status,
             'body' => $decoded,
         ];
+    }
+
+    private function edition(): Edition
+    {
+        return $this->edition ?? Plugin::instance()->edition();
     }
 }

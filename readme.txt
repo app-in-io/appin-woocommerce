@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,6 +151,9 @@ This works on every page where the search widget loads (a Public Key is set).
 3. WooCommerce → Appinio Search → AI Search Button: label, button colour, text colour and icon for every AI search button.
 
 == Changelog ==
+
+= 1.2.0 =
+* Internal: the plugin can now also be built for the WooCommerce Marketplace. Nothing changes for installs from wordpress.org.
 
 = 1.1.0 =
 * New: AI search button. Add it with the "AI search button" block or the `[appinio_search_button]` shortcode. A click opens the AI search.

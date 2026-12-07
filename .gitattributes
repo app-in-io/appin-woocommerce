@@ -20,6 +20,11 @@
 /CHANGELOG.md     export-ignore
 /README.md        export-ignore
 /CLAUDE.md        export-ignore
+/.distignore-woo  export-ignore
+/phpcs.xml.dist   export-ignore
+# Woo Marketplace build only (.github/scripts/build-woo.sh): WooCommerce.com billing.
+/src/Edition/WooMarketplaceEdition.php export-ignore
+/src/Admin/WooBilling.php export-ignore
 
 # Treat as text
 *.php  text eol=lf

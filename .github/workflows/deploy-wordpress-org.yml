@@ -39,6 +39,12 @@ jobs:
           sed -i -E "s/(\* Version:\s+)[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?/\1${VERSION}/" appinio-search.php
           sed -i -E "s/(Stable tag:\s+)[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?/\1${VERSION}/" readme.txt
 
+      # Same gate as release.yml: no SVN deploy for a version CHANGELOG.md has not released.
+      # This workflow runs in parallel with release.yml, so release.yml's gate cannot stop it.
+      - name: Check CHANGELOG has this version
+        if: ${{ !github.event.release.prerelease }}
+        run: python3 .github/scripts/woo-changelog.py CHANGELOG.md /dev/null "${GITHUB_REF_NAME#v}"
+
       - name: Deploy to WordPress.org
         uses: 10up/action-wordpress-plugin-deploy@stable
         with:
