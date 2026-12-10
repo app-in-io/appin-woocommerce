@@ -11,7 +11,7 @@
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
         "laravel/pint": "^1.29",
         "mockery/mockery": "^1.6",
-        "php-stubs/woocommerce-stubs": "^10.9",
+        "php-stubs/woocommerce-stubs": "^11.2",
         "phpcompatibility/phpcompatibility-wp": "^2.1",
         "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^11.0",
