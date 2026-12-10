@@ -126,6 +126,12 @@ API branch `feature/plugin-self-serve-admin`).
 - **Dev dependency:** `szepeviktor/phpstan-wordpress` 2.0.3 → 2.0.5 (#48).
 - **Dev dependency:** `phpstan/phpstan` 2.2.5 → 2.4.0 (#49).
 - **Dev dependency:** `php-stubs/woocommerce-stubs` 10.9.2 → 11.3.1 (#51).
+- **Dev tools pinned to PHP 8.2.** `composer.json` sets `config.platform.php` to `8.2.0`, the
+  lowest PHP in the CI matrix. Composer and Dependabot no longer pick dev tools that need PHP 8.3+
+  (PHPUnit 12+, Pint 1.31+). The plugin itself still runs on PHP 8.1 (`Requires PHP: 8.1`).
+- **Dependabot groups updates.** One PR per ecosystem (Composer, GitHub Actions) with all
+  minor and patch updates. Major upgrades are not offered; each one is a manual migration in its
+  own PR. Same setup as the API repo.
 
 ### Removed
 
