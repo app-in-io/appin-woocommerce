@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Appinio\Admin;
 
 use Appinio\Api\Client;
+use Appinio\Plugin;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -211,10 +212,7 @@ class Registration
         $email = $user->user_email !== '' ? (string) $user->user_email : (string) get_option('admin_email', '');
         $name = (string) get_bloginfo('name');
 
-        printf(
-            '<p>%s</p>',
-            esc_html__('Create your free Appinio account right here — we\'ll email you a 6-digit code to confirm.', 'appinio-search')
-        );
+        printf('<p>%s</p>', esc_html(Plugin::instance()->edition()->registrationIntro()));
 
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
         wp_nonce_field('appinio_register_request_otp');

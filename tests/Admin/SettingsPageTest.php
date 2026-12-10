@@ -6,6 +6,7 @@ namespace Appinio\Tests\Admin;
 
 use Appinio\Admin\Registration;
 use Appinio\Admin\SettingsPage;
+use Appinio\Edition\WooMarketplaceEdition;
 use Appinio\Sync\IndexState;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
@@ -91,6 +92,20 @@ class SettingsPageTest extends TestCase
         $output = ob_get_clean();
 
         self::assertStringContainsString('href="https://my.app-in.io"', $output);
+    }
+
+    public function test_the_woo_build_shows_no_dashboard_link(): void
+    {
+        Functions\when('get_option')->justReturn('');
+        $page = new SettingsPage(edition: new WooMarketplaceEdition);
+
+        ob_start();
+        $page->renderApiKeyField();
+        $page->renderPublicKeyField();
+        $output = ob_get_clean();
+
+        self::assertStringNotContainsString('my.app-in.io', $output);
+        self::assertStringContainsString('Registering above fills it in for you.', $output);
     }
 
     public function test_registration_card_shown_when_no_api_key(): void
@@ -274,6 +289,23 @@ class SettingsPageTest extends TestCase
         self::assertStringContainsString('value="auto"', $output);
         // The stored value is preselected.
         self::assertStringContainsString('value="dark" selected', $output);
+    }
+
+    /**
+     * options.php saves an option group only for the capability that the filter
+     * option_page_capability_{group} returns, manage_options by default. The page is shown to
+     * manage_woocommerce, so without the filter a Shop Manager sees the form and gets a 403
+     * on save.
+     */
+    public function test_saving_the_settings_needs_the_same_capability_as_the_page(): void
+    {
+        Functions\when('plugin_basename')->returnArg();
+
+        $page = new SettingsPage;
+        $page->register();
+
+        self::assertNotFalse(has_filter('option_page_capability_appinio_search', [$page, 'settingsCapability']));
+        self::assertSame('manage_woocommerce', $page->settingsCapability());
     }
 
     public function test_action_links_prepend_settings_shortcut(): void

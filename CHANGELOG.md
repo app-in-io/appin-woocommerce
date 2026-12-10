@@ -6,6 +6,170 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`Tested up to` bumped to WordPress 7.2.** WordPress 7.2 is out, and Plugin Check fails
+  `outdated_tested_upto_header` on 7.1. Plugin Check runs the plugin on 7.2 in CI. No code changes.
+- **Dev dependency:** `szepeviktor/phpstan-wordpress` 2.0.3 → 2.0.5 (#48).
+- **Dev dependency:** `phpstan/phpstan` 2.2.5 → 2.4.0 (#49).
+- **Dev dependency:** `php-stubs/woocommerce-stubs` 10.9.2 → 11.3.1 (#51).
+
+## [1.2.0] - 2026-12-07
+
+Spec: `knowledge/specs/2026-11-27-woo-marketplace-design.md` in the API repo (app-in-io/api#467).
+Needs the API's `/v1/woo/*` endpoints (same feature, API branch `feature/woo-marketplace`).
+
+### Added
+
+- **WooCommerce Marketplace build (`appinio-search-woo.zip`).** One codebase, two editions
+  (`src/Edition/`): `wporg` (unchanged) and `woo`. The main file boots `wporg`;
+  `.github/scripts/build-woo.sh` writes `woo` into the Woo zip. The Woo edition sends
+  `X-Appinio-Distribution: woo-marketplace` on every API request, signals
+  `POST /v1/woo/connected` instead of `/v1/plugin/connected`, and shows no link to the
+  Appinio dashboard. The filter `appinio_search_edition` switches the edition in a dev
+  checkout; the wordpress.org zip does not contain the Woo edition, so it cannot switch.
+- **Billing panel in the Woo edition** (`Admin\WooBilling`): the plan, a running trial
+  ("Trial ends <date>"), the WooCommerce.com subscription (next payment, payment retry, end of
+  a canceled term), "Upgrade to Pro" ($49 a month, billed by WooCommerce.com; no price line
+  when the API sends none) and "Cancel subscription". Upgrade asks the API for a
+  woocommerce.com payment page, allows only that checked host as a redirect target for that
+  one request, and redirects only to `https://woocommerce.com` or a subdomain. The button
+  locks after the first click, so a double click cannot start two purchases. Back from the
+  payment page, the panel re-reads the contract (20 s timeout; 8 s otherwise) and says
+  "Payment pending" until it has an outcome. While the payment is pending, the panel hides
+  "Upgrade to Pro": a second purchase would make the API cancel the pending one. The open
+  checkout expires after 15 minutes, so an abandoned checkout does not hide the button for
+  long. A 409 `contract_live` says that Pro is already active or a purchase is in progress
+  (the API also sends it while it holds the purchase lock). The open checkout and the one-time notices live
+  in per-user transients, not in the URL, so a reload or a settings save repeats neither. A
+  refusal without an API code says "contact support"; only a network error, 429 or 5xx says
+  "try again".
+- `Api\Client`: `wooBilling()`, `wooSubscribe()`, `wooCancel()`. Subscribe waits 50 s and cancel
+  35 s, one attempt each: the API may make up to three (subscribe) or two (cancel)
+  WooCommerce.com calls of up to 15 s each, and a retry would repeat the purchase.
+- The Woo zip (`build-woo.sh`), for WooCommerce.com submission:
+  - plugin name `Appinio Search` (WooCommerce trademark rules forbid "WooCommerce" in a product
+    name; the wordpress.org name is unchanged), `Tested up to`, and
+    `Update URI: https://woocommerce.com/`, so wordpress.org never offers its release as an
+    update over the Woo build. The header is edited with `awk` and each line is checked;
+  - compiled `.mo` files, which the Woo edition loads (WooCommerce.com serves no language packs);
+  - a short `readme.txt` without dashboard links (QIT Validation needs one) and a
+    `changelog.txt` generated from this file: releases from 1.2.0 on, one WooCommerce.com change
+    type per line, markdown removed. The build fails when its top version differs from the
+    header `Version`.
+- `release.yml` attaches the Woo zip to the GitHub Release (not to R2, not to wordpress.org),
+  after the R2 upload, so a failed Woo build never holds back the wordpress.org zip. Pre-releases
+  skip the Woo build.
+- Release gate: `release.yml` and `deploy-wordpress-org.yml` stop before anything ships when
+  `CHANGELOG.md` has no released section for the tag's version.
+- CI: `composer lint:security` (PHPCS with WordPress.Security + WordPress.DB, the set the
+  WooCommerce.com QIT security test runs, and PHPCompatibilityWP for PHP 8.1+); a job that builds
+  and checks the Woo zip; `.github/scripts/smoke-wporg.php`, which loads the wordpress.org
+  `git archive` tree with the plugin's autoloader and checks that it never needs a Woo-only
+  class. New dev dependencies: `wp-coding-standards/wpcs`,
+  `phpcompatibility/phpcompatibility-wp`, `dealerdirect/phpcodesniffer-composer-installer`.
+- Translations (de_DE, en_US, et, nl_NL, uk) of the billing panel, the Woo registration intro and
+  the two "Registering above fills it in for you." field descriptions; `languages/appinio-search.pot`
+  regenerated.
+
+### Changed
+
+- Both builds declare compatibility with the block-based Cart and Checkout
+  (`cart_checkout_blocks`). The plugin never touches the cart or the checkout.
+- `Plugin::boot()` takes the edition name; `Plugin::edition()` returns the running edition.
+
+### Fixed
+
+- README: the local API URL override is the `appinio_api_url` filter (the removed
+  `APPINIO_API_URL` constant was still documented); namespace is `Appinio`.
+
+## [1.1.0] - 2026-11-24
+
+Spec: `knowledge/specs/2026-11-24-search-button-wordpress-design.md` in the API repo.
+Needs search widget v0.14.0 (released 2026-11-24) for the text colour and the icon.
+
+### Added
+
+- **AI search button: the block `appinio-search/search-button` and the shortcode
+  `[appinio_search_button]`.** Both render `<semantic-search-button>` from `search.js`
+  (widget v0.13.0+). A click dispatches `appin-search:open`, and the `<semantic-search>`
+  modal opens. The shortcode takes `label` and `variant` (`icon-text` or `icon`; any other
+  value is dropped). The block has the same two attributes. It is a dynamic block: PHP
+  renders it (`SearchButton::renderBlock()`), inside the block wrapper, and it saves no
+  markup. Its editor script `blocks/search-button/index.js` is plain JS on the `wp.*`
+  globals, with no build step. The editor shows a static preview with the admin settings,
+  and a notice when the public key is not set. Without a public key, the block and the
+  shortcode render nothing, because `search.js` is not loaded then.
+- **Settings section "AI Search Button"** (`Admin\ButtonSettings`), on the same settings
+  page and in the same option group:
+  - `appinio_button_label`: text on every button that has no own label. Empty → no
+    `label` attribute, so the widget shows "AI search" in the visitor's language.
+    Translatable: Polylang through `pll_register_string()` + `pll__()`, WPML through the
+    new `wpml-config.xml` `<admin-texts>`. `TranslatableOptionsTest` checks that both list
+    the same options (the appin-chat pattern).
+  - `appinio_button_color` and `appinio_button_text_color`: WordPress colour pickers,
+    clearable, `sanitize_hex_color`. When set, the front end prints one inline rule
+    `semantic-search-button{--appin-primary:…;--appin-on-primary:…}`. Only the button
+    changes; the search modal keeps its colours. `--appin-on-primary` needs widget v0.14.0.
+  - `appinio_button_icon`: an image attachment ID from the media library. The button gets
+    `<img slot="icon" …>`, which replaces the sparkle (widget v0.14.0; an older widget
+    ignores the slot). A deleted attachment falls back to the sparkle.
+- `readme.txt` FAQ: the button, its settings, `::part(button)` for theme CSS, and the
+  `appin-search:open` event for theme code.
+
+### Changed
+
+- **`Requires at least` is now WordPress 6.3** (was 6.0). The block uses `apiVersion` 3,
+  which came in WordPress 6.3. `apiVersion` 2 would give a console warning from WordPress
+  6.9, whose `block.json` schema allows only 3.
+- `SearchWidget::searchKey()` is now public and static (was the private `getSearchKey()`),
+  so the button uses the same public-key check as the widget.
+- `languages/appinio-search.pot` is regenerated with `wp i18n make-pot` (103 strings; the old
+  template had 31 and missed strings added since July). The 5 `.po` files are merged with
+  it. The new button strings are translated (de_DE, en_US, et, nl_NL, uk); the 48 older
+  strings that the catalogues never had stay untranslated.
+- `uninstall.php` deletes the four new options.
+
+### Fixed
+
+- **A Shop Manager can now save the settings.** The page is shown to `manage_woocommerce`,
+  but `options.php` saves the `appinio_search` option group only for the capability that the
+  filter `option_page_capability_appinio_search` returns, `manage_options` by default. A
+  Shop Manager has `manage_woocommerce` and not `manage_options`, so they saw the form and
+  got "Sorry, you are not allowed to manage options for this site" on save. `SettingsPage`
+  now adds that filter. The menu, the page check and the filter use one constant
+  (`SettingsPage::CAPABILITY`). Found in the 1.1.0 code review; the bug is older.
+
+## [1.0.0] - 2026-11-11
+
+### Changed
+
+- **First stable release: the plugin leaves the public beta.** `readme.txt` drops the "Public beta"
+  notice and keeps the link for bug reports and ideas.
+
+### Added
+
+- **The plugin now sends the site language to the API
+  ([app-in-io/api#424](https://github.com/app-in-io/api/issues/424)).** Every API request carries the
+  header `X-Site-Language` with the primary subtag of the store's default language: `nl_BE` → `nl`,
+  `de_DE_formal` → `de`. With Polylang or WPML active, the value is that plugin's default language,
+  because both can filter the WordPress locale to the language of the current request. Otherwise it
+  is the WordPress Site Language (`get_locale()`). The plugin leaves the header out when the value
+  is empty or invalid. The API stores it once as the site's default language, only when that is
+  empty, and an admin can correct it there. Before this, the API guessed the language of each
+  product on a single-language store. On code-like titles (for example `BR0003`) that guess is
+  noise: a Dutch store got 1 660 products tagged `de`. New public `LanguageResolver::siteLanguage()`.
+  Product `lang` still comes only from Polylang or WPML.
+- `readme.txt` "External services" now lists the product language and the site language.
+
+## [0.9.2] - 2026-11-09
+
+### Changed
+
+- **`Tested up to` bumped to WordPress 7.1.** WordPress 7.1 is out, and Plugin Check fails
+  `outdated_tested_upto_header` on 7.0. With an outdated value the plugin does not show up in
+  wordpress.org searches. Plugin Check runs the plugin on 7.1 in CI. No code changes.
+
 ## [0.9.1] - 2026-08-03
 
 ### Added

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Appinio\Admin;
 
+use Appinio\Edition\Edition;
 use Appinio\Plugin;
 use Appinio\Sync\IndexState;
 use Appinio\Sync\RemoteIndexState;
@@ -14,11 +15,23 @@ if (! defined('ABSPATH')) {
 
 final class SettingsPage
 {
+    /**
+     * Who may open the settings page and save it. One value for the menu, the page check
+     * and options.php, so a Shop Manager who sees the form can also save it.
+     */
+    private const CAPABILITY = 'manage_woocommerce';
+
     public function __construct(
         private IndexState $indexState = new IndexState,
         private Registration $registration = new Registration,
         private ?RemoteIndexState $remoteIndexState = null,
+        private ?Edition $edition = null,
     ) {}
+
+    private function edition(): Edition
+    {
+        return $this->edition ?? Plugin::instance()->edition();
+    }
 
     /**
      * Lazily resolve the remote index state. Deferred (not a constructor default) so that
@@ -36,8 +49,18 @@ final class SettingsPage
         add_action('admin_menu', [$this, 'addMenu']);
         add_action('admin_init', [$this, 'registerSettings']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueScripts']);
+        add_filter('option_page_capability_appinio_search', [$this, 'settingsCapability']);
         add_filter('plugin_action_links_' . Plugin::instance()->basename(), [$this, 'addActionLinks']);
         $this->registration->register();
+    }
+
+    /**
+     * Capability options.php requires to save the `appinio_search` option group. WordPress
+     * defaults it to manage_options, which a Shop Manager does not have.
+     */
+    public function settingsCapability(): string
+    {
+        return self::CAPABILITY;
     }
 
     /**
@@ -173,7 +196,7 @@ final class SettingsPage
             'woocommerce',
             __('Appinio Search', 'appinio-search'),
             __('Appinio Search', 'appinio-search'),
-            'manage_woocommerce',
+            self::CAPABILITY,
             'appinio-search',
             [$this, 'render'],
         );
@@ -305,13 +328,16 @@ final class SettingsPage
             '<input type="password" name="appinio_api_key" value="%s" class="regular-text" placeholder="sk_live_..." />',
             esc_attr($value)
         );
+        $dashboardLink = $this->dashboardLink();
         printf(
             '<p class="description">%s</p>',
-            wp_kses_post(\sprintf(
-                /* translators: %s: link to the Appinio dashboard */
-                esc_html__('Your Appinio API key. Found in the %s under Sites > API Keys.', 'appinio-search'),
-                $this->dashboardLink()
-            ))
+            $dashboardLink === null
+                ? esc_html__('Your Appinio API key. Registering above fills it in for you.', 'appinio-search')
+                : wp_kses_post(\sprintf(
+                    /* translators: %s: link to the Appinio dashboard */
+                    esc_html__('Your Appinio API key. Found in the %s under Sites > API Keys.', 'appinio-search'),
+                    $dashboardLink
+                ))
         );
     }
 
@@ -332,13 +358,16 @@ final class SettingsPage
             '<input type="text" name="appinio_public_key" value="%s" class="regular-text" placeholder="pk_live_..." />',
             esc_attr($value)
         );
+        $dashboardLink = $this->dashboardLink();
         printf(
             '<p class="description">%s</p>',
-            wp_kses_post(\sprintf(
-                /* translators: %s: link to the Appinio dashboard */
-                esc_html__('Public key for the search widget. Safe to expose in browser. Found in the %s under Sites > API Keys.', 'appinio-search'),
-                $this->dashboardLink()
-            ))
+            $dashboardLink === null
+                ? esc_html__('Public key for the search widget. Safe to expose in browser. Registering above fills it in for you.', 'appinio-search')
+                : wp_kses_post(\sprintf(
+                    /* translators: %s: link to the Appinio dashboard */
+                    esc_html__('Public key for the search widget. Safe to expose in browser. Found in the %s under Sites > API Keys.', 'appinio-search'),
+                    $dashboardLink
+                ))
         );
     }
 
@@ -392,7 +421,7 @@ final class SettingsPage
 
     public function render(): void
     {
-        if (! current_user_can('manage_woocommerce')) {
+        if (! current_user_can(self::CAPABILITY)) {
             return;
         }
 
@@ -414,6 +443,11 @@ final class SettingsPage
                 . '</p></div>';
         }
 
+        // Billing (Woo Marketplace build only), once the store is connected.
+        if (get_option('appinio_api_key', '') !== '') {
+            $this->edition()->renderBillingPanel();
+        }
+
         // Sync section
         $this->renderSyncSection();
 
@@ -428,11 +462,18 @@ final class SettingsPage
     }
 
     /**
-     * Anchor tag linking to the Appinio dashboard, reused across field descriptions.
+     * Anchor tag linking to the Appinio dashboard, reused across field descriptions. Null
+     * in the Woo Marketplace build, which must not link outside WordPress.
      */
-    private function dashboardLink(): string
+    private function dashboardLink(): ?string
     {
-        return '<a href="' . esc_url('https://my.app-in.io') . '" target="_blank" rel="noopener">'
+        $url = $this->edition()->dashboardUrl();
+
+        if ($url === null) {
+            return null;
+        }
+
+        return '<a href="' . esc_url($url) . '" target="_blank" rel="noopener">'
             . esc_html__('Appinio dashboard', 'appinio-search') . '</a>';
     }
 

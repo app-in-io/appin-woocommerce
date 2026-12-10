@@ -1,0 +1,34 @@
+# Files excluded from the WooCommerce Marketplace build (.github/scripts/build-woo.sh,
+# rsync --exclude-from). Same as .distignore, except that the Woo-only classes stay in
+# and the wordpress.org-only files go out.
+/.git
+/.github
+/.wordpress-org
+/.claude
+/tests
+/vendor
+/phpstan
+/build
+/appinio-search.zip
+/appinio-search-woo.zip
+/languages/*.po
+/languages/*.mo
+/.gitattributes
+/.gitignore
+/.distignore
+/.distignore-woo
+/.phase1
+/.phpunit.cache
+/composer.json
+/composer.lock
+/phpunit.xml
+/phpstan.neon
+/phpcs.xml.dist
+/pint.json
+/CHANGELOG.md
+/README.md
+/CLAUDE.md
+/set-secrets.sh
+.DS_Store
+
+

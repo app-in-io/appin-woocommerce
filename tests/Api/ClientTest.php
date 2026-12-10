@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Appinio\Tests\Api;
 
 use Appinio\Api\Client;
+use Appinio\Edition\WooMarketplaceEdition;
+use Appinio\Edition\WpOrgEdition;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ClientTest extends TestCase
@@ -16,6 +19,8 @@ class ClientTest extends TestCase
     {
         parent::setUp();
         Monkey\setUp();
+        // Client::request() reads the site language for the X-Site-Language header.
+        Functions\when('get_locale')->justReturn('en_US');
 
         // API key read by the Client constructor.
         Functions\when('get_option')->justReturn('sk_test_key');
@@ -87,6 +92,102 @@ class ClientTest extends TestCase
             ['ok' => true, 'status' => 202, 'body' => ['status' => 'queued']],
             $result
         );
+    }
+
+    public function test_request_sends_site_language_header(): void
+    {
+        Functions\when('get_locale')->justReturn('nl_BE');
+        Functions\expect('wp_remote_request')
+            ->once()
+            ->with(Mockery::any(), Mockery::on(function (array $args): bool {
+                self::assertSame('nl', $args['headers']['X-Site-Language']);
+
+                return true;
+            }))
+            ->andReturn('RESP');
+
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(202);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        (new Client)->indexProduct(['id' => '1']);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function unusableLocaleProvider(): array
+    {
+        return [
+            'empty' => [''],
+            'invalid' => ['_'],
+        ];
+    }
+
+    #[DataProvider('unusableLocaleProvider')]
+    public function test_request_omits_site_language_header_without_usable_locale(string $locale): void
+    {
+        Functions\when('get_locale')->justReturn($locale);
+        Functions\expect('wp_remote_request')
+            ->once()
+            ->with(Mockery::any(), Mockery::on(function (array $args): bool {
+                self::assertArrayNotHasKey('X-Site-Language', $args['headers']);
+
+                return true;
+            }))
+            ->andReturn('RESP');
+
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(202);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        (new Client)->indexProduct(['id' => '1']);
+    }
+
+    public function test_the_wporg_build_sends_no_distribution_header(): void
+    {
+        $headers = null;
+        Functions\when('wp_remote_request')->alias(static function (string $url, array $args) use (&$headers) {
+            $headers = $args['headers'];
+
+            return 'RESP';
+        });
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(202);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        (new Client(edition: new WpOrgEdition))->indexProduct(['id' => '1']);
+
+        self::assertIsArray($headers);
+        self::assertArrayNotHasKey('X-Appinio-Distribution', $headers);
+    }
+
+    public function test_the_woo_build_marks_every_request_and_calls_the_woo_endpoints(): void
+    {
+        $calls = [];
+        Functions\when('wp_remote_request')->alias(static function (string $url, array $args) use (&$calls) {
+            $calls[] = [$args['method'], $url, $args['headers']['X-Appinio-Distribution'] ?? null, $args['body'] ?? null];
+
+            return 'RESP';
+        });
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{"confirmation_url":"https://woocommerce.com/x"}');
+        Functions\when('get_bloginfo')->justReturn('6.5');
+
+        $client = new Client(edition: new WooMarketplaceEdition);
+        $client->pluginConnected('https://shop.test');
+        $client->wooBilling(true);
+        $client->wooSubscribe('https://shop.test/wp-admin/admin.php?page=appinio-search');
+        $client->wooCancel();
+
+        self::assertSame('POST', $calls[0][0]);
+        self::assertSame('https://api.app-in.io/v1/woo/connected', $calls[0][1]);
+        self::assertSame(['GET', 'https://api.app-in.io/v1/woo/billing?refresh=1', 'woo-marketplace', null], $calls[1]);
+        self::assertSame('https://api.app-in.io/v1/woo/subscribe', $calls[2][1]);
+        self::assertSame(['return_url' => 'https://shop.test/wp-admin/admin.php?page=appinio-search'], json_decode((string) $calls[2][3], true));
+        self::assertSame('https://api.app-in.io/v1/woo/cancel', $calls[3][1]);
+        self::assertSame(['woo-marketplace'], array_values(array_unique(array_column($calls, 2))));
     }
 
     public function test_index_product_batch_targets_batch_endpoint(): void

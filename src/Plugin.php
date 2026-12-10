@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace Appinio;
 
+use Appinio\Admin\ButtonSettings;
 use Appinio\Admin\SettingsPage;
 use Appinio\Api\ConnectionSignal;
+use Appinio\Edition\Edition;
+use Appinio\Edition\Editions;
+use Appinio\Edition\WpOrgEdition;
+use Appinio\Frontend\SearchButton;
 use Appinio\Frontend\SearchResults;
 use Appinio\Frontend\SearchWidget;
 use Appinio\Sync\BulkSync;
@@ -21,6 +26,8 @@ final class Plugin
 
     private string $file = '';
 
+    private ?Edition $edition = null;
+
     private function __construct() {}
 
     public static function instance(): self
@@ -28,14 +35,22 @@ final class Plugin
         return self::$instance ??= new self;
     }
 
-    public function boot(string $file): void
+    /**
+     * @param  string  $edition  `wporg`, or `woo` in the WooCommerce Marketplace build
+     *                           (the release script rewrites the main file's call).
+     */
+    public function boot(string $file, string $edition = WpOrgEdition::NAME): void
     {
         $this->file = $file;
+        $this->edition = Editions::resolve($edition);
+        $this->edition->register();
 
         $apiKey = get_option('appinio_api_key', '');
 
         (new SettingsPage)->register();
+        (new ButtonSettings($file))->register();
         (new SearchWidget)->register();
+        (new SearchButton($file))->register();
 
         // Registered before the no-key early return: its whole job is to fire when the
         // key is saved for the first time, i.e. exactly when $apiKey is still empty here.
@@ -48,6 +63,14 @@ final class Plugin
         (new ProductSync)->register();
         (new BulkSync)->register();
         (new SearchResults)->register();
+    }
+
+    /**
+     * The build this install runs. The wordpress.org edition until boot() picks one.
+     */
+    public function edition(): Edition
+    {
+        return $this->edition ??= new WpOrgEdition;
     }
 
     /**
