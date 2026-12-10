@@ -45,6 +45,16 @@ jobs:
         if: ${{ !github.event.release.prerelease }}
         run: python3 .github/scripts/woo-changelog.py CHANGELOG.md /dev/null "${GITHUB_REF_NAME#v}"
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # admin/build is not in git: build it here. The 10up action rsyncs the working tree
+      # with .distignore, so admin/build goes to SVN and admin/src and the toolchain do not.
+      - name: Build the admin app
+        run: bash .github/scripts/build-admin.sh
+
       - name: Deploy to WordPress.org
         uses: 10up/action-wordpress-plugin-deploy@stable
         with:

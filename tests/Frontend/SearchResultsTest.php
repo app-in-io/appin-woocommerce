@@ -25,6 +25,7 @@ class SearchResultsTest extends TestCase
         Functions\when('get_locale')->justReturn('en_US');
 
         Functions\when('wp_json_encode')->alias(static fn ($data) => json_encode($data));
+        Functions\when('rest_sanitize_boolean')->alias(static fn ($value) => \is_string($value) ? ! \in_array(strtolower($value), ['false', '0', ''], true) : (bool) $value);
         // Default: all context guards pass.
         Functions\when('is_admin')->justReturn(false);
         Functions\when('wp_doing_ajax')->justReturn(false);
@@ -69,6 +70,7 @@ class SearchResultsTest extends TestCase
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(false);
         $query->allows('is_search')->andReturn(true);
+        $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn('');
         $query->shouldNotReceive('set');
 
         (new SearchResults)->takeover($query);
@@ -91,6 +93,7 @@ class SearchResultsTest extends TestCase
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
         $query->allows('is_search')->andReturn(true);
+        $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn('');
         $query->shouldNotReceive('set');
 
         (new SearchResults)->takeover($query);
@@ -103,9 +106,49 @@ class SearchResultsTest extends TestCase
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
         $query->allows('is_search')->andReturn(true);
+        $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn('');
         $query->shouldNotReceive('set');
 
         (new SearchResults)->takeover($query);
+    }
+
+    public function test_show_all_link_follows_its_own_choice_not_the_search_form_choice(): void
+    {
+        // Search form: standard results. Show all results: AI results.
+        Functions\when('get_option')->alias(static fn (string $key, mixed $default = false): mixed => match ($key) {
+            'appinio_results_page' => '0',
+            'appinio_show_all' => 'ai',
+            'appinio_api_key' => 'sk_test',
+            default => $default,
+        });
+        $this->stubSearchResponse('{"results":[{"id":"5"}]}');
+
+        $query = $this->passingQuery('jacket', fromWidget: true);
+        $query->expects('set')->with('appinio_ai_used', true);
+        $query->allows('set');
+
+        $this->searchResultsWithNative([])->takeover($query);
+    }
+
+    public function test_show_all_link_shows_standard_results_when_the_owner_chose_them(): void
+    {
+        // Search form: AI results. Show all results: standard results.
+        Functions\when('get_option')->alias(static fn (string $key, mixed $default = false): mixed => match ($key) {
+            'appinio_results_page' => '1',
+            'appinio_show_all' => 'standard',
+            'appinio_api_key' => 'sk_test',
+            default => $default,
+        });
+
+        $query = $this->passingQuery('jacket', fromWidget: true);
+        $query->shouldNotReceive('set');
+
+        (new SearchResults)->takeover($query);
+    }
+
+    public function test_registers_the_show_all_query_var(): void
+    {
+        self::assertContains(SearchResults::FROM_WIDGET, (new SearchResults)->queryVars(['s']));
     }
 
     public function test_skips_when_no_api_key(): void
@@ -115,6 +158,7 @@ class SearchResultsTest extends TestCase
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
         $query->allows('is_search')->andReturn(true);
+        $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn('');
         $query->shouldNotReceive('set');
 
         (new SearchResults)->takeover($query);
@@ -187,6 +231,7 @@ class SearchResultsTest extends TestCase
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
         $query->allows('is_search')->andReturn(true);
+        $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn('');
         $query->allows('get')->with('s')->andReturn('jacket');
         $query->allows('get')->with('post_type')->andReturn('');
         $query->allows('get')->with('product_cat')->andReturn('jackets');
@@ -236,11 +281,12 @@ class SearchResultsTest extends TestCase
     /**
      * A WP_Query mock that clears every context guard, with the given search term.
      */
-    private function passingQuery(string $term): Mockery\MockInterface
+    private function passingQuery(string $term, bool $fromWidget = false): Mockery\MockInterface
     {
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
         $query->allows('is_search')->andReturn(true);
+        $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn($fromWidget ? '1' : '');
         $query->allows('get')->with('s')->andReturn($term);
         // Generic (non-product) context.
         $query->allows('get')->with('post_type')->andReturn('');

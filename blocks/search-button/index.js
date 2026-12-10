@@ -84,6 +84,10 @@
 							__nextHasNoMarginBottom: true,
 							__next40pxDefaultSize: true,
 							label: __( 'Style', 'appinio-search' ),
+							help: __(
+								'Icon only: a small button with the icon. Visitors see the label when they point at it, and screen readers read it.',
+								'appinio-search'
+							),
 							value: attributes.variant,
 							options: [
 								{ label: __( 'Icon and text', 'appinio-search' ), value: 'icon-text' },

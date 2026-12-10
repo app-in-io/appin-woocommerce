@@ -35,29 +35,40 @@ WordPress/WooCommerce plugin that:
 appinio-search.php                ← Bootstrap: constants, WC check, Plugin::boot()
 autoload.php                    ← Manual PSR-4 autoloader (no Composer in prod)
 src/
-  Plugin.php                    ← Singleton, boot: settings + widget + sync + results page
-  Api/Client.php                ← HTTP client (wp_remote_request); index/delete + searchProducts()
+  Plugin.php                    ← Singleton, boot: REST routes, settings page, widget, sync, results page, quota notice
+  Api/Client.php                ← HTTP client (wp_remote_request); index/delete, searchProducts(), plugin* account calls
   Mapper/ProductMapper.php      ← WC_Product → API payload (17+ fields)
   Sync/ProductSync.php          ← Real-time hooks + Action Scheduler debounce (5s)
-  Sync/BulkSync.php             ← Background batch sync/delete (20/batch)
-  Admin/SettingsPage.php        ← WP admin settings + sync dashboard
-  Admin/WooBilling.php          ← Woo build only: plan + WooCommerce.com subscription panel
+  Sync/BulkSync.php             ← Background batch sync/delete (20/batch); a sync ends by removing products sent earlier that are no longer published; start() from the REST route
+  Sync/SyncStatus.php           ← Counts + drift for GET /status
+  Account/Connection.php        ← The keys + appinio_onboarding_pending; save()/clear() flush the caches
+  Account/AccountCache.php      ← GET /v1/plugin/account, cached 1 h (transient appinio_account); store country
+  Billing/BillingUpstream.php   ← Interface: state / checkout / portal / cancel
+  Billing/StripeBilling.php     ← wordpress.org build only: Stripe Checkout + portal (host-checked hand-off)
+  Admin/WooBilling.php          ← Woo build only: WooCommerce.com subscription (BillingUpstream, no HTML)
+  Admin/SettingsPage.php        ← Menu + mounts the React app (admin/build) + boot data
+  Admin/QuotaNotice.php         ← Admin notice at 80% / 100% of an allowance (reads the cache only)
+  Rest/                         ← appinio/v1 routes for the app: Connect, Disconnect, Sync, Account, Billing, Settings, Llm
+  Settings/WidgetSettings.php   ← The widget + button options: defaults, sanitizers, save
   Edition/                      ← Edition (interface), WpOrgEdition, WooMarketplaceEdition, Editions::resolve()
-  Admin/ButtonSettings.php      ← "AI Search Button" settings: label (Polylang/WPML), colours, icon
   Frontend/SearchWidget.php     ← Enqueues search.js from CDN, renders <semantic-search>
   Frontend/SearchButton.php     ← <semantic-search-button>: shortcode + dynamic block, admin colours as inline CSS
   Frontend/SearchResults.php    ← Powers /?s= results page with AI (pre_get_posts + post__in merge)
+admin/src/                      ← React admin app (@wordpress/components); logic/ = pure functions + Vitest tests
+admin/build/                    ← Compiled app, NOT in git; every release path builds it (.github/scripts/build-admin.sh) and ships it instead of admin/src
 blocks/search-button/           ← block.json + index.js (editor script, plain JS, no build)
-assets/js/button-settings.js    ← colour pickers + icon chooser on the settings page
 wpml-config.xml                 ← WPML admin-texts (keep in step with SearchButton::TRANSLATABLE_OPTIONS)
+package.json, babel.config.js   ← Toolchain (dev only, never shipped). Classic JSX runtime: WP 6.3 has no react-jsx-runtime
 tests/
-  bootstrap.php                 ← Brain Monkey setup + WC_Product / WP_Query stubs
+  bootstrap.php                 ← Brain Monkey setup + WC_Product / WP_Query / WP_REST_* stubs
+  Concerns/FakesWordPress.php   ← In-memory options/transients + API stub for the REST tests
+  Rest/                         ← One test per REST controller
   Mapper/ProductMapperTest.php  ← category mapping
   Frontend/SearchWidgetTest.php ← widget hooks, assets, rendering
   Frontend/SearchResultsTest.php← results-page takeover guards + merge + nullify
   Frontend/SearchButtonTest.php ← shortcode, block render, label precedence, colours, icon, editor settings
-  Admin/ButtonSettingsTest.php  ← button settings: sanitizers, assets, uninstall covers every option
   TranslatableOptionsTest.php   ← SearchButton::TRANSLATABLE_OPTIONS == wpml-config.xml admin-texts
+  e2e/                          ← Playwright against the WP dev env (npm run test:e2e)
 ```
 
 ## Running (Docker)
@@ -89,6 +100,10 @@ Seeder) — it replaces the old `seed-products.php` WP-CLI seeder.
 composer install                       # install dev dependencies
 vendor/bin/phpunit                     # run all tests
 vendor/bin/phpunit --filter=ClassName  # run specific test
+npm ci                                 # admin app toolchain
+npm run build                          # admin/src → admin/build (git-ignored; the local WP harness needs it)
+npm run test:unit                      # Vitest (wp-scripts test-unit-js) for admin/src
+npm run test:e2e                       # Playwright, needs make up-wp (see tests/e2e/README.md)
 ```
 
 ## CI
@@ -97,11 +112,17 @@ vendor/bin/phpunit --filter=ClassName  # run specific test
   WordPress Plugin Check with the wordpress.org smoke check (`smoke-wporg.php`), the Woo build
   job, and an i18n job
 - **A published GitHub Release fans out to TWO workflows**, both on `release: [published]`:
-  - `release.yml` — inject version → CHANGELOG gate → `git archive` zip → GitHub Release asset +
+  - `release.yml` — inject version → CHANGELOG gate → build admin app → `git archive` zip + copy
+    `admin/build` in → GitHub Release asset +
     R2 CDN (`cdn.app-in.io/plugins/appinio-search.zip`) → Woo zip (release asset only; skipped
     for pre-releases) → Slack notify
-  - `deploy-wordpress-org.yml` — inject version → CHANGELOG gate → SVN publish to wordpress.org
-    (`appinio-search`)
+  - `deploy-wordpress-org.yml` — inject version → CHANGELOG gate → build admin app → SVN publish
+    to wordpress.org (`appinio-search`)
+- **The admin app is built at release, never committed.** `admin/build` is git-ignored. Every path
+  that packs a zip runs `.github/scripts/build-admin.sh` first (`release.yml`,
+  `deploy-wordpress-org.yml`, the CI jobs; `build-woo.sh` copies the build in and fails without
+  it). No zip ships `admin/src` or the JS toolchain; `readme.txt` links to the repository for the
+  sources (WordPress.org guideline 4).
 - **CHANGELOG gate**: both workflows stop before anything ships unless `CHANGELOG.md` has a released
   `## [X.Y.Z] - date` section for the tag (`woo-changelog.py CHANGELOG.md /dev/null X.Y.Z`). So move
   `[Unreleased]` into the version section in the release PR, before tagging. Pre-releases skip it.
@@ -121,7 +142,8 @@ vendor/bin/phpunit --filter=ClassName  # run specific test
 - **Action Scheduler** for debounced sync (5-second coalesce) — WooCommerce saves products multiple times per edit
 - **Variable products**: index parent only with min/max variation prices + aggregated attributes
 - **Status guard**: only `publish` products indexed; draft/private/trash auto-removed from index
-- **Results-page takeover**: standard `pre_get_posts` + `post__in` + `posts_search`-nullify; AI products merged with native non-product matches; graceful native fallback on API failure; gated by `appinio_results_page` (on by default)
+- **Results-page takeover**: standard `pre_get_posts` + `post__in` + `posts_search`-nullify; AI products merged with native non-product matches; graceful native fallback on API failure. Two gates: a search from the store's own form follows `appinio_results_page` (on by default); the widget's "Show all results" link carries the query var `appinio_all=1` (`SearchResults::FROM_WIDGET`) and follows `appinio_show_all` (`ai` by default)
+- **Search field binding**: `appinio_field_opens` (on by default). Off → `<semantic-search input-binding="off">` (widget v0.15.0+): the widget binds no search field, the store keeps its standard search, and only the AI search button opens the AI search
 - API base URL resolves through the `appinio_api_url` filter — the sole override seam (production default hardcoded in `Api\Client`). The dev harness overrides it via `WP_ENVIRONMENT_TYPE` + a monorepo mu-plugin; no `APPIN*_API_URL` constant is honored. The widget CDN script URL resolves the same way through the `appinio_cdn_url` filter (production default hardcoded in `Frontend\SearchWidget`); no `APPINIO_CDN_URL` constant is honored.
 
 ## API Contract
@@ -132,6 +154,7 @@ This plugin is an API client for the Appinio API:
 - `POST /v1/search/products` — results-page takeover (`searchProducts()`, short timeout, no retries)
 - `GET /v1/index/counts` — index reconciliation (`Api\Client::getCounts()`): live Qdrant counts + `pending` in-flight jobs + `reconciled` freshness flag + last index status. Consumed by `Sync\RemoteIndexState` (30s transient cache) to power the "Indexed in search" dashboard row + drift badge. Secret key only.
 - Woo build only (`Admin\WooBilling`, `WooMarketplaceEdition`): `POST /v1/woo/connected` (instead of `/v1/plugin/connected`), `GET /v1/woo/billing[?refresh=1]` (8 s; 20 s with refresh, no retry), `POST /v1/woo/subscribe {return_url}` (50 s, one attempt) → `confirmation_url` on woocommerce.com (409 `{code: contract_live|own_billing_source}`; `contract_live` also while the API holds the purchase lock; 422 foreign return_url), `POST /v1/woo/cancel` (35 s, one attempt). Every `/v1/woo/*` call carries `X-Appinio-Distribution: woo-marketplace` and `X-Platform: woocommerce`; the API refuses it otherwise.
+- Admin app (`Account\AccountCache`, `Rest\*`, `Billing\StripeBilling`): `GET /v1/plugin/account[?country=XX]` (plan, usage, keys, `byok`, `actions`, `upgrade`; cached 1 h), `POST /v1/plugin/disconnect`, `GET|PUT /v1/plugin/llm` (`default_models`: the recommended model per provider; the app sends `model: ''` while the recommended one is chosen), `POST /v1/plugin/checkout {plan, return_url, cancel_url, country}` → `{url}` on checkout.stripe.com (`return_url` ends in `appinio_return=checkout`, `cancel_url` in `appinio_return=cancelled`; until the subscription is applied, `/v1/plugin/account` answers `plan.status=activating` and the plan card reads it again every 5 s for up to 2 min), `POST /v1/plugin/portal {return_url}` → `{url}` on billing.stripe.com. `POST /v1/register/request-otp` always carries `reconnect: true`; verify answers 201 + `site.created=true` (new store) or 200 + `site.created=false` (reconnect, new key pair).
 - API Key: `sk_live_...` format, stored in `wp_options` as `appinio_api_key`
 - Platform: `woocommerce` (selects `WooCommerceProductData` DTO on the API side)
 

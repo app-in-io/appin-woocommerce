@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Appinio Search 1.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/appinio-search\n"
-"POT-Creation-Date: 2026-12-07T16:36:27+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
+"POT-Creation-Date: 2026-12-10T10:57:39+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: Українська\n"
 "Language: uk\n"
@@ -21,11 +21,12 @@ msgstr ""
 msgid ""
 "Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
 msgstr ""
+"Appinio Search – семантичний і багатомовний AI-пошук товарів для WooCommerce"
 
 #. Plugin URI of the plugin
 #: appinio-search.php
 msgid "https://app-in.io/woocommerce"
-msgstr ""
+msgstr "https://app-in.io/woocommerce"
 
 #. Description of the plugin
 #: appinio-search.php
@@ -39,496 +40,65 @@ msgstr ""
 #. Author of the plugin
 #: appinio-search.php
 msgid "appinio"
-msgstr ""
+msgstr "appinio"
 
 #: inio-search.php:49
 msgid "Appinio Search requires WooCommerce to be installed and active."
 msgstr ""
 "Для роботи Appinio Search потрібно встановити та активувати WooCommerce."
 
-#: src/Admin/ButtonSettings.php:76
-msgid "AI Search Button"
-msgstr "Кнопка AI-пошуку"
-
-#: src/Admin/ButtonSettings.php:79
+#: src/Admin/QuotaNotice.php:44
 msgid ""
-"A button that opens the AI search. Add it with the \"AI search button\" "
-"block or the [appinio_search_button] shortcode. These settings apply to "
-"every button."
+"Appinio Search: your store has used its whole monthly allowance. Search can "
+"stop until the allowance resets. Upgrade the plan to keep it running."
 msgstr ""
-"Кнопка, яка відкриває AI-пошук. Додайте її блоком «Кнопка AI-пошуку» або "
-"шорткодом [appinio_search_button]. Ці налаштування діють для кожної кнопки."
+"Appinio Search: ваш магазин використав увесь місячний ліміт. Пошук може "
+"зупинитися, доки ліміт не оновиться. Перейдіть на вищий тариф, щоб пошук "
+"працював далі."
 
-#: src/Admin/ButtonSettings.php:84
-msgid "Button Label"
-msgstr "Текст кнопки"
-
-#: src/Admin/ButtonSettings.php:85
-msgid "Button Colour"
-msgstr "Колір кнопки"
-
-#: src/Admin/ButtonSettings.php:86
-msgid "Button Text Colour"
-msgstr "Колір тексту кнопки"
-
-#: src/Admin/ButtonSettings.php:87
-msgid "Button Icon"
-msgstr "Іконка кнопки"
-
-#: src/Admin/ButtonSettings.php:131
-msgid "Button icon"
-msgstr "Іконка кнопки"
-
-#: src/Admin/ButtonSettings.php:132
-msgid "Use this icon"
-msgstr "Використати цю іконку"
-
-#: src/Admin/ButtonSettings.php:142 blocks/search-button/index.js:59
-msgid "AI search"
-msgstr "AI-пошук"
-
-#: src/Admin/ButtonSettings.php:146
+#: src/Admin/QuotaNotice.php:45
 msgid ""
-"Text on the button. Leave empty to show \"AI search\" in the visitor's "
-"language. With Polylang or WPML, translate your text under their string "
-"translations."
-msgstr ""
-"Текст на кнопці. Залиште порожнім, щоб показувати «AI-пошук» мовою "
-"відвідувача. З Polylang або WPML перекладіть свій текст у їхніх перекладах "
-"рядків."
+"Appinio Search: your store has used more than 80% of its monthly allowance."
+msgstr "Appinio Search: ваш магазин використав понад 80% місячного ліміту."
 
-#: src/Admin/ButtonSettings.php:155
-msgid "Button background. Leave empty for the default blue."
-msgstr "Фон кнопки. Залиште порожнім для стандартного синього."
+#: src/Admin/QuotaNotice.php:52
+msgid "See your plan"
+msgstr "Переглянути тариф"
 
-#: src/Admin/ButtonSettings.php:164
-msgid "Text and icon colour on the button. Leave empty for white."
-msgstr "Колір тексту та іконки на кнопці. Залиште порожнім для білого."
-
-#: src/Admin/ButtonSettings.php:182
-msgid "Choose icon"
-msgstr "Вибрати іконку"
-
-#: src/Admin/ButtonSettings.php:186
-msgid "Remove"
-msgstr "Видалити"
-
-#: src/Admin/ButtonSettings.php:190
-msgid ""
-"Replaces the sparkle icon. Use a small square image; it is shown at 16 × 16 "
-"pixels."
-msgstr ""
-"Замінює іконку-іскру. Використайте маленьке квадратне зображення; воно "
-"показується розміром 16 × 16 пікселів."
-
-#: src/Admin/Registration.php:60
-msgid ""
-"Please agree to the Terms of Service, Privacy Policy, Data Processing "
-"Agreement and WooCommerce Service Terms to continue."
-msgstr ""
-
-#: src/Admin/Registration.php:72
-msgid "Please enter a valid email address."
-msgstr ""
-
-#: src/Admin/Registration.php:90
-msgid "Your registration session expired. Please start again."
-msgstr ""
-
-#: src/Admin/Registration.php:100
-msgid "Enter the 6-digit code from the email."
-msgstr ""
-
-#: src/Admin/Registration.php:123 src/Admin/Registration.php:195
-msgid ""
-"A store for this website is already registered. Paste its API key below "
-"instead."
-msgstr ""
-
-#: src/Admin/Registration.php:124
-msgid "That code is invalid or expired. Check the email or resend a new code."
-msgstr ""
-
-#: src/Admin/Registration.php:126
-msgid ""
-"Could not reach Appinio to verify the code. Please try again in a moment."
-msgstr ""
-
-#: src/Admin/Registration.php:147
-msgid "Connect your store"
-msgstr ""
-
-#: src/Admin/Registration.php:176
-msgid "We emailed you a 6-digit code. Enter it below to finish."
-msgstr ""
-
-#. translators: %d: number of seconds
-#: src/Admin/Registration.php:188
-#, php-format
-msgid "A code was already sent. You can request a new one in %d seconds."
-msgstr ""
-
-#: src/Admin/Registration.php:200
-msgid "That email or store address looks invalid. Please check and try again."
-msgstr ""
-
-#: src/Admin/Registration.php:205
-msgid "Could not reach Appinio. Please try again in a moment."
-msgstr ""
-
-#: src/Admin/Registration.php:221
-msgid "Email"
-msgstr ""
-
-#: src/Admin/Registration.php:227
-msgid "Store name"
-msgstr ""
-
-#: src/Admin/Registration.php:235
-msgid "Send code"
-msgstr ""
-
-#: src/Admin/Registration.php:240
-msgid "Already have an API key? Paste it in the settings form below instead."
-msgstr ""
-
-#. translators: %1$s: Terms of Service link, %2$s: Privacy Policy link, %3$s: Data Processing Agreement link, %4$s: WooCommerce Service Terms link
-#: src/Admin/Registration.php:257
-#, php-format
-msgid "I agree to the %1$s, %2$s, %3$s and %4$s."
-msgstr ""
-
-#: src/Admin/Registration.php:258
-msgid "Terms of Service"
-msgstr ""
-
-#: src/Admin/Registration.php:259
-msgid "Privacy Policy"
-msgstr ""
-
-#: src/Admin/Registration.php:260
-msgid "Data Processing Agreement"
-msgstr ""
-
-#: src/Admin/Registration.php:261
-msgid "WooCommerce Service Terms"
-msgstr ""
-
-#. translators: %s: email address
-#: src/Admin/Registration.php:291
-#, php-format
-msgid ""
-"We sent a 6-digit code to <strong>%s</strong>. Enter it below to finish."
-msgstr ""
-
-#: src/Admin/Registration.php:301
-msgid "Verification code"
-msgstr ""
-
-#: src/Admin/Registration.php:304
-msgid "Verify & connect"
-msgstr ""
-
-#: src/Admin/Registration.php:331
-msgid "Resend code"
-msgstr ""
-
-#: src/Admin/Registration.php:343
-msgid "Change email / start over"
-msgstr ""
-
-#. translators: %d: number of seconds remaining before the code can be resent
-#: src/Admin/Registration.php:361
-#, php-format
-msgid "Seconds until you can resend: %d"
-msgstr ""
-
-#: src/Admin/Registration.php:397 src/Admin/WooBilling.php:341
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:77
+#: src/Admin/SettingsPage.php:58
 msgid "Settings"
-msgstr ""
+msgstr "Налаштування"
 
-#: src/Admin/SettingsPage.php:197 src/Admin/SettingsPage.php:198
+#: src/Admin/SettingsPage.php:70 src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:83
 msgid "Appinio Search"
 msgstr "Appinio Search"
 
-#: src/Admin/SettingsPage.php:245
-msgid "Connection"
-msgstr "З'єднання"
+#: src/Admin/SettingsPage.php:138
+msgid "The admin app of Appinio Search is missing. Reinstall the plugin."
+msgstr "Адмін-застосунок Appinio Search відсутній. Перевстановіть плагін."
 
-#: src/Admin/SettingsPage.php:248
-msgid "Connect your WooCommerce store to Appinio AI Search."
-msgstr "Підключіть свій магазин WooCommerce до Appinio AI Search."
+#: src/Rest/BillingController.php:41
+msgid "Could not load your plan. Please try again in a moment."
+msgstr "Не вдалося завантажити ваш тариф. Спробуйте ще раз за хвилину."
 
-#: src/Admin/SettingsPage.php:255
-msgid "API Key"
-msgstr "API-ключ"
-
-#: src/Admin/SettingsPage.php:263
-msgid "Auto Sync"
-msgstr "Автосинхронізація"
-
-#: src/Admin/SettingsPage.php:271
-msgid "Search Widget"
-msgstr "Віджет пошуку"
-
-#: src/Admin/SettingsPage.php:274
-msgid "Configure the live search widget that appears on your store."
-msgstr "Налаштуйте живий віджет пошуку, що з'являється у вашому магазині."
-
-#: src/Admin/SettingsPage.php:281
-msgid "Public Key"
-msgstr "Публічний ключ"
-
-#: src/Admin/SettingsPage.php:289
-msgid "Search Input Selector"
-msgstr "Селектор поля пошуку"
-
-#: src/Admin/SettingsPage.php:297
-msgid "Search Results Page"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:305
-msgid "Widget Appearance"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:335
-msgid "Your Appinio API key. Registering above fills it in for you."
-msgstr "Ваш API-ключ Appinio. Реєстрація вище заповнить його за вас."
-
-#. translators: %s: link to the Appinio dashboard
-#: src/Admin/SettingsPage.php:338
-#, php-format
-msgid "Your Appinio API key. Found in the %s under Sites > API Keys."
-msgstr "Ваш API-ключ Appinio. Знаходиться в %s у розділі Sites > API Keys."
-
-#: src/Admin/SettingsPage.php:350
-msgid "Automatically sync products when created, updated, or deleted."
-msgstr ""
-"Автоматично синхронізувати товари при створенні, оновленні або видаленні."
-
-#: src/Admin/SettingsPage.php:365
-msgid ""
-"Public key for the search widget. Safe to expose in browser. Registering "
-"above fills it in for you."
-msgstr ""
-"Публічний ключ для віджета пошуку. Його безпечно показувати в браузері. "
-"Реєстрація вище заповнить його за вас."
-
-#. translators: %s: link to the Appinio dashboard
-#: src/Admin/SettingsPage.php:368
-#, php-format
-msgid ""
-"Public key for the search widget. Safe to expose in browser. Found in the %s "
-"under Sites > API Keys."
-msgstr ""
-"Публічний ключ для віджета пошуку. Безпечно використовувати у браузері. "
-"Знаходиться в %s у розділі Sites > API Keys."
-
-#: src/Admin/SettingsPage.php:383
-msgid ""
-"Custom CSS selector for the search input. Leave empty to use automatic "
-"detection."
-msgstr ""
-"Власний CSS-селектор для поля пошуку. Залиште порожнім для автоматичного "
-"визначення."
-
-#: src/Admin/SettingsPage.php:393
-msgid ""
-"Power the WordPress search results page (/?s=) with AI. Products use AI "
-"search; other content stays native. Falls back to native search if Appinio "
-"is unavailable."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:401
-msgid "Light"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:402
-msgid "Dark"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:403
-msgid "Auto (match store background)"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:418
-msgid ""
-"Colour theme for the search widget. Auto follows your store's background "
-"(light or dark)."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:434
-msgid "A bulk operation is already running — please wait for it to finish."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:442
-msgid "Your store is connected! You can now sync your products."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:477
-msgid "Appinio dashboard"
-msgstr "панель керування Appinio"
-
-#: src/Admin/SettingsPage.php:507
-msgid "Sync Status"
-msgstr "Стан синхронізації"
-
-#: src/Admin/SettingsPage.php:510
-msgid "Published products"
-msgstr "Опубліковані товари"
-
-#: src/Admin/SettingsPage.php:513
-msgid "Synced (queued)"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:516
-msgid "Indexed in search"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:522
-msgid "Last sync"
-msgstr "Остання синхронізація"
-
-#. translators: 1: number of products in the search index, 2: number queued
-#: src/Admin/SettingsPage.php:536
-#, php-format
-msgid ""
-"%1$d of %2$d product is in the search index — some queued items haven't "
-"indexed yet or failed. Retry sync."
-msgid_plural ""
-"%1$d of %2$d products are in the search index — some queued items haven't "
-"indexed yet or failed. Retry sync."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-#: src/Admin/SettingsPage.php:546
-msgid "The last indexing run reported a failure — retry sync to be safe."
-msgstr ""
-
-#. translators: %d: number of products
-#: src/Admin/SettingsPage.php:555
-#, php-format
-msgid ""
-"%d product could not be removed from the index — check the debug log or "
-"retry."
-msgid_plural ""
-"%d products could not be removed from the index — check the debug log or "
-"retry."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-#: src/Admin/SettingsPage.php:568
-msgid "Delete in progress..."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:568
-msgid "Sync in progress..."
-msgstr "Синхронізація триває…"
-
-#: src/Admin/SettingsPage.php:575
-msgid "Sync All Products"
-msgstr "Синхронізувати всі товари"
-
-#: src/Admin/SettingsPage.php:581
-msgid "This will remove all products from Appinio index. Continue?"
-msgstr "Це видалить усі товари з індексу Appinio. Продовжити?"
-
-#: src/Admin/SettingsPage.php:582
-msgid "Delete All from Index"
-msgstr "Видалити все з індексу"
-
-#: src/Admin/WooBilling.php:95
-msgid "Your plan"
-msgstr "Ваш тариф"
-
-#: src/Admin/WooBilling.php:100
-msgid "Could not load your plan. Please reload the page in a moment."
-msgstr "Не вдалося завантажити ваш тариф. Перезавантажте сторінку за хвилину."
-
-#: src/Admin/WooBilling.php:114
-msgid ""
-"Payment pending: WooCommerce.com is confirming your purchase. Reload this "
-"page in a minute."
-msgstr ""
-"Платіж обробляється: WooCommerce.com підтверджує вашу покупку. "
-"Перезавантажте сторінку за хвилину."
-
-#. translators: %s: date
-#: src/Admin/WooBilling.php:150
-#, php-format
-msgid "Trial ends %s."
-msgstr "Пробний період закінчується %s."
-
-#. translators: %s: date
-#: src/Admin/WooBilling.php:171
-#, php-format
-msgid "Billed by WooCommerce.com. Next payment: %s."
-msgstr "Оплата через WooCommerce.com. Наступний платіж: %s."
-
-#: src/Admin/WooBilling.php:174
-msgid ""
-"WooCommerce.com could not take the last payment and will try again. Check "
-"your payment method on WooCommerce.com."
-msgstr ""
-"WooCommerce.com не вдалося списати останній платіж, спроба буде повторена. "
-"Перевірте спосіб оплати на WooCommerce.com."
-
-#. translators: %s: date
-#: src/Admin/WooBilling.php:177
-#, php-format
-msgid "Canceled. Pro stays active until %s."
-msgstr "Скасовано. Pro діятиме до %s."
-
-#. translators: %s: monthly price in US dollars
-#: src/Admin/WooBilling.php:206
-#, php-format
-msgid ""
-"Pro: more searches and up to 3 stores, %s a month, billed by WooCommerce.com."
-msgstr ""
-"Pro: більше пошукових запитів і до 3 магазинів, %s на місяць, оплата через "
-"WooCommerce.com."
-
-#: src/Admin/WooBilling.php:211
-msgid "Upgrade to Pro"
-msgstr "Перейти на Pro"
-
-#: src/Admin/WooBilling.php:217
-msgid ""
-"Cancel your Pro subscription? Pro stays active until the end of the paid "
-"month."
-msgstr "Скасувати підписку Pro? Pro діятиме до кінця оплаченого місяця."
-
-#: src/Admin/WooBilling.php:222
-msgid "Cancel subscription"
-msgstr "Скасувати підписку"
-
-#: src/Admin/WooBilling.php:237
-msgid ""
-"Your subscription is canceled. Pro stays active until the end of the paid "
-"month."
-msgstr "Вашу підписку скасовано. Pro діятиме до кінця оплаченого місяця."
-
-#: src/Admin/WooBilling.php:239
+#: src/Rest/BillingController.php:78
 msgid ""
 "A Pro subscription is already active, or a purchase is in progress. Reload "
 "this page in a minute."
-msgstr "Підписка Pro вже активна, або покупка ще триває. Перезавантажте цю сторінку за хвилину."
+msgstr ""
+"Підписка Pro вже активна, або покупка ще триває. Перезавантажте цю сторінку "
+"за хвилину."
 
-#: src/Admin/WooBilling.php:240
+#: src/Rest/BillingController.php:79
 msgid ""
 "Your Appinio account already pays through another billing method. Please "
-"contact Appinio support to move it to WooCommerce.com."
+"contact Appinio support."
 msgstr ""
 "Ваш обліковий запис Appinio вже оплачується іншим способом. Зверніться до "
-"підтримки Appinio, щоб перенести його на WooCommerce.com."
+"підтримки Appinio."
 
-#: src/Admin/WooBilling.php:241
+#: src/Rest/BillingController.php:80
 msgid ""
 "This store's address does not match your Appinio account. Please contact "
 "Appinio support."
@@ -536,52 +106,1424 @@ msgstr ""
 "Адреса цього магазину не збігається з вашим обліковим записом Appinio. "
 "Зверніться до підтримки Appinio."
 
-#: src/Admin/WooBilling.php:242
-msgid "Could not reach WooCommerce.com. Please try again in a few minutes."
-msgstr ""
-"Не вдалося зв'язатися з WooCommerce.com. Спробуйте ще раз за кілька хвилин."
-
-#: src/Admin/WooBilling.php:243
+#: src/Rest/BillingController.php:81
 msgid ""
-"WooCommerce.com billing is not available for this store right now. Please "
-"contact Appinio support."
+"Confirm your account email first: open the link in the email from Appinio."
 msgstr ""
-"Оплата через WooCommerce.com зараз недоступна для цього магазину. Зверніться "
-"до підтримки Appinio."
+"Спочатку підтвердьте електронну адресу облікового запису: відкрийте "
+"посилання в листі від Appinio."
 
-#: src/Admin/WooBilling.php:302
-msgid "Free plan"
-msgstr "Безкоштовний тариф"
+#: src/Rest/BillingController.php:82
+msgid "This build manages payment on WooCommerce.com."
+msgstr "У цій версії оплата відбувається на WooCommerce.com."
 
-#: src/Admin/WooBilling.php:303
-msgid "Pro plan"
-msgstr "Тариф Pro"
+#: src/Rest/BillingController.php:83 admin/src/components/BillingSection.js:47
+msgid "Could not reach the payment page. Please try again in a few minutes."
+msgstr ""
+"Не вдалося відкрити сторінку оплати. Спробуйте ще раз за кілька хвилин."
 
-#: src/Admin/WooBilling.php:304
-msgid "Founding trial"
-msgstr "Пробний період засновника"
-
-#: src/Admin/WooBilling.php:305
-msgid "Enterprise plan"
-msgstr "Тариф Enterprise"
-
-#: src/Edition/WooMarketplaceEdition.php:55
+#: src/Rest/BillingController.php:84
 msgid ""
-"Create your Appinio account right here — we'll email you a 6-digit code to "
-"confirm."
+"Payment is not available for this store right now. Please contact Appinio "
+"support."
 msgstr ""
-"Створіть обліковий запис Appinio просто тут — ми надішлемо вам 6-значний код "
-"підтвердження електронною поштою."
+"Оплата для цього магазину зараз недоступна. Зверніться до підтримки Appinio."
 
-#: src/Edition/WpOrgEdition.php:40
+#: src/Rest/ConnectController.php:54
 msgid ""
-"Create your free Appinio account right here — we'll email you a 6-digit code "
-"to confirm."
+"Please agree to the Terms of Service, Privacy Policy, Data Processing "
+"Agreement and WooCommerce Service Terms to continue."
 msgstr ""
+"Щоб продовжити, погодьтеся з Умовами надання послуг, Політикою "
+"конфіденційності, Угодою про обробку даних і Умовами обслуговування "
+"WooCommerce."
 
-#: src/Sync/BulkSync.php:95 src/Sync/BulkSync.php:117
-msgid "Unauthorized."
-msgstr "Немає доступу."
+#: src/Rest/ConnectController.php:61
+msgid "Please enter a valid email address."
+msgstr "Введіть дійсну електронну адресу."
+
+#: src/Rest/ConnectController.php:84
+msgid "That email or store address looks invalid. Please check and try again."
+msgstr ""
+"Ця електронна адреса або адреса магазину виглядає недійсною. Перевірте її та "
+"спробуйте ще раз."
+
+#: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
+msgid "Could not reach Appinio. Please try again in a moment."
+msgstr "Не вдалося зв'язатися з Appinio. Спробуйте ще раз за хвилину."
+
+#: src/Rest/ConnectController.php:96
+msgid "Your code has expired. Please start again."
+msgstr "Термін дії коду минув. Почніть спочатку."
+
+#: src/Rest/ConnectController.php:102
+msgid "Enter the 6-digit code from the email."
+msgstr "Введіть 6-значний код із листа."
+
+#: src/Rest/ConnectController.php:122
+msgid "That code is invalid or expired. Check the email or request a new code."
+msgstr ""
+"Код недійсний або його термін дії минув. Перевірте лист або запросіть новий "
+"код."
+
+#: src/Rest/ConnectController.php:123
+msgid ""
+"Your Appinio account already has a store. Each subscription covers one "
+"store. Write to support@app-in.io to add more."
+msgstr ""
+"Ваш обліковий запис Appinio вже має магазин. Кожна підписка охоплює один "
+"магазин. Щоб додати більше, напишіть на support@app-in.io."
+
+#: src/Rest/ConnectController.php:126
+msgid ""
+"Could not reach Appinio to verify the code. Please try again in a moment."
+msgstr ""
+"Не вдалося зв'язатися з Appinio для перевірки коду. Спробуйте ще раз за "
+"хвилину."
+
+#: src/Rest/ConnectController.php:146
+msgid "This is the public key. Paste the secret key: it starts with \"sk_\"."
+msgstr "Це публічний ключ. Вставте секретний ключ: він починається з «sk_»."
+
+#: src/Rest/ConnectController.php:150
+msgid "Paste the secret key: it starts with \"sk_\"."
+msgstr "Вставте секретний ключ: він починається з «sk_»."
+
+#: src/Rest/ConnectController.php:156
+msgid ""
+"Appinio did not accept this key. Check that you copied the whole secret key."
+msgstr ""
+"Appinio не прийняв цей ключ. Перевірте, чи ви скопіювали секретний ключ "
+"повністю."
+
+#: src/Rest/ConnectController.php:190
+msgid ""
+"Another Appinio integration manages this store (for example the Shopify "
+"app). Write to support@app-in.io."
+msgstr ""
+"Цим магазином керує інша інтеграція Appinio (наприклад, застосунок Shopify). "
+"Напишіть на support@app-in.io."
+
+#: src/Rest/RestController.php:73
+msgid ""
+"Appinio did not accept the saved key. Disconnect and connect the store again."
+msgstr ""
+"Appinio не прийняв збережений ключ. Від'єднайте магазин і під'єднайте його "
+"знову."
+
+#: src/Rest/RestController.php:77
+msgid ""
+"Your Appinio account or this store is paused. Write to support@app-in.io."
+msgstr ""
+"Ваш обліковий запис Appinio або цей магазин призупинено. Напишіть на "
+"support@app-in.io."
+
+#: src/Rest/RestController.php:81
+msgid "Appinio did not accept these values. Check the fields and try again."
+msgstr "Appinio не прийняв ці значення. Перевірте поля та спробуйте ще раз."
+
+#: src/Rest/RestController.php:90
+msgid ""
+"Appinio refused the request. Please try again or write to support@app-in.io."
+msgstr ""
+"Appinio відхилив запит. Спробуйте ще раз або напишіть на support@app-in.io."
+
+#: src/Rest/SyncController.php:49
+msgid "Connect the store first."
+msgstr "Спочатку під'єднайте магазин."
+
+#: src/Rest/SyncController.php:53
+msgid "A bulk operation is already running. Please wait for it to finish."
+msgstr "Масова операція вже виконується. Зачекайте, доки вона завершиться."
+
+#: admin/src/App.js:60
+msgid "Could not load the settings."
+msgstr "Не вдалося завантажити налаштування."
+
+#: admin/src/App.js:90 admin/src/components/Wizard.js:143
+msgid "Could not save the settings."
+msgstr "Не вдалося зберегти налаштування."
+
+#: admin/src/App.js:106
+msgid ""
+"The store is disconnected. To connect it again, use the email address of the "
+"Appinio account: you get new keys, and your index and plan stay."
+msgstr ""
+"Магазин від'єднано. Щоб під'єднати його знову, використайте електронну "
+"адресу облікового запису Appinio: ви отримаєте нові ключі, а ваш індекс і "
+"тариф збережуться."
+
+#: admin/src/App.js:134
+msgid "Sync"
+msgstr "Синхронізація"
+
+#: admin/src/App.js:135
+msgid "Plan & account"
+msgstr "Тариф і акаунт"
+
+#: admin/src/App.js:136
+msgid "Widget"
+msgstr "Віджет"
+
+#: admin/src/App.js:147
+msgid "Settings saved."
+msgstr "Налаштування збережено."
+
+#: admin/src/App.js:197
+msgid "Save changes"
+msgstr "Зберегти зміни"
+
+#: admin/src/App.js:207
+msgid "Product sync"
+msgstr "Синхронізація товарів"
+
+#. translators: 1: plan name, 2: monthly price.
+#: admin/src/components/BillingSection.js:87
+msgid ""
+"%1$s: more searches and AI answers, %2$s a month. Stripe takes the payment "
+"and asks for your billing address and VAT number."
+msgstr ""
+"%1$s: більше пошукових запитів і AI-відповідей, %2$s на місяць. Оплату "
+"приймає Stripe, він попросить вашу платіжну адресу та номер платника ПДВ."
+
+#. translators: %s: plan name.
+#: admin/src/components/BillingSection.js:96
+msgid ""
+"%s: more searches and AI answers. Stripe takes the payment and asks for your "
+"billing address and VAT number."
+msgstr ""
+"%s: більше пошукових запитів і AI-відповідей. Оплату приймає Stripe, він "
+"попросить вашу платіжну адресу та номер платника ПДВ."
+
+#. translators: %s: plan name.
+#: admin/src/components/BillingSection.js:123
+msgid "Upgrade to %s"
+msgstr "Перейти на %s"
+
+#: admin/src/components/BillingSection.js:126
+msgid "Upgrade"
+msgstr "Перейти на вищий тариф"
+
+#: admin/src/components/BillingSection.js:144
+msgid "Manage payment and invoices"
+msgstr "Керувати оплатою та рахунками"
+
+#: admin/src/components/BillingSection.js:166
+#: admin/src/components/BillingSection.js:357
+#: admin/src/components/BillingSection.js:391
+msgid "Cancel subscription"
+msgstr "Скасувати підписку"
+
+#. translators: %s: support email address.
+#: admin/src/components/BillingSection.js:174
+msgid ""
+"Stripe opens in this tab. Your card, invoices and cancellation are there. A "
+"cancelled plan stays active until the end of the paid month. To change the "
+"billing address or VAT number, write to %s."
+msgstr ""
+"Stripe відкриється в цій вкладці. Там ваша картка, рахунки та скасування. "
+"Скасований тариф діє до кінця оплаченого місяця. Щоб змінити платіжну адресу "
+"або номер платника ПДВ, напишіть на %s."
+
+#. translators: %s: support email address.
+#: admin/src/components/BillingSection.js:188
+msgid "Your plan is managed by Appinio support. Write to %s to change it."
+msgstr ""
+"Вашим тарифом керує підтримка Appinio. Щоб змінити його, напишіть на %s."
+
+#: admin/src/components/BillingSection.js:220
+msgid "Could not load your plan. Please reload the page in a moment."
+msgstr "Не вдалося завантажити ваш тариф. Перезавантажте сторінку за хвилину."
+
+#: admin/src/components/BillingSection.js:249
+msgid ""
+"Your subscription is canceled. Pro stays active until the end of the paid "
+"month."
+msgstr "Вашу підписку скасовано. Pro діятиме до кінця оплаченого місяця."
+
+#: admin/src/components/BillingSection.js:271
+msgid ""
+"Payment pending: WooCommerce.com is confirming your purchase. Reload this "
+"page in a minute."
+msgstr ""
+"Платіж обробляється: WooCommerce.com підтверджує вашу покупку. "
+"Перезавантажте сторінку за хвилину."
+
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:281
+#: admin/src/components/SubscriptionTab.js:287
+msgid "Trial ends %s."
+msgstr "Пробний період закінчується %s."
+
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:290
+msgid "Billed by WooCommerce.com. Next payment: %s."
+msgstr "Оплата через WooCommerce.com. Наступний платіж: %s."
+
+#: admin/src/components/BillingSection.js:300
+msgid ""
+"WooCommerce.com could not take the last payment and will try again. Check "
+"your payment method on WooCommerce.com."
+msgstr ""
+"WooCommerce.com не вдалося списати останній платіж, спроба буде повторена. "
+"Перевірте спосіб оплати на WooCommerce.com."
+
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:310
+msgid "Canceled. Pro stays active until %s."
+msgstr "Скасовано. Pro діятиме до %s."
+
+#. translators: %s: monthly price in US dollars.
+#: admin/src/components/BillingSection.js:322
+msgid ""
+"Pro: more searches and up to 3 stores, %s a month, billed by WooCommerce.com."
+msgstr ""
+"Pro: більше пошукових запитів і до 3 магазинів, %s на місяць, оплата через "
+"WooCommerce.com."
+
+#: admin/src/components/BillingSection.js:346
+msgid "Upgrade to Pro"
+msgstr "Перейти на Pro"
+
+#: admin/src/components/BillingSection.js:363
+msgid "Cancel your Pro subscription?"
+msgstr "Скасувати підписку Pro?"
+
+#: admin/src/components/BillingSection.js:370
+msgid ""
+"Pro stays active until the end of the paid month. After that the store moves "
+"to the Free plan."
+msgstr ""
+"Pro діятиме до кінця оплаченого місяця. Після цього магазин перейде на тариф "
+"Free."
+
+#: admin/src/components/BillingSection.js:398
+msgid "Keep Pro"
+msgstr "Залишити Pro"
+
+#: admin/src/components/ConnectForm.js:71
+msgid "Something went wrong. Please try again."
+msgstr "Щось пішло не так. Спробуйте ще раз."
+
+#: admin/src/components/ConnectForm.js:125
+msgid ""
+"Appinio adds an AI search to your store. Shoppers describe what they need in "
+"their own words, and the search finds the right products."
+msgstr ""
+"Appinio додає до вашого магазину AI-пошук. Покупці описують своїми словами, "
+"що їм потрібно, і пошук знаходить потрібні товари."
+
+#: admin/src/components/ConnectForm.js:133
+msgid ""
+"Enter the email address of the Appinio account that owns this store. We send "
+"it a code. The code gives this store a new key pair, and the old keys stop "
+"working."
+msgstr ""
+"Введіть електронну адресу облікового запису Appinio, якому належить цей "
+"магазин. Ми надішлемо на неї код. Код дасть цьому магазину нову пару ключів, "
+"а старі ключі перестануть працювати."
+
+#: admin/src/components/ConnectForm.js:137
+msgid ""
+"To start, enter your email address. We send you a 6-digit code. A new store "
+"gets a free Appinio account."
+msgstr ""
+"Щоб почати, введіть свою адресу електронної пошти. Ми надішлемо вам 6-"
+"значний код. Новий магазин отримує безкоштовний акаунт Appinio."
+
+#: admin/src/components/ConnectForm.js:145
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: admin/src/components/ConnectForm.js:155
+msgid "Store name"
+msgstr "Назва магазину"
+
+#: admin/src/components/ConnectForm.js:156
+msgid ""
+"The name of your shop. It helps you find this store in your Appinio account."
+msgstr ""
+"Назва вашого магазину. За нею ви знайдете цей магазин у своєму акаунті "
+"Appinio."
+
+#: admin/src/components/ConnectForm.js:169
+msgid ""
+"I agree to the <terms>Terms of Service</terms>, <privacy>Privacy Policy</"
+"privacy>, <dpa>Data Processing Agreement</dpa> and <woo>WooCommerce Service "
+"Terms</woo>."
+msgstr ""
+"Я погоджуюся з <terms>Умовами надання послуг</terms>, <privacy>Політикою "
+"конфіденційності</privacy>, <dpa>Угодою про обробку даних</dpa> і "
+"<woo>Умовами обслуговування WooCommerce</woo>."
+
+#: admin/src/components/ConnectForm.js:189
+msgid "Send code"
+msgstr "Надіслати код"
+
+#: admin/src/components/ConnectForm.js:198
+#: admin/src/components/SubscriptionTab.js:510
+#: admin/src/components/SyncPanel.js:295
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: admin/src/components/ConnectForm.js:204
+msgid "To send the code, agree to the terms above."
+msgstr "Щоб надіслати код, погодьтеся з умовами вище."
+
+#: admin/src/components/ConnectForm.js:212
+msgid "Did Appinio support give you a secret key?"
+msgstr "Підтримка Appinio дала вам секретний ключ?"
+
+#: admin/src/components/ConnectForm.js:221
+msgid "Enter the key"
+msgstr "Ввести ключ"
+
+#. translators: 1: email address, 2: support email address.
+#: admin/src/components/ConnectForm.js:233
+msgid ""
+"We sent a 6-digit code to %1$s. If this store was registered before, only "
+"the address it was registered with gets a code. No code after a few minutes? "
+"Check the spam folder, use the address you registered with, or write to %2$s."
+msgstr ""
+"Ми надіслали 6-значний код на %1$s. Якщо цей магазин уже реєстрували раніше, "
+"код отримає лише адреса, з якою його зареєстрували. Немає коду за кілька "
+"хвилин? Перевірте папку «Спам», використайте адресу, з якою ви "
+"реєструвалися, або напишіть на %2$s."
+
+#: admin/src/components/ConnectForm.js:244
+msgid "Verification code"
+msgstr "Код підтвердження"
+
+#: admin/src/components/ConnectForm.js:259
+msgid "Verify & connect"
+msgstr "Підтвердити й під'єднати"
+
+#. translators: %d: seconds until a new code can be requested.
+#: admin/src/components/ConnectForm.js:270
+msgid "Resend code (%d s)"
+msgstr "Надіслати код ще раз (%d с)"
+
+#: admin/src/components/ConnectForm.js:276
+msgid "Resend code"
+msgstr "Надіслати код ще раз"
+
+#: admin/src/components/ConnectForm.js:284
+msgid "Change email / start over"
+msgstr "Змінити адресу / почати спочатку"
+
+#: admin/src/components/ConnectForm.js:292
+msgid "To resend the code, start over and agree to the terms again."
+msgstr ""
+"Щоб надіслати код ще раз, почніть спочатку й знову погодьтеся з умовами."
+
+#: admin/src/components/ConnectForm.js:304
+msgid ""
+"Paste the secret key of this store. It starts with \"sk_\". You find it in "
+"the Appinio dashboard under Sites > API Keys. The public key is filled in "
+"for you."
+msgstr ""
+"Вставте секретний ключ цього магазину. Він починається з «sk_». Ви знайдете "
+"його в панелі Appinio в розділі Sites > API Keys. Публічний ключ "
+"заповнюється автоматично."
+
+#: admin/src/components/ConnectForm.js:312
+#: admin/src/components/SubscriptionTab.js:396
+msgid "Secret key"
+msgstr "Секретний ключ"
+
+#: admin/src/components/ConnectForm.js:326
+msgid "Connect"
+msgstr "Під'єднати"
+
+#: admin/src/components/ConnectForm.js:334
+msgid "Connect with an email code instead"
+msgstr "Під'єднати за кодом з електронної пошти"
+
+#: admin/src/components/LlmSection.js:69
+msgid "Could not load the AI provider."
+msgstr "Не вдалося завантажити AI-провайдера."
+
+#: admin/src/components/LlmSection.js:108
+msgid "Could not save the AI provider."
+msgstr "Не вдалося зберегти AI-провайдера."
+
+#: admin/src/components/LlmSection.js:122
+msgid ""
+"The AI search uses Appinio AI, which your plan includes. Most stores keep "
+"it. To use your own AI account instead, choose its provider and enter its "
+"API key. Then your provider bills the AI costs, and the AI token limit no "
+"longer applies."
+msgstr ""
+"AI-пошук використовує Appinio AI, що входить у ваш тариф. Більшість "
+"магазинів так і залишає. Щоб натомість використовувати власний AI-акаунт, "
+"виберіть його провайдера та введіть його API-ключ. Тоді витрати на AI "
+"оплачуєте у свого провайдера, а ліміт AI-токенів більше не діє."
+
+#: admin/src/components/LlmSection.js:133
+msgid "AI provider saved."
+msgstr "AI-провайдера збережено."
+
+#: admin/src/components/LlmSection.js:139
+#: admin/src/components/SubscriptionTab.js:329
+msgid "AI provider"
+msgstr "AI-провайдер"
+
+#: admin/src/components/LlmSection.js:144
+msgid "Appinio AI (included in the plan)"
+msgstr "Appinio AI (входить у тариф)"
+
+#: admin/src/components/LlmSection.js:167
+msgid "API key (required)"
+msgstr "API-ключ (обов'язково)"
+
+#: admin/src/components/LlmSection.js:168
+msgid "API key"
+msgstr "API-ключ"
+
+#. translators: %s: last four characters of the saved key.
+#: admin/src/components/LlmSection.js:179
+msgid ""
+"A key ending in …%s is saved. Leave empty to keep it. Appinio checks a new "
+"key before it saves it."
+msgstr ""
+"Збережено ключ, що закінчується на …%s. Залиште порожнім, щоб зберегти його. "
+"Appinio перевіряє новий ключ перед збереженням."
+
+#: admin/src/components/LlmSection.js:185
+msgid ""
+"Appinio checks the key with your provider before it saves it. The key is "
+"stored encrypted and is never shown again."
+msgstr ""
+"Appinio перевіряє ключ у вашого провайдера перед збереженням. Ключ "
+"зберігається в зашифрованому вигляді й більше ніколи не показується."
+
+#: admin/src/components/LlmSection.js:194
+msgid "Model"
+msgstr "Модель"
+
+#. translators: %s: model name.
+#: admin/src/components/LlmSection.js:202
+msgid ""
+"Appinio recommends %s for this provider. Change it only when you need "
+"another model of your provider."
+msgstr ""
+"Appinio радить %s для цього провайдера. Змінюйте лише тоді, коли вам "
+"потрібна інша модель вашого провайдера."
+
+#: admin/src/components/LlmSection.js:208
+msgid "Leave empty for the default model of the provider."
+msgstr "Залиште порожнім для стандартної моделі провайдера."
+
+#: admin/src/components/LlmSection.js:221
+msgid "Endpoint (required)"
+msgstr "Endpoint (обов'язково)"
+
+#: admin/src/components/LlmSection.js:225
+msgid "Endpoint"
+msgstr "Endpoint"
+
+#: admin/src/components/LlmSection.js:236
+msgid ""
+"An endpoint is saved. Leave empty to keep it. A new endpoint also needs the "
+"key again."
+msgstr ""
+"Endpoint збережено. Залиште порожнім, щоб зберегти його. Для нового endpoint "
+"потрібно знову ввести ключ."
+
+#: admin/src/components/LlmSection.js:240
+msgid "The https address of your Azure OpenAI resource."
+msgstr "Https-адреса вашого ресурсу Azure OpenAI."
+
+#: admin/src/components/LlmSection.js:249
+msgid "API version"
+msgstr "Версія API"
+
+#: admin/src/components/LlmSection.js:256
+msgid "Leave empty for the default version."
+msgstr "Залиште порожнім для стандартної версії."
+
+#: admin/src/components/LlmSection.js:275
+msgid "Save AI provider"
+msgstr "Зберегти AI-провайдера"
+
+#: admin/src/components/StatusLine.js:24 admin/src/components/SyncPanel.js:213
+msgid "Sync all products"
+msgstr "Синхронізувати всі товари"
+
+#. translators: 1: products in the search, 2: published products.
+#: admin/src/components/StatusLine.js:34
+msgid ""
+"The AI search has %1$s products, but your store has %2$s published products."
+msgstr ""
+"В AI-пошуку %1$s товарів, а у вашому магазині %2$s опублікованих товарів."
+
+#: admin/src/components/StatusLine.js:42
+msgid "Write to support"
+msgstr "Написати в підтримку"
+
+#: admin/src/components/StatusLine.js:50
+msgid ""
+"The setting \"Sync products automatically\" is off, so products that you "
+"unpublished or deleted stayed in the search, and shoppers can still find "
+"them. Turn the setting on and sync all products: the sync also removes the "
+"products that are not published."
+msgstr ""
+"Налаштування «Синхронізувати товари автоматично» вимкнено, тому товари, які "
+"ви зняли з публікації або видалили, залишилися в пошуку, і покупці досі їх "
+"знаходять. Увімкніть налаштування та синхронізуйте всі товари: синхронізація "
+"також видаляє неопубліковані товари."
+
+#: admin/src/components/StatusLine.js:56
+msgid "Turn the setting on and sync all products"
+msgstr "Увімкнути налаштування та синхронізувати всі товари"
+
+#: admin/src/components/StatusLine.js:77
+msgid ""
+"Shoppers can still find products that are no longer published. Sync all "
+"products: the sync also removes them from the search."
+msgstr ""
+"Покупці досі знаходять товари, які вже не опубліковані. Синхронізуйте всі "
+"товари: синхронізація також видаляє їх із пошуку."
+
+#: admin/src/components/StatusLine.js:86
+msgid ""
+"The last full sync removed every product that is not published. The other "
+"old products were deleted from your store while the plugin or the setting "
+"\"Sync products automatically\" was off, so the plugin cannot find them any "
+"more. Appinio support can remove them."
+msgstr ""
+"Остання повна синхронізація видалила всі неопубліковані товари. Решту старих "
+"товарів видалили з магазину, коли плагін або налаштування «Синхронізувати "
+"товари автоматично» були вимкнені, тому плагін більше не може їх знайти. "
+"Підтримка Appinio може їх видалити."
+
+#. translators: %s: number of published products.
+#: admin/src/components/StatusLine.js:100
+msgid ""
+"The AI search works. Shoppers can find all %s of your published products."
+msgstr "AI-пошук працює. Покупці знаходять усі %s ваших опублікованих товарів."
+
+#: admin/src/components/StatusLine.js:109
+msgid "Open your store"
+msgstr "Відкрити магазин"
+
+#: admin/src/components/StatusLine.js:117
+msgid ""
+"Your products are being synced with the AI search: published products are "
+"added, products that are not published are removed. This takes a few "
+"minutes. You can leave this page."
+msgstr ""
+"Ваші товари синхронізуються з AI-пошуком: опубліковані товари додаються, "
+"неопубліковані видаляються. Це займає кілька хвилин. Можете залишити цю "
+"сторінку."
+
+#: admin/src/components/StatusLine.js:125
+msgid "Your products are being removed from the AI search."
+msgstr "Ваші товари видаляються з AI-пошуку."
+
+#: admin/src/components/StatusLine.js:133
+msgid ""
+"Appinio did not answer, so this page cannot show if the AI search works. Try "
+"again in a few minutes."
+msgstr ""
+"Appinio не відповів, тому ця сторінка не може показати, чи працює AI-пошук. "
+"Спробуйте ще раз за кілька хвилин."
+
+#: admin/src/components/StatusLine.js:139
+msgid "Check again"
+msgstr "Перевірити знову"
+
+#: admin/src/components/StatusLine.js:146
+msgid ""
+"The last update of the AI search did not finish. Some products can be "
+"missing in the search."
+msgstr ""
+"Останнє оновлення AI-пошуку не завершилося. Деяких товарів може не бути в "
+"пошуку."
+
+#. translators: 1: products in the search, 2: published products.
+#: admin/src/components/StatusLine.js:156
+msgid ""
+"Shoppers can find %1$s of your %2$s published products. The other products "
+"are not in the AI search yet."
+msgstr ""
+"Покупці знаходять %1$s з ваших %2$s опублікованих товарів. Інших товарів ще "
+"немає в AI-пошуку."
+
+#: admin/src/components/StatusLine.js:168
+msgid ""
+"Your store has no published products yet. Products come into the AI search "
+"when you publish them."
+msgstr ""
+"У вашому магазині ще немає опублікованих товарів. Товари потрапляють в AI-"
+"пошук, коли ви їх публікуєте."
+
+#: admin/src/components/SubscriptionTab.js:45
+msgid "Trial"
+msgstr "Пробний період"
+
+#: admin/src/components/SubscriptionTab.js:47
+msgid "Active"
+msgstr "Активна"
+
+#: admin/src/components/SubscriptionTab.js:49
+msgid "Payment failed"
+msgstr "Платіж не вдався"
+
+#: admin/src/components/SubscriptionTab.js:51
+msgid "Activating"
+msgstr "Активується"
+
+#: admin/src/components/SubscriptionTab.js:53
+msgid "Canceled, active until the end of the period"
+msgstr "Скасовано, діє до кінця періоду"
+
+#: admin/src/components/SubscriptionTab.js:93
+msgid "Could not load your account. Please reload the page in a moment."
+msgstr ""
+"Не вдалося завантажити ваш обліковий запис. Перезавантажте сторінку за "
+"хвилину."
+
+#: admin/src/components/SubscriptionTab.js:150
+msgid "Could not disconnect the store. Please try again."
+msgstr "Не вдалося від'єднати магазин. Спробуйте ще раз."
+
+#: admin/src/components/SubscriptionTab.js:195
+msgid "Your plan"
+msgstr "Ваш тариф"
+
+#: admin/src/components/SubscriptionTab.js:216
+msgid "Checkout was cancelled. Nothing was charged."
+msgstr "Оплату скасовано. Кошти не списано."
+
+#: admin/src/components/SubscriptionTab.js:226
+msgid ""
+"Payment received. Your plan is being activated. This usually takes a few "
+"seconds."
+msgstr ""
+"Оплату отримано. Ваш тариф активується. Зазвичай це займає кілька секунд."
+
+#. translators: %s: support email address.
+#: admin/src/components/SubscriptionTab.js:238
+msgid ""
+"The activation takes longer than usual. Reload this page later, or write to "
+"<a>%s</a>."
+msgstr ""
+"Активація триває довше, ніж зазвичай. Оновіть цю сторінку пізніше або "
+"напишіть на <a>%s</a>."
+
+#. translators: %s: plan name.
+#: admin/src/components/SubscriptionTab.js:255
+msgid "Payment done. Your %s plan is active."
+msgstr "Оплату завершено. Ваш тариф %s активний."
+
+#. translators: %s: number of searches.
+#: admin/src/components/SubscriptionTab.js:267
+msgid ""
+"Includes %s searches a month. When all are used, the AI search can stop "
+"until the counts start again."
+msgstr ""
+"Включає %s пошуків на місяць. Коли всі використано, AI-пошук може "
+"зупинитися, доки лічильник не почнеться знову."
+
+#: admin/src/components/SubscriptionTab.js:277
+msgid "The last payment failed. Update your payment method to keep the plan."
+msgstr "Останній платіж не вдався. Оновіть спосіб оплати, щоб зберегти тариф."
+
+#: admin/src/components/SubscriptionTab.js:303
+msgid "Usage this period"
+msgstr "Використання за цей період"
+
+#: admin/src/components/SubscriptionTab.js:314
+#: admin/src/components/SyncPanel.js:242
+msgid "Advanced"
+msgstr "Додатково"
+
+#: admin/src/components/SubscriptionTab.js:319
+msgid "Most stores never change these settings."
+msgstr "Більшість магазинів ніколи не змінює ці налаштування."
+
+#: admin/src/components/SubscriptionTab.js:335
+msgid "Account & keys"
+msgstr "Обліковий запис і ключі"
+
+#: admin/src/components/SubscriptionTab.js:342
+msgid "New keys are saved. The old keys no longer work."
+msgstr "Нові ключі збережено. Старі ключі більше не працюють."
+
+#: admin/src/components/SubscriptionTab.js:349
+msgid ""
+"The plugin already uses these keys. You do not need to copy or enter them "
+"anywhere."
+msgstr ""
+"Плагін уже використовує ці ключі. Вам не потрібно нікуди їх копіювати чи "
+"вводити."
+
+#: admin/src/components/SubscriptionTab.js:358
+msgid "Account email"
+msgstr "Електронна адреса облікового запису"
+
+#: admin/src/components/SubscriptionTab.js:367
+msgid "Store domain"
+msgstr "Домен магазину"
+
+#: admin/src/components/SubscriptionTab.js:376
+msgid "Connected since"
+msgstr "Під'єднано з"
+
+#: admin/src/components/SubscriptionTab.js:388
+msgid "Public key"
+msgstr "Публічний ключ"
+
+#: admin/src/components/SubscriptionTab.js:428
+msgid "Issue new keys"
+msgstr "Видати нові ключі"
+
+#: admin/src/components/SubscriptionTab.js:434
+msgid ""
+"Replaces both keys after a code to the account email. Use it when a key may "
+"have leaked."
+msgstr ""
+"Замінює обидва ключі після коду на email облікового запису. Використовуйте, "
+"якщо ключ міг потрапити до сторонніх."
+
+#: admin/src/components/SubscriptionTab.js:449
+#: admin/src/components/SubscriptionTab.js:502
+msgid "Disconnect store"
+msgstr "Від'єднати магазин"
+
+#: admin/src/components/SubscriptionTab.js:455
+msgid "Stops sync and search on this store. Your index and plan stay."
+msgstr ""
+"Зупиняє синхронізацію та пошук у цьому магазині. Ваш індекс і тариф "
+"залишаються."
+
+#. translators: %s: support email address.
+#: admin/src/components/SubscriptionTab.js:470
+msgid "Questions? Write to <a>%s</a>."
+msgstr "Питання? Пишіть на <a>%s</a>."
+
+#: admin/src/components/SubscriptionTab.js:484
+msgid "Disconnect this store?"
+msgstr "Від'єднати цей магазин?"
+
+#: admin/src/components/SubscriptionTab.js:488
+msgid ""
+"Appinio revokes the keys of this store. Products stop syncing and the search "
+"widget stops working. Your index, plan and settings stay. To connect again, "
+"use the email address of the account."
+msgstr ""
+"Appinio відкличе ключі цього магазину. Товари перестануть синхронізуватися, "
+"а віджет пошуку перестане працювати. Ваш індекс, тариф і налаштування "
+"збережуться. Щоб під'єднати магазин знову, використайте електронну адресу "
+"облікового запису."
+
+#: admin/src/components/SyncPanel.js:38
+msgid "Could not load the sync status."
+msgstr "Не вдалося завантажити стан синхронізації."
+
+#: admin/src/components/SyncPanel.js:54
+msgid "Could not start the operation."
+msgstr "Не вдалося запустити операцію."
+
+#: admin/src/components/SyncPanel.js:115
+msgid "Published products"
+msgstr "Опубліковані товари"
+
+#: admin/src/components/SyncPanel.js:119
+msgid "Sent by the plugin"
+msgstr "Надіслано плагіном"
+
+#: admin/src/components/SyncPanel.js:123
+msgid "In the AI search"
+msgstr "В AI-пошуку"
+
+#. translators: %s: number of products the search still takes in.
+#: admin/src/components/SyncPanel.js:132
+msgid "(%s still coming)"
+msgstr "(ще надходить %s)"
+
+#: admin/src/components/SyncPanel.js:138
+msgid "Last full sync"
+msgstr "Остання повна синхронізація"
+
+#: admin/src/components/SyncPanel.js:140
+msgid "Never"
+msgstr "Ніколи"
+
+#: admin/src/components/SyncPanel.js:167
+msgid ""
+"The plugin sends your published products to Appinio, so shoppers can find "
+"them with the AI search. Draft, private and trashed products are never sent."
+msgstr ""
+"Плагін надсилає ваші опубліковані товари в Appinio, щоб покупці знаходили їх "
+"через AI-пошук. Чернетки, приватні та видалені товари ніколи не надсилаються."
+
+#: admin/src/components/SyncPanel.js:176
+msgid "Removing products from the AI search…"
+msgstr "Видалення товарів з AI-пошуку…"
+
+#. translators: 1: products sent, 2: published products.
+#: admin/src/components/SyncPanel.js:182
+msgid ""
+"Sending products: %1$s of %2$s. Then the sync removes products that are not "
+"published."
+msgstr ""
+"Надсилання товарів: %1$s з %2$s. Потім синхронізація видаляє неопубліковані "
+"товари."
+
+#. translators: %s: number of products.
+#: admin/src/components/SyncPanel.js:197
+msgid "%s products could not be removed from the AI search in the last run."
+msgstr "Під час останнього запуску не вдалося видалити з AI-пошуку %s товарів."
+
+#: admin/src/components/SyncPanel.js:216
+msgid ""
+"Sends all published products again. Use it after a large import, or when "
+"products are missing in the search."
+msgstr ""
+"Знову надсилає всі опубліковані товари. Використовуйте після великого "
+"імпорту або коли товарів бракує в пошуку."
+
+#: admin/src/components/SyncPanel.js:225
+msgid "Sync products automatically"
+msgstr "Синхронізувати товари автоматично"
+
+#: admin/src/components/SyncPanel.js:226
+msgid ""
+"When on, a product is sent a few seconds after you create, change or delete "
+"it. Turn it off only while you run a large import, then run \"Sync all "
+"products\"."
+msgstr ""
+"Коли увімкнено, товар надсилається через кілька секунд після створення, "
+"зміни чи видалення. Вимикайте це лише на час великого імпорту, а потім "
+"запустіть «Синхронізувати всі товари»."
+
+#: admin/src/components/SyncPanel.js:237
+msgid "Details"
+msgstr "Подробиці"
+
+#: admin/src/components/SyncPanel.js:252 admin/src/components/SyncPanel.js:288
+msgid "Remove all products"
+msgstr "Видалити всі товари"
+
+#: admin/src/components/SyncPanel.js:255
+msgid ""
+"Removes your products from the AI search, for example before you remove the "
+"plugin. Your store does not change."
+msgstr ""
+"Видаляє ваші товари з AI-пошуку, наприклад перед видаленням плагіна. Ваш "
+"магазин не змінюється."
+
+#: admin/src/components/SyncPanel.js:266
+msgid "Remove all products from the AI search?"
+msgstr "Видалити всі товари з AI-пошуку?"
+
+#: admin/src/components/SyncPanel.js:273
+msgid ""
+"The AI search finds no products until you sync again. Your store and its "
+"products do not change."
+msgstr ""
+"AI-пошук не знаходитиме товарів, доки ви не синхронізуєте їх знову. Ваш "
+"магазин і його товари не змінюються."
+
+#. translators: 1: amount used, 2: explanation, e.g. "unlimited (your own key)".
+#: admin/src/components/UsageBars.js:29
+msgid "%1$s used, %2$s"
+msgstr "Використано %1$s, %2$s"
+
+#. translators: 1: amount used, 2: monthly limit, 3: percent used.
+#: admin/src/components/UsageBars.js:35
+msgid "%1$s of %2$s (%3$s%%)"
+msgstr "%1$s з %2$s (%3$s%%)"
+
+#: admin/src/components/UsageBars.js:71
+msgid "Searches"
+msgstr "Пошуки"
+
+#: admin/src/components/UsageBars.js:73 admin/src/components/UsageBars.js:89
+msgid "unlimited"
+msgstr "без обмежень"
+
+#: admin/src/components/UsageBars.js:76
+msgid ""
+"Each search a visitor runs counts as one. If you also use the Appinio chat, "
+"each chat message counts too. Syncing products does not count."
+msgstr ""
+"Кожен пошук відвідувача рахується як один. Якщо ви також використовуєте чат "
+"Appinio, кожне повідомлення в чаті теж рахується. Синхронізація товарів не "
+"рахується."
+
+#: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
+msgid "AI tokens"
+msgstr "AI-токени"
+
+#: admin/src/components/UsageBars.js:88
+msgid "unlimited (your own key)"
+msgstr "без обмежень (власний ключ)"
+
+#: admin/src/components/UsageBars.js:93
+msgid ""
+"The amount of text the AI reads and writes to understand searches and answer "
+"in chat. With your own AI key there is no token limit."
+msgstr ""
+"Обсяг тексту, який AI читає й пише, щоб розуміти пошукові запити та "
+"відповідати в чаті. З власним ключем AI ліміту токенів немає."
+
+#. translators: %s: date.
+#: admin/src/components/UsageBars.js:103
+msgid "The counts start again on %s."
+msgstr "Лічильники почнуться знову %s."
+
+#: admin/src/components/WidgetPanel.js:83
+msgid "Copied"
+msgstr "Скопійовано"
+
+#: admin/src/components/WidgetPanel.js:84
+msgid "Copy"
+msgstr "Копіювати"
+
+#: admin/src/components/WidgetPanel.js:97
+msgid "A click in the search field opens the AI search."
+msgstr "Клацання в полі пошуку відкриває AI-пошук."
+
+#: admin/src/components/WidgetPanel.js:101
+msgid ""
+"The search field keeps your standard search. It does not open the AI search."
+msgstr "Поле пошуку залишає ваш стандартний пошук. Воно не відкриває AI-пошук."
+
+#: admin/src/components/WidgetPanel.js:105
+msgid "The AI search button opens the AI search wherever you add it."
+msgstr "Кнопка AI-пошуку відкриває AI-пошук усюди, куди ви її додали."
+
+#: admin/src/components/WidgetPanel.js:109
+msgid "A search from the search field (Enter) shows AI results."
+msgstr "Пошук із поля пошуку (Enter) показує AI-результати."
+
+#: admin/src/components/WidgetPanel.js:113
+msgid ""
+"A search from the search field (Enter) shows the standard results of your "
+"store."
+msgstr ""
+"Пошук із поля пошуку (Enter) показує стандартні результати вашого магазину."
+
+#: admin/src/components/WidgetPanel.js:117
+msgid "\"Show all results\" in the AI search window shows AI results."
+msgstr "«Показати всі результати» у вікні AI-пошуку показує AI-результати."
+
+#: admin/src/components/WidgetPanel.js:121
+msgid ""
+"\"Show all results\" in the AI search window shows the standard results of "
+"your store."
+msgstr ""
+"«Показати всі результати» у вікні AI-пошуку показує стандартні результати "
+"вашого магазину."
+
+#: admin/src/components/WidgetPanel.js:154
+#: admin/src/components/WidgetPanel.js:828
+msgid "Button icon"
+msgstr "Іконка кнопки"
+
+#: admin/src/components/WidgetPanel.js:155
+msgid "Use this icon"
+msgstr "Використати цю іконку"
+
+#: admin/src/components/WidgetPanel.js:199
+msgid "warm winter jacket"
+msgstr "тепла зимова куртка"
+
+#: admin/src/components/WidgetPanel.js:238 blocks/search-button/index.js:59
+msgid "AI search"
+msgstr "AI-пошук"
+
+#: admin/src/components/WidgetPanel.js:256
+#: admin/src/components/WidgetPanel.js:705
+msgid "Search window"
+msgstr "Вікно пошуку"
+
+#: admin/src/components/WidgetPanel.js:270
+msgid "Opens only from the AI search button."
+msgstr "Відкривається лише з кнопки AI-пошуку."
+
+#: admin/src/components/WidgetPanel.js:274
+msgid "Opens from the search field and from the AI search button."
+msgstr "Відкривається з поля пошуку та з кнопки AI-пошуку."
+
+#: admin/src/components/WidgetPanel.js:279
+msgid "Light on a light store, dark on a dark store."
+msgstr "Світле у світлому магазині, темне в темному."
+
+#: admin/src/components/WidgetPanel.js:288
+#: admin/src/components/WidgetPanel.js:741
+msgid "AI search button"
+msgstr "Кнопка AI-пошуку"
+
+#: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
+msgid "Icon and text"
+msgstr "Іконка й текст"
+
+#: admin/src/components/WidgetPanel.js:300 blocks/search-button/index.js:94
+msgid "Icon only"
+msgstr "Лише іконка"
+
+#: admin/src/components/WidgetPanel.js:305
+msgid "Shows only where you add it. A click opens the same search window."
+msgstr ""
+"Показується лише там, куди ви її додали. Клацання відкриває те саме вікно "
+"пошуку."
+
+#: admin/src/components/WidgetPanel.js:328
+msgid "How the search works now"
+msgstr "Як зараз працює пошук"
+
+#: admin/src/components/WidgetPanel.js:404
+msgid "AI results"
+msgstr "AI-результати"
+
+#: admin/src/components/WidgetPanel.js:405
+msgid "Standard results"
+msgstr "Стандартні результати"
+
+#: admin/src/components/WidgetPanel.js:412
+msgid "How visitors open the AI search"
+msgstr "Як відвідувачі відкривають AI-пошук"
+
+#: admin/src/components/WidgetPanel.js:416
+msgid "Choose how visitors open the AI search window"
+msgstr "Оберіть, як відвідувачі відкривають вікно AI-пошуку"
+
+#: admin/src/components/WidgetPanel.js:425
+msgid "Search field and AI search button"
+msgstr "Поле пошуку й кнопка AI-пошуку"
+
+#: admin/src/components/WidgetPanel.js:429
+msgid ""
+"A click in the search field of your store opens the AI search. The plugin "
+"finds the search field of most themes by itself. The AI search button also "
+"opens it, wherever you add it."
+msgstr ""
+"Клацання в полі пошуку вашого магазину відкриває AI-пошук. Плагін сам "
+"знаходить поле пошуку більшості тем. Кнопка AI-пошуку теж відкриває його, "
+"усюди, куди ви її додали."
+
+#: admin/src/components/WidgetPanel.js:436
+msgid "Only the AI search button"
+msgstr "Лише кнопка AI-пошуку"
+
+#: admin/src/components/WidgetPanel.js:440
+msgid ""
+"The search field of your store keeps your standard search, as before. "
+"Visitors open the AI search with the AI search button."
+msgstr ""
+"Поле пошуку вашого магазину залишає ваш стандартний пошук, як раніше. "
+"Відвідувачі відкривають AI-пошук кнопкою AI-пошуку."
+
+#: admin/src/components/WidgetPanel.js:453
+msgid ""
+"Add the AI search button later on the Widget tab. Without it, visitors "
+"cannot open the AI search."
+msgstr ""
+"Додайте кнопку AI-пошуку пізніше на вкладці «Віджет». Без неї відвідувачі не "
+"можуть відкрити AI-пошук."
+
+#: admin/src/components/WidgetPanel.js:458
+msgid ""
+"Add the AI search button to your pages. Without it, visitors cannot open the "
+"AI search. <a>How to add the button</a>"
+msgstr ""
+"Додайте кнопку AI-пошуку на свої сторінки. Без неї відвідувачі не можуть "
+"відкрити AI-пошук. <a>Як додати кнопку</a>"
+
+#: admin/src/components/WidgetPanel.js:468
+msgid ""
+"Later, on the Widget tab, you can also add an AI search button to your pages."
+msgstr ""
+"Пізніше на вкладці «Віджет» ви також можете додати на свої сторінки кнопку "
+"AI-пошуку."
+
+#: admin/src/components/WidgetPanel.js:480
+msgid "The AI search does not open?"
+msgstr "AI-пошук не відкривається?"
+
+#: admin/src/components/WidgetPanel.js:486
+msgid ""
+"Some themes hide their search field from the plugin. Then there are two "
+"fixes."
+msgstr "Деякі теми ховають своє поле пошуку від плагіна. Тоді є два рішення."
+
+#: admin/src/components/WidgetPanel.js:494
+msgid ""
+"The easiest: add the AI search button. You can do it later on the Widget tab."
+msgstr ""
+"Найпростіше: додайте кнопку AI-пошуку. Це можна зробити пізніше на вкладці "
+"«Віджет»."
+
+#: admin/src/components/WidgetPanel.js:499
+msgid "The easiest: add the AI search button. <a>How to add the button</a>"
+msgstr "Найпростіше: додайте кнопку AI-пошуку. <a>Як додати кнопку</a>"
+
+#: admin/src/components/WidgetPanel.js:507
+msgid ""
+"Or enter the CSS selector of your search field below. Ask your web developer "
+"for it."
+msgstr ""
+"Або введіть нижче CSS-селектор свого поля пошуку. Запитайте його у свого "
+"веброзробника."
+
+#: admin/src/components/WidgetPanel.js:515
+msgid "How the plugin finds the field"
+msgstr "Як плагін знаходить поле"
+
+#: admin/src/components/WidgetPanel.js:523
+msgid "Find it automatically"
+msgstr "Знаходити автоматично"
+
+#: admin/src/components/WidgetPanel.js:530
+msgid "Custom CSS selector"
+msgstr "Власний CSS-селектор"
+
+#: admin/src/components/WidgetPanel.js:542
+msgid "CSS selector"
+msgstr "CSS-селектор"
+
+#: admin/src/components/WidgetPanel.js:546
+msgid "For example: #search-input or .header .search-field"
+msgstr "Наприклад: #search-input або .header .search-field"
+
+#: admin/src/components/WidgetPanel.js:566
+msgid "Search results"
+msgstr "Результати пошуку"
+
+#: admin/src/components/WidgetPanel.js:569
+msgid ""
+"Choose which results visitors see on the search results page. AI results: "
+"products from the AI search, and pages and posts from your standard search. "
+"Standard results: the page your store shows without this plugin."
+msgstr ""
+"Оберіть, які результати відвідувачі бачать на сторінці результатів пошуку. "
+"AI-результати: товари з AI-пошуку, а сторінки й записи — з вашого "
+"стандартного пошуку. Стандартні результати: сторінка, яку ваш магазин "
+"показує без цього плагіна."
+
+#: admin/src/components/WidgetPanel.js:576
+msgid "After a search from the search field (Enter)"
+msgstr "Після пошуку з поля пошуку (Enter)"
+
+#: admin/src/components/WidgetPanel.js:580
+msgid ""
+"Choose standard results when another plugin builds this page, or when you "
+"keep your standard search."
+msgstr ""
+"Оберіть стандартні результати, коли цю сторінку будує інший плагін або коли "
+"ви залишаєте свій стандартний пошук."
+
+#: admin/src/components/WidgetPanel.js:598
+msgid "After \"Show all results\" in the AI search window"
+msgstr "Після «Показати всі результати» у вікні AI-пошуку"
+
+#: admin/src/components/WidgetPanel.js:602
+msgid "AI results show the same products as the AI search window."
+msgstr "AI-результати показують ті самі товари, що й вікно AI-пошуку."
+
+#: admin/src/components/WidgetPanel.js:625
+msgid "Add the AI search button"
+msgstr "Додайте кнопку AI-пошуку"
+
+#: admin/src/components/WidgetPanel.js:628
+msgid ""
+"A button that opens the AI search. It shows only where you add it. Add it in "
+"one of these ways:"
+msgstr ""
+"Кнопка, що відкриває AI-пошук. Вона показується лише там, куди ви її додали. "
+"Додайте її одним із цих способів:"
+
+#: admin/src/components/WidgetPanel.js:635
+msgid ""
+"Pages and posts in the block editor: click +, search for \"AI search "
+"button\" and add the block."
+msgstr ""
+"Сторінки та записи в блоковому редакторі: натисніть +, знайдіть «Кнопка AI-"
+"пошуку» і додайте блок."
+
+#: admin/src/components/WidgetPanel.js:641
+msgid ""
+"The header of a block theme: go to Appearance → Editor, open the header and "
+"add the block \"AI search button\"."
+msgstr ""
+"Шапка блокової теми: перейдіть у Зовнішній вигляд → Редактор, відкрийте "
+"шапку й додайте блок «Кнопка AI-пошуку»."
+
+#: admin/src/components/WidgetPanel.js:647
+msgid ""
+"Classic editor, widget areas and page builders: paste this shortcode where "
+"the button goes."
+msgstr ""
+"Класичний редактор, області віджетів і конструктори сторінок: вставте цей "
+"шорткод туди, де має бути кнопка."
+
+#: admin/src/components/WidgetPanel.js:656
+msgid "Button styles and shortcode options"
+msgstr "Стилі кнопки й параметри шорткоду"
+
+#: admin/src/components/WidgetPanel.js:663
+msgid "Icon and text: the icon and the label. This is the default."
+msgstr "Іконка й текст: іконка й текст кнопки. Це типовий стиль."
+
+#: admin/src/components/WidgetPanel.js:669
+msgid ""
+"Icon only: a small button with the icon. Visitors see the label when they "
+"point at the button, and screen readers read it."
+msgstr ""
+"Лише іконка: маленька кнопка з іконкою. Відвідувачі бачать текст, коли "
+"наводять на кнопку, а програми зчитування з екрана його читають."
+
+#: admin/src/components/WidgetPanel.js:676
+msgid ""
+"Choose the style of each button in the block settings (Style). With the "
+"shortcode, add variant=\"icon\":"
+msgstr ""
+"Оберіть стиль кожної кнопки в налаштуваннях блоку (Стиль). У шорткоді "
+"додайте variant=\"icon\":"
+
+#: admin/src/components/WidgetPanel.js:686
+msgid ""
+"One button with its own label: set Label in the block settings, or add it to "
+"the shortcode:"
+msgstr ""
+"Одна кнопка з власним текстом: задайте Текст у налаштуваннях блоку або "
+"додайте його до шорткоду:"
+
+#: admin/src/components/WidgetPanel.js:701
+msgid "Look"
+msgstr "Вигляд"
+
+#: admin/src/components/WidgetPanel.js:711
+msgid "Widget theme"
+msgstr "Тема віджета"
+
+#: admin/src/components/WidgetPanel.js:712
+msgid ""
+"Colours of the search window. They apply to both ways: the search field and "
+"the button. \"Auto\" follows the background of your store."
+msgstr ""
+"Кольори вікна пошуку. Вони діють для обох способів: поля пошуку й кнопки. "
+"«Авто» підлаштовується під фон вашого магазину."
+
+#: admin/src/components/WidgetPanel.js:720
+msgid "Light"
+msgstr "Світла"
+
+#: admin/src/components/WidgetPanel.js:724
+msgid "Dark"
+msgstr "Темна"
+
+#: admin/src/components/WidgetPanel.js:728
+msgid "Auto (match store background)"
+msgstr "Авто (за фоном магазину)"
+
+#: admin/src/components/WidgetPanel.js:749
+msgid "Button label"
+msgstr "Текст кнопки"
+
+#: admin/src/components/WidgetPanel.js:753
+msgid "Leave empty to show \"AI search\" in the language of the visitor."
+msgstr "Залиште порожнім, щоб показувати «AI search» мовою відвідувача."
+
+#: admin/src/components/WidgetPanel.js:765
+msgid "Button colour"
+msgstr "Колір кнопки"
+
+#: admin/src/components/WidgetPanel.js:788
+msgid "The default is blue. Clear the colour to go back to it."
+msgstr "Типовий колір — синій. Очистьте колір, щоб повернутися до нього."
+
+#: admin/src/components/WidgetPanel.js:796
+msgid "Button text colour"
+msgstr "Колір тексту кнопки"
+
+#: admin/src/components/WidgetPanel.js:819
+msgid "The default is white. Clear the colour to go back to it."
+msgstr "Типовий колір — білий. Очистьте колір, щоб повернутися до нього."
+
+#: admin/src/components/WidgetPanel.js:846
+msgid "Choose icon"
+msgstr "Вибрати іконку"
+
+#: admin/src/components/WidgetPanel.js:863
+msgid "Remove"
+msgstr "Видалити"
+
+#: admin/src/components/WidgetPanel.js:871
+msgid ""
+"Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
+msgstr ""
+"Замінює іконку-іскру. Невелике квадратне зображення, показується розміром 16 "
+"× 16 пікселів."
+
+#: admin/src/components/WidgetPanel.js:898
+msgid "You have unsaved changes."
+msgstr "У вас є незбережені зміни."
+
+#: admin/src/components/WidgetPanel.js:911
+msgid "Preview"
+msgstr "Попередній перегляд"
+
+#: admin/src/components/WidgetPanel.js:917
+msgid "Simplified pictures. Open your store to try the real search."
+msgstr ""
+"Спрощені зображення. Відкрийте свій магазин, щоб спробувати справжній пошук."
+
+#: admin/src/components/Wizard.js:44
+msgid "Could not start the sync."
+msgstr "Не вдалося запустити синхронізацію."
+
+#: admin/src/components/Wizard.js:69
+msgid ""
+"The plugin sends your published products to Appinio. Appinio builds the AI "
+"search index from them. A large catalogue takes a few minutes; you can go on "
+"while it runs."
+msgstr ""
+"Плагін надсилає ваші опубліковані товари в Appinio. Appinio будує з них "
+"індекс AI-пошуку. Великий каталог займає кілька хвилин; ви можете "
+"продовжувати, поки це триває."
+
+#. translators: 1: products sent, 2: published products.
+#: admin/src/components/Wizard.js:78
+msgid "%1$s of %2$s products sent"
+msgstr "Надіслано %1$s з %2$s товарів"
+
+#. translators: %s: products in the search index.
+#: admin/src/components/Wizard.js:86
+msgid "%s indexed"
+msgstr "Проіндексовано: %s"
+
+#: admin/src/components/Wizard.js:97
+msgid "Continue while it runs"
+msgstr "Продовжити, поки триває"
+
+#: admin/src/components/Wizard.js:98
+msgid "Continue"
+msgstr "Продовжити"
+
+#: admin/src/components/Wizard.js:150
+msgid "Connect your store"
+msgstr "Під'єднайте свій магазин"
+
+#: admin/src/components/Wizard.js:151
+msgid "First sync"
+msgstr "Перша синхронізація"
+
+#: admin/src/components/Wizard.js:152
+msgid "Search widget"
+msgstr "Віджет пошуку"
+
+#: admin/src/components/Wizard.js:214
+msgid "Your store is connected. Choose how the search looks, then finish."
+msgstr "Ваш магазин під'єднано. Виберіть, як виглядає пошук, і завершіть."
+
+#: admin/src/components/Wizard.js:222
+msgid "Finish"
+msgstr "Завершити"
 
 #: blocks/search-button/index.js:69
 msgid "Button"
@@ -603,15 +1545,15 @@ msgstr ""
 msgid "Style"
 msgstr "Стиль"
 
-#: blocks/search-button/index.js:89
-msgid "Icon and text"
-msgstr "Іконка й текст"
+#: blocks/search-button/index.js:87
+msgid ""
+"Icon only: a small button with the icon. Visitors see the label when they "
+"point at it, and screen readers read it."
+msgstr ""
+"Лише іконка: маленька кнопка з іконкою. Відвідувачі бачать текст, коли "
+"наводять на неї, а програми зчитування з екрана його читають."
 
-#: blocks/search-button/index.js:90
-msgid "Icon only"
-msgstr "Лише іконка"
-
-#: blocks/search-button/index.js:103
+#: blocks/search-button/index.js:107
 msgid ""
 "Set the public search key in the Appinio Search settings. Until then, the "
 "button is not shown on the store."
@@ -619,7 +1561,7 @@ msgstr ""
 "Укажіть публічний ключ пошуку в налаштуваннях Appinio Search. Доти кнопка не "
 "показується в магазині."
 
-#: blocks/search-button/index.js:108
+#: blocks/search-button/index.js:112
 msgid "Open settings"
 msgstr "Відкрити налаштування"
 
@@ -647,23 +1589,3 @@ msgstr "ші"
 msgctxt "block keyword"
 msgid "appinio"
 msgstr "appinio"
-
-
-#~ msgid "Getting started"
-#~ msgstr "Початок роботи"
-
-#~ msgid "Create a free account at %s."
-#~ msgstr "Створіть безкоштовний обліковий запис на %s."
-
-#~ msgid "Copy your API key from the %s under Sites > API Keys."
-#~ msgstr "Скопіюйте свій API-ключ із %s у розділі Sites > API Keys."
-
-#~ msgid "Paste it below, save, then run Sync All Products."
-#~ msgstr ""
-#~ "Вставте його нижче, збережіть і запустіть «Синхронізувати всі товари»."
-
-#~ msgid "Create a free Appinio account"
-#~ msgstr "Створити безкоштовний обліковий запис Appinio"
-
-#~ msgid "Synced"
-#~ msgstr "Синхронізовано"

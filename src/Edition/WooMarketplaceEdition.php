@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Appinio\Edition;
 
 use Appinio\Admin\WooBilling;
+use Appinio\Billing\BillingUpstream;
 use Appinio\Plugin;
 
 if (! defined('ABSPATH')) {
@@ -50,29 +51,18 @@ final class WooMarketplaceEdition implements Edition
         return null;
     }
 
-    public function registrationIntro(): string
-    {
-        return __('Create your Appinio account right here — we\'ll email you a 6-digit code to confirm.', 'appinio-search');
-    }
-
     public function register(): void
     {
-        $this->billing()->register();
         add_action('init', [$this, 'loadTranslations']);
     }
 
-    public function renderBillingPanel(): void
+    public function billing(): BillingUpstream
     {
-        $this->billing()->render();
+        return $this->billing ??= new WooBilling;
     }
 
     public function loadTranslations(): void
     {
         load_plugin_textdomain('appinio-search', false, \dirname(Plugin::instance()->basename()) . '/languages');
-    }
-
-    private function billing(): WooBilling
-    {
-        return $this->billing ??= new WooBilling;
     }
 }

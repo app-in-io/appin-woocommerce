@@ -22,7 +22,7 @@ final class SearchButton
 
     public const STYLE = 'appinio-search-button';
 
-    /** Admin settings (Admin\ButtonSettings); they apply to every button on the store. */
+    /** Admin settings (Settings\WidgetSettings, Widget tab); they apply to every button on the store. */
     public const OPTION_LABEL = 'appinio_button_label';
 
     public const OPTION_COLOR = 'appinio_button_color';
@@ -33,7 +33,7 @@ final class SearchButton
 
     /**
      * Every button option. uninstall.php lists them as literals (it runs without the
-     * autoloader); ButtonSettingsTest checks that it lists all of these.
+     * autoloader); SettingsControllerTest checks that it lists all of these.
      *
      * @var list<string>
      */

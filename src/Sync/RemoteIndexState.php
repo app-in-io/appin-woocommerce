@@ -25,7 +25,7 @@ if (! defined('ABSPATH')) {
  */
 final class RemoteIndexState
 {
-    private const CACHE_KEY = 'appinio_remote_counts';
+    public const CACHE_KEY = 'appinio_remote_counts';
 
     private const CACHE_TTL = 30;
 

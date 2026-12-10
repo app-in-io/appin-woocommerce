@@ -1,0 +1,343 @@
+/**
+ * The admin app on WooCommerce → Appinio Search.
+ *
+ * The dev harness sends plugin API calls to a remote sandbox, so every plugin route that
+ * would call Appinio is answered in the browser (`mockRoute`). Routes that stay inside
+ * WordPress (settings, onboarding, a refused key) run for real.
+ */
+const { test, expect } = require( '@playwright/test' );
+const { connect, disconnect, option, wp } = require( './wp' );
+
+const PAGE = '/wp-admin/admin.php?page=appinio-search';
+
+const STATUS = {
+	running: false,
+	operation: 'sync',
+	published: 12,
+	synced: 12,
+	last_sync: '2026-12-09 10:00:00',
+	delete_failed: 0,
+	indexed: 12,
+	pending: 0,
+	index_status: 'completed',
+	drift: false,
+};
+
+const ACCOUNT = {
+	account: { email: 'o***@shop.test', domain: 'woo.app-in.local', connected_at: '2026-12-01T10:00:00Z' },
+	keys: { public_key: 'pk_test_e2e', secret_key_prefix: 'sk_test_e2e' },
+	plan: { code: 'free', label: 'Free', status: 'free', trial_ends_at: null, current_period_ends_at: null, price: null, currency: 'EUR', source: 'none' },
+	usage: { requests: { used: 812, limit: 1000 }, tokens: { used: 1200, limit: 500000 }, resets_at: '2027-01-01T00:00:00Z' },
+	byok: false,
+	actions: { can_upgrade: true, can_manage: false, can_cancel: false },
+	upgrade: { plan: 'pro', label: 'Pro', price: 29, currency: 'EUR' },
+};
+
+/**
+ * A notice by its text. A notice also speaks its text into the screen-reader live region,
+ * so the text is on the page twice.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {string} text
+ */
+const notice = ( page, text ) => page.locator( '.components-notice' ).getByText( text );
+
+const LLM = {
+	provider: 'appin',
+	model: null,
+	default_model: 'gpt-6-luna',
+	default_models: { openai: 'gpt-6-luna', anthropic: 'claude-haiku-e2e' },
+	key_set: false,
+	key_last4: null,
+	endpoint_set: false,
+	api_version: null,
+};
+
+/**
+ * Answer one plugin route in the browser.
+ *
+ * @param {import('@playwright/test').Page} page
+ * @param {string} route  Path after `appinio/v1`, e.g. `/status`.
+ * @param {Object} body
+ * @param {number} status
+ */
+async function mockRoute( page, route, body, status = 200 ) {
+	const pattern = new RegExp( `appinio(/|%2F)v1${ route.replace( /\//g, '(/|%2F)' ) }(\\?|&|$)` );
+
+	await page.route( pattern, ( request ) =>
+		request.fulfill( { status, contentType: 'application/json', body: JSON.stringify( body ) } )
+	);
+}
+
+test.describe( 'not connected: the wizard', () => {
+	test.beforeEach( () => disconnect() );
+
+	test( 'asks for consent, then shows the reconnect-safe code step and goes to the tabs on a reconnect', async ( { page } ) => {
+		await mockRoute( page, '/connect/request-otp', { status: 'sent', email: 'owner@shop.test', resend_in: 60 } );
+		await mockRoute( page, '/connect/verify', { connected: true, created: false, onboarding: false } );
+		await mockRoute( page, '/status', STATUS );
+
+		await page.goto( PAGE );
+		await expect( page.getByRole( 'heading', { name: 'Connect your store' } ) ).toBeVisible();
+		await expect( page.locator( '#appinio-admin-root' ).getByRole( 'tab' ) ).toHaveCount( 0 );
+
+		await page.getByLabel( 'Email' ).fill( 'owner@shop.test' );
+		const send = page.getByRole( 'button', { name: 'Send code' } );
+		await expect( send ).toBeDisabled();
+		await page.getByRole( 'checkbox' ).check();
+		await expect( send ).toBeEnabled();
+		await send.click();
+
+		await expect( notice( page, 'only the address it was registered with gets a code' ) ).toBeVisible();
+		await expect( page.getByRole( 'button', { name: /Resend code \(\d+ s\)/ } ) ).toBeDisabled();
+
+		await page.getByLabel( 'Verification code' ).fill( '123456' );
+		await page.getByRole( 'button', { name: 'Verify & connect' } ).click();
+
+		// A reconnect (site.created = false) skips the first run.
+		await expect( page.getByRole( 'tab', { name: 'Sync' } ) ).toBeVisible();
+		await expect( page.getByRole( 'heading', { name: 'Product sync' } ) ).toBeVisible();
+	} );
+
+	test( 'refuses a public key without calling Appinio', async ( { page } ) => {
+		await page.goto( PAGE );
+		await page.getByRole( 'button', { name: 'Enter the key' } ).click();
+		await page.getByLabel( 'Secret key' ).fill( 'pk_live_abc' );
+		await page.getByRole( 'button', { name: 'Connect', exact: true } ).click();
+
+		await expect( notice( page, 'This is the public key.' ) ).toBeVisible();
+		expect( option( 'appinio_api_key' ) ).toBe( '' );
+	} );
+
+	test( 'runs a new store through first sync and widget, then saves and finishes', async ( { page } ) => {
+		// The verify answer of a new store; the real route also sets the first-run flag.
+		await mockRoute( page, '/connect/request-otp', { status: 'sent', email: 'new@shop.test', resend_in: 60 } );
+		await page.route( /appinio(\/|%2F)v1(\/|%2F)connect(\/|%2F)verify/, async ( request ) => {
+			wp( 'option', 'update', 'appinio_api_key', 'sk_test_e2e' );
+			wp( 'option', 'update', 'appinio_onboarding_pending', '1' );
+			await request.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( { connected: true, created: true, onboarding: true } ) } );
+		} );
+		await mockRoute( page, '/status', { ...STATUS, running: true, synced: 4 } );
+		await mockRoute( page, '/sync', { ...STATUS, running: true, synced: 4 } );
+
+		await page.goto( PAGE );
+		await page.getByLabel( 'Email' ).fill( 'new@shop.test' );
+		await page.getByRole( 'checkbox' ).check();
+		await page.getByRole( 'button', { name: 'Send code' } ).click();
+		await page.getByLabel( 'Verification code' ).fill( '123456' );
+		await page.getByRole( 'button', { name: 'Verify & connect' } ).click();
+
+		await expect( page.getByRole( 'heading', { name: 'First sync' } ) ).toBeVisible();
+		await expect( page.getByText( '4 of 12 products sent' ) ).toBeVisible();
+		await page.getByRole( 'button', { name: 'Continue while it runs' } ).click();
+
+		await expect( page.getByRole( 'heading', { name: 'Search widget' } ) ).toBeVisible();
+		await expect( page.getByRole( 'radio', { name: 'Search field and AI search button' } ) ).toBeChecked();
+		await expect( page.getByText( 'You have unsaved changes.' ) ).toBeHidden();
+		await page.getByLabel( 'Widget theme' ).selectOption( 'dark' );
+		await page.getByRole( 'button', { name: 'Finish' } ).click();
+
+		await expect( page.getByRole( 'tab', { name: 'Widget' } ) ).toBeVisible();
+		expect( option( 'appinio_widget_theme' ) ).toBe( 'dark' );
+		expect( option( 'appinio_onboarding_pending' ) ).toBe( '' );
+	} );
+} );
+
+test.describe( 'connected: the tabs', () => {
+	test.beforeEach( async ( { page } ) => {
+		connect();
+		await mockRoute( page, '/status', STATUS );
+		await mockRoute( page, '/account', ACCOUNT );
+		await mockRoute( page, '/llm', LLM );
+	} );
+
+	test( 'shows the three tabs and the subscription', async ( { page } ) => {
+		await page.goto( PAGE );
+		await expect( page.locator( '#appinio-admin-root' ).getByRole( 'tab' ) ).toHaveText( [ 'Sync', 'Widget', 'Plan & account' ] );
+		await expect( notice( page, 'The AI search works. Shoppers can find all 12' ) ).toBeVisible();
+		await expect( page.getByRole( 'link', { name: 'Open your store' } ) ).toBeVisible();
+		// The counts are a detail behind a fold.
+		await expect( page.getByRole( 'row', { name: /Published products\s+12/ } ) ).toBeHidden();
+		await page.getByText( 'Details', { exact: true } ).click();
+		await expect( page.getByRole( 'row', { name: /Published products\s+12/ } ) ).toBeVisible();
+
+		await page.getByRole( 'tab', { name: 'Plan & account' } ).click();
+		await expect( page ).toHaveURL( /tab=subscription/ );
+		await expect( page.getByRole( 'heading', { name: 'Your plan' } ) ).toBeVisible();
+		await expect( page.getByText( 'Free', { exact: true } ) ).toBeVisible();
+		await expect( page.getByText( '812 of 1,000 (81%)' ) ).toBeVisible();
+		await expect( page.getByRole( 'button', { name: 'Upgrade to Pro' } ) ).toBeVisible();
+		await expect( page.getByRole( 'link', { name: 'support@app-in.io' } ) ).toHaveAttribute( 'href', 'mailto:support@app-in.io' );
+
+		// Keys and the AI provider sit behind folds under "Advanced".
+		await expect( page.getByText( 'pk_test_e2e', { exact: true } ) ).toBeHidden();
+		await page.getByText( 'Account & keys', { exact: true } ).click();
+		await page.locator( 'summary', { hasText: 'AI provider' } ).click();
+		await expect( page.getByText( 'pk_test_e2e', { exact: true } ) ).toBeVisible();
+		await expect( page.getByText( 'sk_test_e2e…' ) ).toBeVisible();
+		await expect( page.getByLabel( 'AI provider' ) ).toHaveValue( 'appin' );
+		// Nothing changed yet: no save button.
+		await expect( page.getByRole( 'button', { name: 'Save AI provider' } ) ).toHaveCount( 0 );
+
+		await page.getByRole( 'button', { name: 'Disconnect store' } ).click();
+		const dialog = page.getByRole( 'dialog', { name: 'Disconnect this store?' } );
+		await expect( dialog ).toBeVisible();
+		await dialog.getByRole( 'button', { name: 'Cancel' } ).click();
+		await expect( dialog ).toHaveCount( 0 );
+	} );
+
+	test( 'waits for a paid plan to activate after Stripe Checkout', async ( { page } ) => {
+		// The first answers say the payment is being applied; then Pro is active.
+		let reads = 0;
+		await page.unroute( /appinio(\/|%2F)v1(\/|%2F)account/ );
+		await page.route( /appinio(\/|%2F)v1(\/|%2F)account/, ( request ) => {
+			reads++;
+			const plan = reads < 3
+				? { ...ACCOUNT.plan, status: 'activating' }
+				: { ...ACCOUNT.plan, code: 'pro', label: 'Pro', status: 'active' };
+			const actions = { can_upgrade: false, can_manage: reads >= 3, can_cancel: false };
+
+			return request.fulfill( { status: 200, contentType: 'application/json', body: JSON.stringify( { ...ACCOUNT, plan, actions } ) } );
+		} );
+
+		await page.goto( `${ PAGE }&tab=subscription&appinio_return=checkout` );
+		await expect( notice( page, 'Payment received. Your plan is being activated.' ) ).toBeVisible();
+		await expect( page.getByText( 'Activating', { exact: true } ) ).toBeVisible();
+		await expect( page.getByRole( 'button', { name: 'Upgrade to Pro' } ) ).toHaveCount( 0 );
+		await expect( page.getByText( 'managed by Appinio support' ) ).toHaveCount( 0 );
+
+		await expect( notice( page, 'Payment done. Your Pro plan is active.' ) ).toBeVisible( { timeout: 20000 } );
+		await expect( page.getByRole( 'button', { name: 'Manage payment and invoices' } ) ).toBeVisible();
+	} );
+
+	test( 'says nothing was charged after a cancelled checkout', async ( { page } ) => {
+		await page.goto( `${ PAGE }&tab=subscription&appinio_return=cancelled` );
+		await expect( notice( page, 'Checkout was cancelled. Nothing was charged.' ) ).toBeVisible();
+	} );
+
+	test( 'fills in the recommended model of a provider', async ( { page } ) => {
+		await page.goto( `${ PAGE }&tab=subscription` );
+		await page.locator( 'summary', { hasText: 'AI provider' } ).click();
+		await page.getByLabel( 'AI provider' ).selectOption( 'anthropic' );
+
+		await expect( page.getByLabel( 'Model' ) ).toHaveValue( 'claude-haiku-e2e' );
+		await expect( page.getByText( 'Appinio recommends claude-haiku-e2e for this provider.' ) ).toBeVisible();
+	} );
+
+	test( 'old products in the search: auto-sync is off', async ( { page } ) => {
+		await page.unroute( /appinio(\/|%2F)v1(\/|%2F)status/ );
+		await mockRoute( page, '/status', { ...STATUS, indexed: 240, auto_sync: false, cleaned: false } );
+		await mockRoute( page, '/sync', { ...STATUS, running: true, synced: 0 } );
+		await page.goto( PAGE );
+
+		await expect( notice( page, 'is off, so products that you unpublished or deleted stayed in the search' ) ).toBeVisible();
+		const started = page.waitForRequest( ( r ) => /appinio(\/|%2F)v1(\/|%2F)sync/.test( r.url() ) && r.method() === 'POST' );
+		await page.locator( '.appinio-status' ).getByRole( 'button', { name: 'Turn the setting on and sync all products' } ).click();
+		await started;
+		expect( option( 'appinio_auto_sync' ) ).toBe( '1' );
+	} );
+
+	test( 'old products in the search: no sync removed them yet', async ( { page } ) => {
+		await page.unroute( /appinio(\/|%2F)v1(\/|%2F)status/ );
+		await mockRoute( page, '/status', { ...STATUS, indexed: 240, auto_sync: true, cleaned: false } );
+		await page.goto( PAGE );
+
+		await expect( notice( page, 'Sync all products: the sync also removes them from the search.' ) ).toBeVisible();
+		await expect( page.locator( '.appinio-status' ).getByRole( 'button', { name: 'Sync all products' } ) ).toBeVisible();
+		await expect( page.locator( '.appinio-status' ).getByRole( 'link', { name: 'Write to support' } ) ).toHaveCount( 0 );
+	} );
+
+	test( 'old products in the search: only support can remove them', async ( { page } ) => {
+		await page.unroute( /appinio(\/|%2F)v1(\/|%2F)status/ );
+		await mockRoute( page, '/status', { ...STATUS, indexed: 240, auto_sync: true, cleaned: true } );
+		await page.goto( PAGE );
+
+		await expect( notice( page, 'The AI search has 240 products, but your store has 12 published products.' ) ).toBeVisible();
+		await expect( notice( page, 'the plugin cannot find them any more. Appinio support can remove them.' ) ).toBeVisible();
+		await expect( page.locator( '.appinio-status' ).getByRole( 'link', { name: 'Write to support' } ) ).toHaveAttribute( 'href', 'mailto:support@app-in.io' );
+	} );
+
+	test( 'saves the widget settings', async ( { page } ) => {
+		await page.goto( `${ PAGE }&tab=widget` );
+		await page.getByLabel( 'Widget theme' ).selectOption( 'auto' );
+		await page.getByText( 'The AI search does not open?' ).click();
+		await page.getByLabel( 'Custom CSS selector' ).check();
+		await page.getByLabel( 'CSS selector', { exact: true } ).fill( '#site-search' );
+		await page.getByLabel( 'Button label' ).fill( 'Find it' );
+		await page.getByRole( 'radio', { name: 'Standard results' } ).first().check();
+		await expect( page.locator( '.appinio-preview__button' ).first() ).toHaveText( /Find it/ );
+		await expect( page.getByText( 'You have unsaved changes.' ) ).toBeVisible();
+		await page.getByRole( 'button', { name: 'Save changes' } ).click();
+		await expect( notice( page, 'Settings saved.' ) ).toBeVisible();
+		await expect( page.getByText( 'You have unsaved changes.' ) ).toBeHidden();
+
+		await page.reload();
+		await expect( page.getByLabel( 'Widget theme' ) ).toHaveValue( 'auto' );
+		await expect( page.getByLabel( 'CSS selector', { exact: true } ) ).toHaveValue( '#site-search' );
+		await expect( page.getByLabel( 'Button label' ) ).toHaveValue( 'Find it' );
+		await expect( page.getByRole( 'radio', { name: 'Standard results' } ).first() ).toBeChecked();
+		expect( option( 'appinio_search_selector' ) ).toBe( '#site-search' );
+	} );
+
+	test( 'puts the decisions first and the look last', async ( { page } ) => {
+		await page.goto( `${ PAGE }&tab=widget` );
+
+		await expect( page.locator( '.appinio-widget__form .appinio-card__title' ) ).toHaveText( [
+			'How visitors open the AI search',
+			'Search results',
+			'Add the AI search button',
+			'Look',
+		] );
+		await expect( page.getByRole( 'radio', { name: 'Search field and AI search button' } ) ).toBeChecked();
+		await expect( page.locator( '.appinio-summary' ) ).toContainText( 'A click in the search field opens the AI search.' );
+
+		await page.getByText( 'The AI search does not open?' ).click();
+		await page.locator( '#appinio-open' ).getByRole( 'button', { name: 'How to add the button' } ).click();
+		await expect( page.locator( '#appinio-button' ) ).toBeInViewport();
+		await expect( page.locator( '#appinio-button' ) ).toContainText( 'Appearance → Editor' );
+		await page.getByText( 'Button styles and shortcode options' ).click();
+		await expect( page.locator( '#appinio-button' ) ).toContainText( 'variant="icon"' );
+		await expect( page.locator( '.appinio-sample__style' ) ).toHaveText( [ /Icon and text/, /Icon only/ ] );
+	} );
+
+	test( 'keeps the standard search and offers AI search only through the button', async ( { page } ) => {
+		await page.goto( `${ PAGE }&tab=widget` );
+		await page.getByRole( 'radio', { name: 'Only the AI search button' } ).check();
+
+		await expect( page.locator( '#appinio-open .components-notice' ) ).toContainText( 'Without it, visitors cannot open the AI search.' );
+		await expect( page.getByText( 'The AI search does not open?' ) ).toBeHidden();
+		await expect( page.locator( '.appinio-summary' ) ).toContainText( 'The search field keeps your standard search.' );
+
+		const results = page.locator( '#appinio-admin-root' );
+		await results.getByRole( 'radiogroup', { name: 'After a search from the search field (Enter)' } ).getByLabel( 'Standard results' ).check();
+		await results.getByRole( 'radiogroup', { name: 'After "Show all results" in the AI search window' } ).getByLabel( 'Standard results' ).check();
+		await expect( page.locator( '.appinio-summary' ) ).toContainText( '"Show all results" in the AI search window shows the standard results of your store.' );
+		await page.getByRole( 'button', { name: 'Save changes' } ).click();
+		await expect( notice( page, 'Settings saved.' ) ).toBeVisible();
+
+		expect( option( 'appinio_field_opens' ) ).toBe( '0' );
+		expect( option( 'appinio_results_page' ) ).toBe( '0' );
+		expect( option( 'appinio_show_all' ) ).toBe( 'standard' );
+	} );
+
+	test( 'copies the button shortcode', async ( { page } ) => {
+		// The harness is plain http, where browsers have no Clipboard API: stand one in.
+		await page.addInitScript( () => {
+			Object.defineProperty( window.navigator, 'clipboard', {
+				value: { writeText: async ( text ) => ( window.copiedText = text ) },
+			} );
+		} );
+		await page.goto( `${ PAGE }&tab=widget` );
+		await page.getByRole( 'button', { name: 'Copy', exact: true } ).click();
+
+		await expect( page.getByRole( 'button', { name: 'Copied' } ) ).toBeVisible();
+		expect( await page.evaluate( () => window.copiedText ) ).toBe( '[appinio_search_button]' );
+	} );
+
+	test( 'selects the shortcode when the browser cannot copy', async ( { page } ) => {
+		await page.goto( `${ PAGE }&tab=widget` );
+		await page.getByRole( 'button', { name: 'Copy', exact: true } ).click();
+
+		expect( await page.evaluate( () => window.getSelection().toString() ) ).toBe( '[appinio_search_button]' );
+	} );
+} );

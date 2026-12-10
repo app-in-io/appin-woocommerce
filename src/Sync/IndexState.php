@@ -18,7 +18,7 @@ if (! defined('ABSPATH')) {
  */
 final class IndexState
 {
-    private const META_KEY = '_appinio_indexed';
+    public const META_KEY = '_appinio_indexed';
 
     private const COUNT_CACHE = 'appinio_indexed_count';
 

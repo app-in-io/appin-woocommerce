@@ -1,0 +1,27 @@
+{
+	"name": "appinio-search-admin",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Admin app (React on WordPress components) for the Appinio Search plugin.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build admin/src/index.js --output-path=admin/build",
+		"start": "wp-scripts start admin/src/index.js --output-path=admin/build",
+		"test:unit": "wp-scripts test-unit-js --dir admin/src",
+		"test:e2e": "playwright test --config=tests/e2e/playwright.config.js",
+		"lint:js": "wp-scripts lint-js admin/src"
+	},
+	"dependencies": {
+		"@wordpress/api-fetch": "8.3.0",
+		"@wordpress/components": "45.1.0",
+		"@wordpress/element": "10.3.0",
+		"@wordpress/i18n": "7.3.0"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.65.2",
+		"@wordpress/e2e-test-utils-playwright": "3.4.0",
+		"@wordpress/scripts": "37.3.0",
+		"vite": "8.4.2",
+		"vitest": "5.1.2"
+	}
+}

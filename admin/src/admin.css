@@ -1,0 +1,572 @@
+/*
+ * Appinio Search admin app. The layout follows WooCommerce's own settings pages
+ * (WooCommerce → Settings → General / Site visibility, WooCommerce 11): sections on the page
+ * background, a label column on the left, fields 400px wide, help text under the field,
+ * "Save changes" at the end. Colours and controls come from wp-components.
+ */
+
+#appinio-admin-root {
+	max-width: 1200px;
+	margin-top: 8px;
+}
+
+/* --- Sections ----------------------------------------------------------- */
+
+.appinio-section + .appinio-section {
+	margin-top: 32px;
+}
+
+.appinio-section > .appinio-section__title,
+.appinio-section__header {
+	margin-bottom: 16px;
+}
+
+.appinio-section__header {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.appinio-section__title {
+	margin: 0;
+	font-size: 1.3em;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.appinio-section__description,
+#appinio-admin-root p.description {
+	margin: 0;
+	color: #50575e;
+}
+
+.appinio-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.appinio-stack > * {
+	margin: 0;
+}
+
+/* --- Fields: stacked, 400px wide (WooCommerce Settings → Site visibility) ---- */
+
+.appinio-stack .components-base-control,
+.appinio-stack .components-color-palette,
+.appinio-color,
+.appinio-icon {
+	max-width: 640px;
+}
+
+.appinio-stack .components-text-control__input,
+.appinio-stack .components-select-control,
+.appinio-stack .components-input-control,
+.appinio-stack .components-color-palette,
+.appinio-stack .components-circular-option-picker,
+.appinio-stack .components-dropdown {
+	max-width: 400px;
+}
+
+/* Labels look like WooCommerce settings labels, not the small capitals of wp-components. */
+#appinio-admin-root .appinio-stack .components-base-control__label,
+#appinio-admin-root .appinio-stack .components-input-control__label,
+#appinio-admin-root .appinio-stack legend {
+	text-transform: none;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1d2327;
+	margin: 0;
+}
+
+.appinio-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+/* --- Wizard steps: the tab look of WooCommerce settings ------------------- */
+
+.appinio-steps {
+	display: flex;
+	gap: 24px;
+	list-style: none;
+	margin: 0 0 24px;
+	padding: 0;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.appinio-steps li {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 -1px;
+	padding: 12px 0;
+	color: #50575e;
+	border-bottom: 2px solid transparent;
+}
+
+.appinio-steps li.is-current {
+	color: #1d2327;
+	font-weight: 600;
+	border-bottom-color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.appinio-steps__number {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #dcdcde;
+	font-size: 12px;
+}
+
+.appinio-steps .is-current .appinio-steps__number,
+.appinio-steps .is-done .appinio-steps__number {
+	background: var(--wp-admin-theme-color, #3858e9);
+	color: #fff;
+}
+
+/* --- Tables, bars, badges ------------------------------------------------ */
+
+.appinio-table {
+	border-collapse: collapse;
+}
+
+.appinio-table th,
+.appinio-table td {
+	padding: 8px 24px 8px 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+.appinio-table th {
+	width: 200px;
+	font-weight: 600;
+}
+
+.appinio-progress {
+	max-width: 400px;
+	height: 8px;
+	background: #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.appinio-progress__bar {
+	height: 100%;
+	background: var(--wp-admin-theme-color, #3858e9);
+	transition: width 0.3s ease;
+}
+
+.appinio-usage {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 624px;
+}
+
+.appinio-meter__label {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	max-width: 400px;
+	margin-bottom: 8px;
+}
+
+.appinio-meter--warning .appinio-progress__bar {
+	background: #dba617;
+}
+
+.appinio-meter--full .appinio-progress__bar {
+	background: #d63638;
+}
+
+.appinio-badge {
+	padding: 2px 8px;
+	border-radius: 2px;
+	background: #f0f0f0;
+	font-size: 12px;
+}
+
+.appinio-badge--active,
+.appinio-badge--trialing {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.appinio-badge--past_due {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* --- Tabs: wp-components TabPanel, spaced like WooCommerce settings tabs -- */
+
+.appinio-tabs .components-tab-panel__tabs {
+	border-bottom: 1px solid #dcdcde;
+	margin-bottom: 24px;
+}
+
+/* --- Widget tab ----------------------------------------------------------- */
+
+.appinio-widget {
+	display: grid;
+	grid-template-columns: minmax(0, 960px) 320px;
+	gap: 24px;
+	align-items: start;
+}
+
+@media (max-width: 1100px) {
+	.appinio-widget {
+		grid-template-columns: 1fr;
+	}
+}
+
+.appinio-color,
+.appinio-icon {
+	border: 0;
+	padding: 0;
+}
+
+.appinio-color legend,
+.appinio-icon legend {
+	margin-bottom: 8px;
+}
+
+/* Preview: labelled samples. Colours from the widget (sub-projects/widget/src/search/widget.ts). */
+.appinio-samples {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.appinio-sample {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.appinio-sample__label {
+	font-size: 13px;
+}
+
+.appinio-sample__pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 8px;
+}
+
+.appinio-sample__stage {
+	padding: 16px;
+	background: #f6f7f7;
+	border-radius: 4px;
+}
+
+.appinio-window {
+	min-width: 0;
+	--w-surface: #fff;
+	--w-subtle: #f8fafc;
+	--w-border: #e2e8f0;
+	--w-text: #1e293b;
+	--w-muted: #94a3b8;
+	--w-skeleton: #e2e8f0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 10px;
+	background: var(--w-surface);
+	color: var(--w-text);
+	border: 1px solid var(--w-border);
+	border-radius: 12px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.appinio-window--dark {
+	--w-surface: #1e293b;
+	--w-subtle: #0f172a;
+	--w-border: #334155;
+	--w-text: #f1f5f9;
+	--w-skeleton: #334155;
+}
+
+.appinio-window__bar {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	padding: 6px 8px;
+	background: var(--w-subtle);
+	border: 1px solid var(--w-border);
+	border-radius: 8px;
+	font-size: 12px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.appinio-window__bar svg {
+	flex: 0 0 auto;
+	color: var(--w-muted);
+}
+
+.appinio-window__card {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	padding: 4px;
+}
+
+.appinio-window__img {
+	flex: 0 0 auto;
+	width: 28px;
+	height: 28px;
+	background: var(--w-skeleton);
+	border-radius: 6px;
+}
+
+.appinio-window__lines {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.appinio-window__lines > span {
+	height: 6px;
+	background: var(--w-skeleton);
+	border-radius: 3px;
+}
+
+.appinio-window__lines > .is-short {
+	width: 55%;
+}
+
+.appinio-window__price {
+	flex: 0 0 auto;
+	width: 24px;
+	height: 6px;
+	background: #37b7ff;
+	border-radius: 3px;
+	opacity: 0.7;
+}
+
+.appinio-preview__button {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 14px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.appinio-preview__button img {
+	width: 16px;
+	height: 16px;
+}
+
+.appinio-preview__button--icon {
+	padding: 0 8px;
+}
+
+.appinio-sample__styles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-end;
+}
+
+.appinio-sample__style {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	align-items: flex-start;
+}
+
+/* Right column: the current setup and the preview stay in view while the owner scrolls. */
+.appinio-widget__side {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+@media (min-width: 1101px) {
+	.appinio-widget__side {
+		position: sticky;
+		top: 48px; /* Below the WP admin bar (32px). The WooCommerce header scrolls away. */
+	}
+}
+
+/* Save bar of the tab: sticks to the bottom of the screen until the end of the form. */
+.appinio-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	align-items: center;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.appinio-savebar__note {
+	color: #996800;
+	font-weight: 600;
+}
+
+/* Look: button colour and text colour side by side; the colour swatch is short. */
+.appinio-colors {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+	max-width: 640px;
+}
+
+.appinio-color .components-color-palette__custom-color-button {
+	height: 36px;
+}
+
+.appinio-code {
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.appinio-list {
+	margin: 8px 0 0 20px;
+}
+
+ul.appinio-list {
+	list-style: disc;
+}
+
+.appinio-list li {
+	margin-bottom: 4px;
+}
+
+.appinio-subtitle {
+	margin: 0 0 4px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.appinio-copy {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 4px;
+}
+
+/* A link to a card stops below the WordPress admin bar. */
+.appinio-anchor {
+	scroll-margin-top: 48px;
+}
+
+#appinio-admin-root > .components-notice,
+.appinio-wizard > .components-notice {
+	margin: 0 0 16px;
+}
+
+/* --- Cards (wp-components Card), as on WooCommerce → Settings → Payments ---- */
+
+.appinio-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+#appinio-admin-root .components-card {
+	max-width: 960px;
+}
+
+.appinio-card__title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.appinio-plan {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.appinio-plan__name {
+	font-size: 20px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* A button with its one-line consequence next to it. */
+.appinio-choices {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.appinio-choice {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.appinio-choice .components-button {
+	flex: 0 0 auto;
+	min-width: 160px;
+	justify-content: center;
+}
+
+.appinio-details summary {
+	cursor: pointer;
+	color: var(--wp-admin-theme-color, #3858e9);
+	margin-bottom: 12px;
+}
+
+.appinio-details[open] summary {
+	margin-bottom: 16px;
+}
+
+.appinio-details > * + * {
+	margin-top: 8px;
+}
+
+/* The status line above the tabs: one sentence and one action. */
+#appinio-admin-root .appinio-status {
+	margin: 0 0 16px;
+	max-width: 960px;
+}
+
+#appinio-admin-root .appinio-status .components-notice__content {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+}
+
+#appinio-admin-root .appinio-status .components-notice__actions {
+	margin: 0;
+}
+
+/* The one-line value statement on the first wizard step. */
+.appinio-lead {
+	font-size: 15px;
+	font-weight: 500;
+	max-width: 640px;
+}
+
+/* "Payment received …" with a spinner while the plan activates. */
+.appinio-activating {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.appinio-activating .components-spinner {
+	margin: 0;
+}

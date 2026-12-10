@@ -22,6 +22,15 @@
 /CLAUDE.md        export-ignore
 /.distignore-woo  export-ignore
 /phpcs.xml.dist   export-ignore
+# Admin app sources and toolchain: the zip ships only admin/build, which is not in git
+# (.github/scripts/build-admin.sh builds it at release). readme.txt links to the sources.
+/admin/src        export-ignore
+/node_modules     export-ignore
+/package.json     export-ignore
+/package-lock.json export-ignore
+/babel.config.js  export-ignore
+/eslint.config.cjs export-ignore
+/languages/*.json export-ignore
 # Woo Marketplace build only (.github/scripts/build-woo.sh): WooCommerce.com billing.
 /src/Edition/WooMarketplaceEdition.php export-ignore
 /src/Admin/WooBilling.php export-ignore
@@ -32,6 +41,8 @@
 *.txt  text eol=lf
 *.json text eol=lf
 *.yml  text eol=lf
+*.js   text eol=lf
+*.css  text eol=lf
 
 # Binary assets — never normalize
 *.mo  binary

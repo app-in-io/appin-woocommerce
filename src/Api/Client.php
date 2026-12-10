@@ -22,12 +22,17 @@ final class Client
 
     private string $apiKey;
 
+    /**
+     * @param  string|null  $apiKey  A key to use instead of the saved one: the "paste a key"
+     *                               step checks a key with it before the key is saved.
+     */
     public function __construct(
         private LanguageResolver $lang = new LanguageResolver,
         private ?Edition $edition = null,
+        ?string $apiKey = null,
     ) {
         $this->apiUrl = self::apiUrl();
-        $this->apiKey = get_option('appinio_api_key', '');
+        $this->apiKey = $apiKey ?? (string) get_option('appinio_api_key', '');
     }
 
     /**
@@ -134,21 +139,32 @@ final class Client
      * the store has no key yet. No auto-retry (maxRetries=1): a 429 is a resend cooldown
      * that must surface to the user, not silently trigger another email.
      *
+     * With `$reconnect` a store that is already registered gets a reconnect code, but only
+     * when the email is the owner's. Any other email gets the same 202 and no code.
+     *
      * @return array{ok: bool, status: int, body: array<string, mixed>}
      */
-    public function requestOtp(string $email, string $storeUrl, string $name, string $locale): array
+    public function requestOtp(string $email, string $storeUrl, string $name, string $locale, bool $reconnect = false): array
     {
-        return $this->request('POST', '/register/request-otp', [
+        $body = [
             'email' => $email,
             'store_url' => $storeUrl,
             'name' => $name,
             'locale' => $locale,
-        ], 15, 1);
+        ];
+
+        if ($reconnect) {
+            $body['reconnect'] = true;
+        }
+
+        return $this->request('POST', '/register/request-otp', $body, 15, 1);
     }
 
     /**
      * Verify a registration OTP and provision the store. On success the body carries the
-     * minted `api_key` + `public_key`. Keyless, no auto-retry (a verify must not be replayed).
+     * minted `api_key` + `public_key`: 201 with `site.created = true` for a new store, 200
+     * with `site.created = false` for a reconnect (a new key pair for the existing store).
+     * Keyless, no auto-retry (a verify must not be replayed).
      *
      * @return array{ok: bool, status: int, body: array<string, mixed>}
      */
@@ -218,6 +234,78 @@ final class Client
     public function wooCancel(): array
     {
         return $this->request('POST', '/woo/cancel', [], 35, 1);
+    }
+
+    /**
+     * The account page: keys, plan, usage and the billing actions the plugin may offer.
+     * `$country` (two letters) picks the display currency until the account has a billing
+     * profile. The admin page waits for it, so one attempt and a short timeout.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginAccount(?string $country = null): array
+    {
+        $query = $country !== null && $country !== '' ? '?country=' . rawurlencode($country) : '';
+
+        return $this->request('GET', '/plugin/account' . $query, [], 10, 1);
+    }
+
+    /**
+     * Revoke the plugin's keys on the API, the calling key included. One attempt only.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginDisconnect(): array
+    {
+        return $this->request('POST', '/plugin/disconnect', [], 15, 1);
+    }
+
+    /**
+     * The store's AI provider. The API never returns the key, only its last four characters.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginLlm(): array
+    {
+        return $this->request('GET', '/plugin/llm', [], 10, 1);
+    }
+
+    /**
+     * Save the store's AI provider. One attempt only.
+     *
+     * @param  array<string, mixed>  $settings  provider, api_key, model, endpoint, api_version
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function updatePluginLlm(array $settings): array
+    {
+        return $this->request('PUT', '/plugin/llm', $settings, 15, 1);
+    }
+
+    /**
+     * Start a Stripe Checkout for a plan (wordpress.org build). The body carries the `url`
+     * of the Stripe page. One attempt only: a retry could open a second checkout.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginCheckout(string $plan, string $returnUrl, string $cancelUrl, ?string $country = null): array
+    {
+        $body = ['plan' => $plan, 'return_url' => $returnUrl, 'cancel_url' => $cancelUrl];
+
+        if ($country !== null && $country !== '') {
+            $body['country'] = $country;
+        }
+
+        return $this->request('POST', '/plugin/checkout', $body, 30, 1);
+    }
+
+    /**
+     * Open the Stripe Customer Portal (card, invoices, cancel). The body carries the `url`.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginPortal(string $returnUrl): array
+    {
+        return $this->request('POST', '/plugin/portal', ['return_url' => $returnUrl], 30, 1);
     }
 
     /**

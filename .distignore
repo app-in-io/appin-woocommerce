@@ -44,6 +44,17 @@
 /appinio-search.zip
 /appinio-search-woo.zip
 /phpcs.xml.dist
+# Admin app sources and toolchain: the zip ships only admin/build, built at release
+# (.github/scripts/build-admin.sh). readme.txt links to the sources.
+/admin/src
+/node_modules
+/package.json
+/package-lock.json
+/babel.config.js
+/eslint.config.cjs
+/test-results
+/playwright-report
+/languages/*.json
 # Woo Marketplace build only (.github/scripts/build-woo.sh): WooCommerce.com billing.
 /src/Edition/WooMarketplaceEdition.php
 /src/Admin/WooBilling.php

@@ -6,6 +6,7 @@ namespace Appinio\Frontend;
 
 use Appinio\Api\Client;
 use Appinio\I18n\LanguageResolver;
+use Appinio\Settings\WidgetSettings;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -39,13 +40,32 @@ class SearchResults
         private ?LanguageResolver $lang = null,
     ) {}
 
+    /**
+     * The query var on the "Show all results" link of the AI search window (SearchWidget).
+     * A results page with it follows WidgetSettings::SHOW_ALL; every other search follows
+     * WidgetSettings::RESULTS_PAGE.
+     */
+    public const FROM_WIDGET = 'appinio_all';
+
     public function register(): void
     {
+        add_filter('query_vars', [$this, 'queryVars']);
         // Priority 20 runs after WooCommerce's own pre_get_posts (priority 10) so our
         // orderby => post__in (AI relevance) is written last and is not reset to
         // WooCommerce's default catalog ordering.
         add_action('pre_get_posts', [$this, 'takeover'], 20);
         add_filter('posts_search', [$this, 'nullifyNativeSql'], 10, 2);
+    }
+
+    /**
+     * @param  list<string>  $vars
+     * @return list<string>
+     */
+    public function queryVars(array $vars): array
+    {
+        $vars[] = self::FROM_WIDGET;
+
+        return $vars;
     }
 
     public function takeover(\WP_Query $query): void
@@ -143,11 +163,24 @@ class SearchResults
             return false;
         }
 
-        if (! get_option('appinio_results_page', true)) {
+        if (! $this->showsAiResults($query)) {
             return false;
         }
 
         return get_option('appinio_api_key', '') !== '';
+    }
+
+    /**
+     * The owner's choice for this results page: the "Show all results" link of the AI search
+     * window, or a search from the store's own search form.
+     */
+    private function showsAiResults(\WP_Query $query): bool
+    {
+        if ((string) $query->get(self::FROM_WIDGET) !== '') {
+            return WidgetSettings::sanitizeShowAll(get_option(WidgetSettings::SHOW_ALL, WidgetSettings::SHOW_ALL_AI)) === WidgetSettings::SHOW_ALL_AI;
+        }
+
+        return WidgetSettings::sanitizeBool(get_option(WidgetSettings::RESULTS_PAGE, true));
     }
 
     /**

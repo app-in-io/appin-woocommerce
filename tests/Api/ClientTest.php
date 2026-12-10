@@ -537,4 +537,69 @@ class ClientTest extends TestCase
         self::assertSame('sk_live_x', $result['body']['api_key']);
         self::assertSame('pk_live_y', $result['body']['public_key']);
     }
+
+    public function test_request_otp_sends_reconnect_only_when_asked(): void
+    {
+        $bodies = [];
+        Functions\when('wp_remote_request')->alias(static function (string $url, array $args) use (&$bodies) {
+            $bodies[] = json_decode($args['body'], true);
+
+            return 'RESP';
+        });
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(202);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        $client = new Client(edition: new WpOrgEdition);
+        $client->requestOtp('a@b.test', 'https://shop.test', 'Shop', 'en_US');
+        $client->requestOtp('a@b.test', 'https://shop.test', 'Shop', 'en_US', true);
+
+        self::assertArrayNotHasKey('reconnect', $bodies[0]);
+        self::assertTrue($bodies[1]['reconnect']);
+    }
+
+    public function test_an_explicit_key_wins_over_the_saved_key(): void
+    {
+        $headers = [];
+        Functions\when('wp_remote_request')->alias(static function (string $url, array $args) use (&$headers) {
+            $headers[] = [$url, $args['headers']['X-API-Key'] ?? null, $args['timeout']];
+
+            return 'RESP';
+        });
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        (new Client(edition: new WpOrgEdition, apiKey: 'sk_live_pasted'))->pluginAccount('BE');
+        (new Client(edition: new WpOrgEdition))->pluginAccount(null);
+
+        self::assertSame(['https://api.app-in.io/v1/plugin/account?country=BE', 'sk_live_pasted', 10], $headers[0]);
+        self::assertSame(['https://api.app-in.io/v1/plugin/account', 'sk_test_key', 10], $headers[1]);
+    }
+
+    public function test_plugin_writes_are_sent_once(): void
+    {
+        $calls = [];
+        Functions\when('wp_remote_request')->alias(static function (string $url, array $args) use (&$calls) {
+            $calls[] = $args['method'] . ' ' . $url;
+
+            return 'RESP';
+        });
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(503);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{}');
+
+        $client = new Client(edition: new WpOrgEdition);
+        $client->pluginDisconnect();
+        $client->updatePluginLlm(['provider' => 'appin']);
+        $client->pluginCheckout('pro', 'https://shop.test/r', 'https://shop.test/r', 'DE');
+        $client->pluginPortal('https://shop.test/r');
+
+        self::assertSame([
+            'POST https://api.app-in.io/v1/plugin/disconnect',
+            'PUT https://api.app-in.io/v1/plugin/llm',
+            'POST https://api.app-in.io/v1/plugin/checkout',
+            'POST https://api.app-in.io/v1/plugin/portal',
+        ], $calls, 'one attempt each, even on a 503');
+    }
 }
