@@ -4,13 +4,13 @@
  * Plugin Name:       Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce
  * Plugin URI:        https://app-in.io/woocommerce
  * Description:       Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk sync.
- * Version:           0.9.1
+ * Version:           1.2.0
  * Author:            appinio
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       appinio-search
  * Domain Path:       /languages
- * Requires at least: 6.0
+ * Requires at least: 6.3
  * Requires PHP:      8.1
  * WC requires at least: 8.0
  * WC tested up to:   10.6
@@ -32,6 +32,13 @@ add_action('before_woocommerce_init', function (): void {
             __FILE__,
             true,
         );
+        // The plugin never touches the cart or the checkout, so the block-based Cart and
+        // Checkout work as they are.
+        Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+            'cart_checkout_blocks',
+            __FILE__,
+            true,
+        );
     }
 });
 
@@ -46,5 +53,6 @@ add_action('plugins_loaded', function (): void {
         return;
     }
 
-    Appinio\Plugin::instance()->boot(__FILE__);
+    // The WooCommerce Marketplace build replaces 'wporg' with 'woo' (.github/scripts/build-woo.sh).
+    Appinio\Plugin::instance()->boot(__FILE__, 'wporg');
 });

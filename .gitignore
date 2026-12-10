@@ -1,14 +1,15 @@
 /vendor/
 /.phpunit.cache/
 /set-secrets.sh
+/build/
+/appinio-search.zip
+/appinio-search-woo.zip
 .DS_Store
 
-# Compiled translations are never committed AND never shipped. WordPress.org rejects
-# bundled translations — the directory generates them from translate.wordpress.org and
-# delivers them as language packs. Neither release.yml nor deploy-wordpress-org.yml
-# compiles anything; only the .pot template ships. The `i18n` CI job smoke-compiles each
-# .po for validation only (.github/scripts/compile-translations.sh), throwaway output.
+# Compiled translations are never committed. The wordpress.org build never ships them:
+# WordPress.org rejects bundled translations and delivers language packs from
+# translate.wordpress.org, so only the .pot template ships there. The WooCommerce
+# Marketplace build compiles and bundles them (.github/scripts/build-woo.sh →
+# compile-translations.sh, run by release.yml), because WooCommerce.com serves no language
+# packs. The `i18n` CI job also smoke-compiles each .po for validation (throwaway output).
 /languages/*.mo
-
-# graphify knowledge graph — derived artifacts + LLM cache, rebuilt locally.
-graphify-out/

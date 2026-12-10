@@ -3,8 +3,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Appinio Search 1.0.0\n"
+"Project-Id-Version: Appinio Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/appinio-search\n"
+"POT-Creation-Date: 2026-12-07T16:36:27+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: Deutsch\n"
 "Language: de_DE\n"
@@ -14,93 +15,665 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: appinio-search\n"
 
+#. Plugin Name of the plugin
+#: appinio-search.php
+msgid ""
+"Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: appinio-search.php
+msgid "https://app-in.io/woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: appinio-search.php
+msgid ""
+"Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk "
+"sync."
+msgstr ""
+"Synchronisiere WooCommerce-Produkte mit der Appinio-KI-Suche. Echtzeit-Hooks "
+"+ Massensynchronisierung."
+
+#. Author of the plugin
+#: appinio-search.php
+msgid "appinio"
+msgstr ""
+
+#: inio-search.php:49
+msgid "Appinio Search requires WooCommerce to be installed and active."
+msgstr ""
+"Appinio Search erfordert, dass WooCommerce installiert und aktiviert ist."
+
+#: src/Admin/ButtonSettings.php:76
+msgid "AI Search Button"
+msgstr "KI-Suchbutton"
+
+#: src/Admin/ButtonSettings.php:79
+msgid ""
+"A button that opens the AI search. Add it with the \"AI search button\" "
+"block or the [appinio_search_button] shortcode. These settings apply to "
+"every button."
+msgstr ""
+"Ein Button, der die KI-Suche öffnet. Fügen Sie ihn mit dem Block „KI-"
+"Suchbutton“ oder dem Shortcode [appinio_search_button] ein. Diese "
+"Einstellungen gelten für jeden Button."
+
+#: src/Admin/ButtonSettings.php:84
+msgid "Button Label"
+msgstr "Button-Beschriftung"
+
+#: src/Admin/ButtonSettings.php:85
+msgid "Button Colour"
+msgstr "Button-Farbe"
+
+#: src/Admin/ButtonSettings.php:86
+msgid "Button Text Colour"
+msgstr "Textfarbe des Buttons"
+
+#: src/Admin/ButtonSettings.php:87
+msgid "Button Icon"
+msgstr "Button-Symbol"
+
+#: src/Admin/ButtonSettings.php:131
+msgid "Button icon"
+msgstr "Button-Symbol"
+
+#: src/Admin/ButtonSettings.php:132
+msgid "Use this icon"
+msgstr "Dieses Symbol verwenden"
+
+#: src/Admin/ButtonSettings.php:142 blocks/search-button/index.js:59
+msgid "AI search"
+msgstr "KI-Suche"
+
+#: src/Admin/ButtonSettings.php:146
+msgid ""
+"Text on the button. Leave empty to show \"AI search\" in the visitor's "
+"language. With Polylang or WPML, translate your text under their string "
+"translations."
+msgstr ""
+"Text auf dem Button. Leer lassen, um „KI-Suche“ in der Sprache des Besuchers "
+"anzuzeigen. Mit Polylang oder WPML übersetzen Sie Ihren Text in deren String-"
+"Übersetzungen."
+
+#: src/Admin/ButtonSettings.php:155
+msgid "Button background. Leave empty for the default blue."
+msgstr "Hintergrund des Buttons. Leer lassen für das Standardblau."
+
+#: src/Admin/ButtonSettings.php:164
+msgid "Text and icon colour on the button. Leave empty for white."
+msgstr "Farbe von Text und Symbol auf dem Button. Leer lassen für Weiß."
+
+#: src/Admin/ButtonSettings.php:182
+msgid "Choose icon"
+msgstr "Symbol wählen"
+
+#: src/Admin/ButtonSettings.php:186
+msgid "Remove"
+msgstr "Entfernen"
+
+#: src/Admin/ButtonSettings.php:190
+msgid ""
+"Replaces the sparkle icon. Use a small square image; it is shown at 16 × 16 "
+"pixels."
+msgstr ""
+"Ersetzt das Funkel-Symbol. Verwenden Sie ein kleines quadratisches Bild; es "
+"wird mit 16 × 16 Pixeln angezeigt."
+
+#: src/Admin/Registration.php:60
+msgid ""
+"Please agree to the Terms of Service, Privacy Policy, Data Processing "
+"Agreement and WooCommerce Service Terms to continue."
+msgstr ""
+
+#: src/Admin/Registration.php:72
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Admin/Registration.php:90
+msgid "Your registration session expired. Please start again."
+msgstr ""
+
+#: src/Admin/Registration.php:100
+msgid "Enter the 6-digit code from the email."
+msgstr ""
+
+#: src/Admin/Registration.php:123 src/Admin/Registration.php:195
+msgid ""
+"A store for this website is already registered. Paste its API key below "
+"instead."
+msgstr ""
+
+#: src/Admin/Registration.php:124
+msgid "That code is invalid or expired. Check the email or resend a new code."
+msgstr ""
+
+#: src/Admin/Registration.php:126
+msgid ""
+"Could not reach Appinio to verify the code. Please try again in a moment."
+msgstr ""
+
+#: src/Admin/Registration.php:147
+msgid "Connect your store"
+msgstr ""
+
+#: src/Admin/Registration.php:176
+msgid "We emailed you a 6-digit code. Enter it below to finish."
+msgstr ""
+
+#. translators: %d: number of seconds
+#: src/Admin/Registration.php:188
+#, php-format
+msgid "A code was already sent. You can request a new one in %d seconds."
+msgstr ""
+
+#: src/Admin/Registration.php:200
+msgid "That email or store address looks invalid. Please check and try again."
+msgstr ""
+
+#: src/Admin/Registration.php:205
+msgid "Could not reach Appinio. Please try again in a moment."
+msgstr ""
+
+#: src/Admin/Registration.php:221
+msgid "Email"
+msgstr ""
+
+#: src/Admin/Registration.php:227
+msgid "Store name"
+msgstr ""
+
+#: src/Admin/Registration.php:235
+msgid "Send code"
+msgstr ""
+
+#: src/Admin/Registration.php:240
+msgid "Already have an API key? Paste it in the settings form below instead."
+msgstr ""
+
+#. translators: %1$s: Terms of Service link, %2$s: Privacy Policy link, %3$s: Data Processing Agreement link, %4$s: WooCommerce Service Terms link
+#: src/Admin/Registration.php:257
+#, php-format
+msgid "I agree to the %1$s, %2$s, %3$s and %4$s."
+msgstr ""
+
+#: src/Admin/Registration.php:258
+msgid "Terms of Service"
+msgstr ""
+
+#: src/Admin/Registration.php:259
+msgid "Privacy Policy"
+msgstr ""
+
+#: src/Admin/Registration.php:260
+msgid "Data Processing Agreement"
+msgstr ""
+
+#: src/Admin/Registration.php:261
+msgid "WooCommerce Service Terms"
+msgstr ""
+
+#. translators: %s: email address
+#: src/Admin/Registration.php:291
+#, php-format
+msgid ""
+"We sent a 6-digit code to <strong>%s</strong>. Enter it below to finish."
+msgstr ""
+
+#: src/Admin/Registration.php:301
+msgid "Verification code"
+msgstr ""
+
+#: src/Admin/Registration.php:304
+msgid "Verify & connect"
+msgstr ""
+
+#: src/Admin/Registration.php:331
+msgid "Resend code"
+msgstr ""
+
+#: src/Admin/Registration.php:343
+msgid "Change email / start over"
+msgstr ""
+
+#. translators: %d: number of seconds remaining before the code can be resent
+#: src/Admin/Registration.php:361
+#, php-format
+msgid "Seconds until you can resend: %d"
+msgstr ""
+
+#: src/Admin/Registration.php:397 src/Admin/WooBilling.php:341
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:77
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:197 src/Admin/SettingsPage.php:198
 msgid "Appinio Search"
 msgstr "Appinio Search"
 
-msgid "Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk sync."
-msgstr "Synchronisiere WooCommerce-Produkte mit der Appinio-KI-Suche. Echtzeit-Hooks + Massensynchronisierung."
-
-msgid "Appinio Search requires WooCommerce to be installed and active."
-msgstr "Appinio Search erfordert, dass WooCommerce installiert und aktiviert ist."
-
+#: src/Admin/SettingsPage.php:245
 msgid "Connection"
 msgstr "Verbindung"
 
+#: src/Admin/SettingsPage.php:248
 msgid "Connect your WooCommerce store to Appinio AI Search."
 msgstr "Verbinde deinen WooCommerce-Shop mit der Appinio-KI-Suche."
 
+#: src/Admin/SettingsPage.php:255
 msgid "API Key"
 msgstr "API-Schlüssel"
 
+#: src/Admin/SettingsPage.php:263
 msgid "Auto Sync"
 msgstr "Automatische Synchronisierung"
 
+#: src/Admin/SettingsPage.php:271
 msgid "Search Widget"
 msgstr "Such-Widget"
 
+#: src/Admin/SettingsPage.php:274
 msgid "Configure the live search widget that appears on your store."
 msgstr "Konfiguriere das Live-Such-Widget, das in deinem Shop erscheint."
 
+#: src/Admin/SettingsPage.php:281
 msgid "Public Key"
 msgstr "Öffentlicher Schlüssel"
 
+#: src/Admin/SettingsPage.php:289
 msgid "Search Input Selector"
 msgstr "Selektor für das Suchfeld"
 
+#: src/Admin/SettingsPage.php:297
+msgid "Search Results Page"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:305
+msgid "Widget Appearance"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:335
+msgid "Your Appinio API key. Registering above fills it in for you."
+msgstr ""
+"Ihr Appinio-API-Schlüssel. Die Registrierung oben trägt ihn für Sie ein."
+
+#. translators: %s: link to the Appinio dashboard
+#: src/Admin/SettingsPage.php:338
+#, php-format
 msgid "Your Appinio API key. Found in the %s under Sites > API Keys."
-msgstr "Dein Appinio-API-Schlüssel. Zu finden im %s unter Sites > API-Schlüssel."
+msgstr ""
+"Dein Appinio-API-Schlüssel. Zu finden im %s unter Sites > API-Schlüssel."
 
+#: src/Admin/SettingsPage.php:350
 msgid "Automatically sync products when created, updated, or deleted."
-msgstr "Produkte automatisch synchronisieren, wenn sie erstellt, aktualisiert oder gelöscht werden."
+msgstr ""
+"Produkte automatisch synchronisieren, wenn sie erstellt, aktualisiert oder "
+"gelöscht werden."
 
-msgid "Public key for the search widget. Safe to expose in browser. Found in the %s under Sites > API Keys."
-msgstr "Öffentlicher Schlüssel für das Such-Widget. Kann gefahrlos im Browser verwendet werden. Zu finden im %s unter Sites > API-Schlüssel."
+#: src/Admin/SettingsPage.php:365
+msgid ""
+"Public key for the search widget. Safe to expose in browser. Registering "
+"above fills it in for you."
+msgstr ""
+"Öffentlicher Schlüssel für das Such-Widget. Kann sicher im Browser verwendet "
+"werden. Die Registrierung oben trägt ihn für Sie ein."
 
-msgid "Custom CSS selector for the search input. Leave empty to use automatic detection."
-msgstr "Benutzerdefinierter CSS-Selektor für das Suchfeld. Leer lassen für automatische Erkennung."
+#. translators: %s: link to the Appinio dashboard
+#: src/Admin/SettingsPage.php:368
+#, php-format
+msgid ""
+"Public key for the search widget. Safe to expose in browser. Found in the %s "
+"under Sites > API Keys."
+msgstr ""
+"Öffentlicher Schlüssel für das Such-Widget. Kann gefahrlos im Browser "
+"verwendet werden. Zu finden im %s unter Sites > API-Schlüssel."
 
+#: src/Admin/SettingsPage.php:383
+msgid ""
+"Custom CSS selector for the search input. Leave empty to use automatic "
+"detection."
+msgstr ""
+"Benutzerdefinierter CSS-Selektor für das Suchfeld. Leer lassen für "
+"automatische Erkennung."
+
+#: src/Admin/SettingsPage.php:393
+msgid ""
+"Power the WordPress search results page (/?s=) with AI. Products use AI "
+"search; other content stays native. Falls back to native search if Appinio "
+"is unavailable."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:401
+msgid "Light"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:402
+msgid "Dark"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:403
+msgid "Auto (match store background)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:418
+msgid ""
+"Colour theme for the search widget. Auto follows your store's background "
+"(light or dark)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:434
+msgid "A bulk operation is already running — please wait for it to finish."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:442
+msgid "Your store is connected! You can now sync your products."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:477
 msgid "Appinio dashboard"
 msgstr "Appinio-Dashboard"
 
-msgid "Getting started"
-msgstr "Erste Schritte"
-
-msgid "Create a free account at %s."
-msgstr "Erstelle ein kostenloses Konto unter %s."
-
-msgid "Copy your API key from the %s under Sites > API Keys."
-msgstr "Kopiere deinen API-Schlüssel aus dem %s unter Sites > API-Schlüssel."
-
-msgid "Paste it below, save, then run Sync All Products."
-msgstr "Füge ihn unten ein, speichere und starte dann „Alle Produkte synchronisieren“."
-
-msgid "Create a free Appinio account"
-msgstr "Kostenloses Appinio-Konto erstellen"
-
+#: src/Admin/SettingsPage.php:507
 msgid "Sync Status"
 msgstr "Synchronisierungsstatus"
 
+#: src/Admin/SettingsPage.php:510
 msgid "Published products"
 msgstr "Veröffentlichte Produkte"
 
-msgid "Synced"
-msgstr "Synchronisiert"
+#: src/Admin/SettingsPage.php:513
+msgid "Synced (queued)"
+msgstr ""
 
+#: src/Admin/SettingsPage.php:516
+msgid "Indexed in search"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:522
 msgid "Last sync"
 msgstr "Letzte Synchronisierung"
 
+#. translators: 1: number of products in the search index, 2: number queued
+#: src/Admin/SettingsPage.php:536
+#, php-format
+msgid ""
+"%1$d of %2$d product is in the search index — some queued items haven't "
+"indexed yet or failed. Retry sync."
+msgid_plural ""
+"%1$d of %2$d products are in the search index — some queued items haven't "
+"indexed yet or failed. Retry sync."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/SettingsPage.php:546
+msgid "The last indexing run reported a failure — retry sync to be safe."
+msgstr ""
+
+#. translators: %d: number of products
+#: src/Admin/SettingsPage.php:555
+#, php-format
+msgid ""
+"%d product could not be removed from the index — check the debug log or "
+"retry."
+msgid_plural ""
+"%d products could not be removed from the index — check the debug log or "
+"retry."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/SettingsPage.php:568
+msgid "Delete in progress..."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:568
 msgid "Sync in progress..."
 msgstr "Synchronisierung läuft …"
 
+#: src/Admin/SettingsPage.php:575
 msgid "Sync All Products"
 msgstr "Alle Produkte synchronisieren"
 
+#: src/Admin/SettingsPage.php:581
 msgid "This will remove all products from Appinio index. Continue?"
-msgstr "Dadurch werden alle Produkte aus dem Appinio-Index entfernt. Fortfahren?"
+msgstr ""
+"Dadurch werden alle Produkte aus dem Appinio-Index entfernt. Fortfahren?"
 
+#: src/Admin/SettingsPage.php:582
 msgid "Delete All from Index"
 msgstr "Alle aus dem Index löschen"
 
+#: src/Admin/WooBilling.php:95
+msgid "Your plan"
+msgstr "Ihr Tarif"
+
+#: src/Admin/WooBilling.php:100
+msgid "Could not load your plan. Please reload the page in a moment."
+msgstr ""
+"Ihr Tarif konnte nicht geladen werden. Bitte laden Sie die Seite gleich neu."
+
+#: src/Admin/WooBilling.php:114
+msgid ""
+"Payment pending: WooCommerce.com is confirming your purchase. Reload this "
+"page in a minute."
+msgstr ""
+"Zahlung ausstehend: WooCommerce.com bestätigt Ihren Kauf. Laden Sie diese "
+"Seite in einer Minute neu."
+
+#. translators: %s: date
+#: src/Admin/WooBilling.php:150
+#, php-format
+msgid "Trial ends %s."
+msgstr "Die Testphase endet am %s."
+
+#. translators: %s: date
+#: src/Admin/WooBilling.php:171
+#, php-format
+msgid "Billed by WooCommerce.com. Next payment: %s."
+msgstr "Abgerechnet über WooCommerce.com. Nächste Zahlung: %s."
+
+#: src/Admin/WooBilling.php:174
+msgid ""
+"WooCommerce.com could not take the last payment and will try again. Check "
+"your payment method on WooCommerce.com."
+msgstr ""
+"WooCommerce.com konnte die letzte Zahlung nicht einziehen und versucht es "
+"erneut. Prüfen Sie Ihre Zahlungsmethode auf WooCommerce.com."
+
+#. translators: %s: date
+#: src/Admin/WooBilling.php:177
+#, php-format
+msgid "Canceled. Pro stays active until %s."
+msgstr "Gekündigt. Pro bleibt bis %s aktiv."
+
+#. translators: %s: monthly price in US dollars
+#: src/Admin/WooBilling.php:206
+#, php-format
+msgid ""
+"Pro: more searches and up to 3 stores, %s a month, billed by WooCommerce.com."
+msgstr ""
+"Pro: mehr Suchanfragen und bis zu 3 Shops, %s pro Monat, abgerechnet über "
+"WooCommerce.com."
+
+#: src/Admin/WooBilling.php:211
+msgid "Upgrade to Pro"
+msgstr "Auf Pro upgraden"
+
+#: src/Admin/WooBilling.php:217
+msgid ""
+"Cancel your Pro subscription? Pro stays active until the end of the paid "
+"month."
+msgstr ""
+"Pro-Abonnement kündigen? Pro bleibt bis zum Ende des bezahlten Monats aktiv."
+
+#: src/Admin/WooBilling.php:222
+msgid "Cancel subscription"
+msgstr "Abonnement kündigen"
+
+#: src/Admin/WooBilling.php:237
+msgid ""
+"Your subscription is canceled. Pro stays active until the end of the paid "
+"month."
+msgstr ""
+"Ihr Abonnement ist gekündigt. Pro bleibt bis zum Ende des bezahlten Monats "
+"aktiv."
+
+#: src/Admin/WooBilling.php:239
+msgid ""
+"A Pro subscription is already active, or a purchase is in progress. Reload "
+"this page in a minute."
+msgstr "Ein Pro-Abonnement ist bereits aktiv, oder ein Kauf läuft gerade. Laden Sie diese Seite in einer Minute neu."
+
+#: src/Admin/WooBilling.php:240
+msgid ""
+"Your Appinio account already pays through another billing method. Please "
+"contact Appinio support to move it to WooCommerce.com."
+msgstr ""
+"Ihr Appinio-Konto wird bereits über eine andere Zahlungsart abgerechnet. "
+"Bitte wenden Sie sich an den Appinio-Support, um es auf WooCommerce.com "
+"umzustellen."
+
+#: src/Admin/WooBilling.php:241
+msgid ""
+"This store's address does not match your Appinio account. Please contact "
+"Appinio support."
+msgstr ""
+"Die Adresse dieses Shops passt nicht zu Ihrem Appinio-Konto. Bitte wenden "
+"Sie sich an den Appinio-Support."
+
+#: src/Admin/WooBilling.php:242
+msgid "Could not reach WooCommerce.com. Please try again in a few minutes."
+msgstr ""
+"WooCommerce.com ist nicht erreichbar. Bitte versuchen Sie es in ein paar "
+"Minuten erneut."
+
+#: src/Admin/WooBilling.php:243
+msgid ""
+"WooCommerce.com billing is not available for this store right now. Please "
+"contact Appinio support."
+msgstr ""
+"Die Abrechnung über WooCommerce.com ist für diesen Shop derzeit nicht "
+"verfügbar. Bitte wenden Sie sich an den Appinio-Support."
+
+#: src/Admin/WooBilling.php:302
+msgid "Free plan"
+msgstr "Kostenloser Tarif"
+
+#: src/Admin/WooBilling.php:303
+msgid "Pro plan"
+msgstr "Pro-Tarif"
+
+#: src/Admin/WooBilling.php:304
+msgid "Founding trial"
+msgstr "Gründer-Testphase"
+
+#: src/Admin/WooBilling.php:305
+msgid "Enterprise plan"
+msgstr "Enterprise-Tarif"
+
+#: src/Edition/WooMarketplaceEdition.php:55
+msgid ""
+"Create your Appinio account right here — we'll email you a 6-digit code to "
+"confirm."
+msgstr ""
+"Erstellen Sie Ihr Appinio-Konto direkt hier – wir senden Ihnen einen 6-"
+"stelligen Bestätigungscode per E-Mail."
+
+#: src/Edition/WpOrgEdition.php:40
+msgid ""
+"Create your free Appinio account right here — we'll email you a 6-digit code "
+"to confirm."
+msgstr ""
+
+#: src/Sync/BulkSync.php:95 src/Sync/BulkSync.php:117
 msgid "Unauthorized."
 msgstr "Nicht autorisiert."
 
+#: blocks/search-button/index.js:69
+msgid "Button"
+msgstr "Button"
+
+#: blocks/search-button/index.js:73
+msgid "Label"
+msgstr "Beschriftung"
+
+#: blocks/search-button/index.js:74
+msgid ""
+"Leave empty to use the label from the Appinio Search settings, or \"AI "
+"search\" in the visitor's language."
+msgstr ""
+"Leer lassen, um die Beschriftung aus den Appinio-Search-Einstellungen zu "
+"verwenden, oder „KI-Suche“ in der Sprache des Besuchers."
+
+#: blocks/search-button/index.js:86
+msgid "Style"
+msgstr "Stil"
+
+#: blocks/search-button/index.js:89
+msgid "Icon and text"
+msgstr "Symbol und Text"
+
+#: blocks/search-button/index.js:90
+msgid "Icon only"
+msgstr "Nur Symbol"
+
+#: blocks/search-button/index.js:103
+msgid ""
+"Set the public search key in the Appinio Search settings. Until then, the "
+"button is not shown on the store."
+msgstr ""
+"Legen Sie den öffentlichen Suchschlüssel in den Appinio-Search-Einstellungen "
+"fest. Bis dahin wird der Button im Shop nicht angezeigt."
+
+#: blocks/search-button/index.js:108
+msgid "Open settings"
+msgstr "Einstellungen öffnen"
+
+#: blocks/search-button/block.json
+msgctxt "block title"
+msgid "AI search button"
+msgstr "KI-Suchbutton"
+
+#: blocks/search-button/block.json
+msgctxt "block description"
+msgid "A button that opens the Appinio AI search."
+msgstr "Ein Button, der die Appinio-KI-Suche öffnet."
+
+#: blocks/search-button/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr "Suche"
+
+#: blocks/search-button/block.json
+msgctxt "block keyword"
+msgid "ai"
+msgstr "ki"
+
+#: blocks/search-button/block.json
+msgctxt "block keyword"
+msgid "appinio"
+msgstr "appinio"
+
+
+#~ msgid "Getting started"
+#~ msgstr "Erste Schritte"
+
+#~ msgid "Create a free account at %s."
+#~ msgstr "Erstelle ein kostenloses Konto unter %s."
+
+#~ msgid "Copy your API key from the %s under Sites > API Keys."
+#~ msgstr ""
+#~ "Kopiere deinen API-Schlüssel aus dem %s unter Sites > API-Schlüssel."
+
+#~ msgid "Paste it below, save, then run Sync All Products."
+#~ msgstr ""
+#~ "Füge ihn unten ein, speichere und starte dann „Alle Produkte "
+#~ "synchronisieren“."
+
+#~ msgid "Create a free Appinio account"
+#~ msgstr "Kostenloses Appinio-Konto erstellen"
+
+#~ msgid "Synced"
+#~ msgstr "Synchronisiert"

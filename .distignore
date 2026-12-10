@@ -39,4 +39,11 @@
 /CHANGELOG.md
 /README.md
 /CLAUDE.md
-/graphify-out
+/.distignore-woo
+/build
+/appinio-search.zip
+/appinio-search-woo.zip
+/phpcs.xml.dist
+# Woo Marketplace build only (.github/scripts/build-woo.sh): WooCommerce.com billing.
+/src/Edition/WooMarketplaceEdition.php
+/src/Admin/WooBilling.php
