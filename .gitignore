@@ -6,6 +6,17 @@
 /appinio-search-woo.zip
 .DS_Store
 
+# Admin app toolchain (package.json). admin/build is built, never committed: every release
+# path runs .github/scripts/build-admin.sh and ships the build, not admin/src.
+/admin/build/
+/node_modules/
+/test-results/
+/playwright-report/
+/tests/e2e/.auth/
+
+# JSON translations of the admin app: build-woo.sh makes them for the Woo zip only.
+/languages/*.json
+
 # Compiled translations are never committed. The wordpress.org build never ships them:
 # WordPress.org rejects bundled translations and delivers language packs from
 # translate.wordpress.org, so only the .pot template ships there. The WooCommerce

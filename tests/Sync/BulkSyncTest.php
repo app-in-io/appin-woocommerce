@@ -42,69 +42,21 @@ class BulkSyncTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_register_wires_all_hooks(): void
+    public function test_register_wires_the_batch_hooks_only(): void
     {
         $bulk = new BulkSync;
         $bulk->register();
 
-        self::assertNotFalse(has_action('admin_post_appinio_bulk_sync', [$bulk, 'handleBulkSync']));
-        self::assertNotFalse(has_action('admin_post_appinio_bulk_delete', [$bulk, 'handleBulkDelete']));
         self::assertNotFalse(has_action('appinio_bulk_sync_batch', [$bulk, 'processBatch']));
         self::assertNotFalse(has_action('appinio_bulk_delete_batch', [$bulk, 'processDeleteBatch']));
-        self::assertNotFalse(has_filter('heartbeat_received', [$bulk, 'heartbeatReceived']));
+        self::assertNotFalse(has_action('appinio_bulk_cleanup_batch', [$bulk, 'processCleanupBatch']));
+        // The admin app starts runs through the REST routes and polls /status instead.
+        self::assertFalse(has_action('admin_post_appinio_bulk_sync'));
+        self::assertFalse(has_filter('heartbeat_received'));
     }
 
-    public function test_heartbeat_received_attaches_reconciliation_when_opted_in(): void
+    public function test_start_sync_schedules_the_first_batch(): void
     {
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('get_option')->alias(fn ($key, $default = false) => match ($key) {
-            'appinio_bulk_sync_running' => true,
-            'appinio_bulk_operation' => 'sync',
-            'appinio_last_sync' => '2026-07-06 10:00:00',
-            'appinio_api_key' => 'sk_test_key',
-            default => $default,
-        });
-        // IndexState count (queued) served from cache; remote counts fetched fresh over HTTP.
-        Functions\when('get_transient')->alias(fn ($key) => $key === 'appinio_indexed_count' ? 7 : false);
-
-        // Real Client (final) — stub the HTTP layer for the getCounts call.
-        Functions\when('is_wp_error')->justReturn(false);
-        Functions\when('wp_remote_request')->justReturn('RESP');
-        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
-        Functions\when('wp_remote_retrieve_body')->justReturn((string) json_encode([
-            'counts' => ['products' => 1234],
-            'pending' => 3,
-            'status' => 'running',
-            'reconciled' => true,
-            'last_indexed_at' => null,
-        ]));
-
-        // Client opted in on our screen via heartbeat-send.
-        $response = (new BulkSync)->heartbeatReceived([], ['appinio_sync_status' => true]);
-
-        self::assertArrayHasKey('appinio_sync_status', $response);
-        $s = $response['appinio_sync_status'];
-        self::assertSame(7, $s['synced']);       // local queued count
-        self::assertSame(1234, $s['indexed']);   // real index count
-        self::assertSame(3, $s['pending']);      // jobs still in flight
-        self::assertSame('running', $s['index_status']);
-    }
-
-    public function test_heartbeat_received_is_a_noop_without_opt_in(): void
-    {
-        // No `appinio_sync_status` in the heartbeat data → unrelated admin screen, leave untouched
-        // (and never pay the reconciliation cost).
-        $response = (new BulkSync)->heartbeatReceived(['existing' => 1], []);
-
-        self::assertSame(['existing' => 1], $response);
-        self::assertArrayNotHasKey('appinio_sync_status', $response);
-    }
-
-    public function test_handle_bulk_sync_starts_first_batch_and_redirects(): void
-    {
-        Functions\when('check_admin_referer')->justReturn(true);
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('admin_url')->alias(static fn ($p) => "https://wp.test/wp-admin/$p");
         Functions\when('as_unschedule_all_actions')->justReturn(0);
         $this->captureOptions();
 
@@ -112,41 +64,25 @@ class BulkSyncTest extends TestCase
             ->once()
             ->with(Mockery::type('int'), 'appinio_bulk_sync_batch', [1], 'appinio-search');
 
-        // Partial mock so the real handler runs but redirect() does not exit().
-        $bulk = Mockery::mock(BulkSync::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $bulk->expects('redirect')->once()->with('https://wp.test/wp-admin/admin.php?page=appinio-search');
-
-        $bulk->handleBulkSync();
-
+        self::assertTrue((new BulkSync)->start(BulkSync::OPERATION_SYNC));
         self::assertTrue($this->options['appinio_bulk_sync_running']);
         self::assertSame('sync', $this->options['appinio_bulk_operation']);
     }
 
-    public function test_handle_bulk_sync_is_blocked_while_a_run_is_in_progress(): void
+    public function test_start_is_refused_while_a_run_is_in_progress(): void
     {
-        Functions\when('check_admin_referer')->justReturn(true);
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('admin_url')->alias(static fn ($p) => "https://wp.test/wp-admin/$p");
         $this->captureOptions();
-        $this->options['appinio_bulk_sync_running'] = true; // already running
+        $this->options['appinio_bulk_sync_running'] = true;
         $this->options['appinio_bulk_heartbeat'] = time(); // fresh heartbeat → genuinely running
 
         // Re-entrancy guard: no second chain scheduled.
         Functions\expect('as_schedule_single_action')->never();
 
-        $bulk = Mockery::mock(BulkSync::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $bulk->expects('redirect')->once()->with('https://wp.test/wp-admin/admin.php?page=appinio-search&appinio_busy=1');
-
-        $bulk->handleBulkSync();
-
-        self::assertTrue(true);
+        self::assertFalse((new BulkSync)->start(BulkSync::OPERATION_SYNC));
     }
 
-    public function test_handle_bulk_sync_recovers_from_a_stale_run(): void
+    public function test_start_recovers_from_a_stale_run(): void
     {
-        Functions\when('check_admin_referer')->justReturn(true);
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('admin_url')->alias(static fn ($p) => "https://wp.test/wp-admin/$p");
         Functions\when('as_unschedule_all_actions')->justReturn(0);
         $this->captureOptions();
         $this->options['appinio_bulk_sync_running'] = true;
@@ -157,19 +93,11 @@ class BulkSyncTest extends TestCase
             ->once()
             ->with(Mockery::type('int'), 'appinio_bulk_sync_batch', [1], 'appinio-search');
 
-        $bulk = Mockery::mock(BulkSync::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $bulk->expects('redirect')->once()->with('https://wp.test/wp-admin/admin.php?page=appinio-search');
-
-        $bulk->handleBulkSync();
-
-        self::assertTrue($this->options['appinio_bulk_sync_running']);
+        self::assertTrue((new BulkSync)->start(BulkSync::OPERATION_SYNC));
     }
 
-    public function test_handle_bulk_delete_starts_first_batch_and_redirects(): void
+    public function test_start_delete_schedules_the_first_delete_batch(): void
     {
-        Functions\when('check_admin_referer')->justReturn(true);
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('admin_url')->alias(static fn ($p) => "https://wp.test/wp-admin/$p");
         Functions\when('as_unschedule_all_actions')->justReturn(0);
         $this->captureOptions();
 
@@ -177,12 +105,7 @@ class BulkSyncTest extends TestCase
             ->once()
             ->with(Mockery::type('int'), 'appinio_bulk_delete_batch', [1], 'appinio-search');
 
-        $bulk = Mockery::mock(BulkSync::class)->makePartial()->shouldAllowMockingProtectedMethods();
-        $bulk->expects('redirect')->once()->with('https://wp.test/wp-admin/admin.php?page=appinio-search');
-
-        $bulk->handleBulkDelete();
-
-        self::assertTrue($this->options['appinio_bulk_sync_running']);
+        self::assertTrue((new BulkSync)->start(BulkSync::OPERATION_DELETE));
         self::assertSame('delete', $this->options['appinio_bulk_operation']);
         self::assertSame(0, $this->options['appinio_last_delete_failed']); // reset at start
     }
@@ -211,14 +134,95 @@ class BulkSyncTest extends TestCase
             }))
             ->andReturn('RESP');
 
-        // Final page → no next batch scheduled.
-        Functions\expect('as_schedule_single_action')->never();
+        // Final page → the removal part comes next; the run is not finished yet.
+        Functions\expect('as_schedule_single_action')
+            ->once()
+            ->with(Mockery::type('int'), 'appinio_bulk_cleanup_batch', [], 'appinio-search');
 
         (new BulkSync)->processBatch(1);
 
-        // finishSync() ran: running flag cleared, last_sync stamped.
+        self::assertArrayNotHasKey('appinio_last_sync', $this->options);
+    }
+
+    public function test_cleanup_removes_unpublished_products_the_plugin_sent(): void
+    {
+        $this->stubClientHttp(200);
+        Functions\expect('get_posts')
+            ->once()
+            ->with(Mockery::on(static fn (array $q): bool => $q['post_status'] === ['draft', 'pending', 'private', 'future', 'trash']
+                && $q['meta_key'] === '_appinio_indexed'
+                && $q['post__not_in'] === []
+                && $q['fields'] === 'ids'))
+            ->andReturn([5, 9]);
+        Functions\expect('wp_remote_request')
+            ->twice()
+            ->with('https://api.app-in.io/v1/index/products', Mockery::type('array'))
+            ->andReturn('RESP');
+        $unflagged = [];
+        Functions\when('delete_post_meta')->alias(static function ($id, $key) use (&$unflagged) {
+            $unflagged[] = [$id, $key];
+
+            return true;
+        });
+        Functions\expect('as_schedule_single_action')
+            ->once()
+            ->with(Mockery::type('int'), 'appinio_bulk_cleanup_batch', [], 'appinio-search');
+
+        (new BulkSync)->processCleanupBatch();
+
+        self::assertSame([[5, '_appinio_indexed'], [9, '_appinio_indexed']], $unflagged);
+        self::assertArrayNotHasKey('appinio_last_delete_failed', $this->options);
+    }
+
+    public function test_cleanup_skips_a_failed_product_for_the_rest_of_the_run(): void
+    {
+        $this->stubClientHttp(422); // permanent: no retry inside the client
+        $queries = [];
+        Functions\when('get_posts')->alias(static function (array $q) use (&$queries) {
+            $queries[] = $q['post__not_in'];
+
+            return \count($queries) === 1 ? [5] : [];
+        });
+        Functions\when('wp_remote_request')->justReturn('RESP');
+        $unflagged = 0;
+        Functions\when('delete_post_meta')->alias(static function () use (&$unflagged) {
+            $unflagged++;
+
+            return true;
+        });
+        Functions\when('as_schedule_single_action')->justReturn(1);
+
+        (new BulkSync)->processCleanupBatch();
+
+        self::assertSame(0, $unflagged, 'a failed product keeps its flag');
+        self::assertSame([5], $this->options['appinio_cleanup_failed_ids']);
+        self::assertSame(1, $this->options['appinio_last_delete_failed']);
+
+        // The next batch leaves product 5 out of the query, finds nothing and ends the run.
+        Functions\when('current_time')->justReturn('2026-07-06 10:00:00');
+
+        (new BulkSync)->processCleanupBatch();
+
+        self::assertSame([[], [5]], $queries);
+        self::assertSame('2026-07-06 10:00:00', $this->options['appinio_last_cleanup']);
+    }
+
+    public function test_cleanup_finishes_the_run_when_nothing_is_left(): void
+    {
+        $this->stubClientHttp(200);
+        $this->options['appinio_bulk_sync_running'] = true;
+        $this->options['appinio_cleanup_failed_ids'] = [5];
+        Functions\when('current_time')->justReturn('2026-07-06 10:00:00');
+        Functions\when('get_posts')->justReturn([]);
+        Functions\expect('wp_remote_request')->never();
+        Functions\expect('as_schedule_single_action')->never();
+
+        (new BulkSync)->processCleanupBatch();
+
         self::assertFalse($this->options['appinio_bulk_sync_running']);
         self::assertSame('2026-07-06 10:00:00', $this->options['appinio_last_sync']);
+        self::assertSame('2026-07-06 10:00:00', $this->options['appinio_last_cleanup']);
+        self::assertArrayNotHasKey('appinio_cleanup_failed_ids', $this->options);
     }
 
     public function test_process_batch_schedules_next_page_when_full(): void
@@ -265,6 +269,7 @@ class BulkSyncTest extends TestCase
             $this->makeWcProduct(['get_id' => 4, 'get_catalog_visibility' => 'catalog']),
         ];
         Functions\when('wc_get_products')->justReturn($products);
+        Functions\when('as_schedule_single_action')->justReturn(1); // the removal part comes next
 
         Functions\expect('wp_remote_request')
             ->once()

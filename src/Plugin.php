@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Appinio;
 
-use Appinio\Admin\ButtonSettings;
+use Appinio\Admin\QuotaNotice;
 use Appinio\Admin\SettingsPage;
 use Appinio\Api\ConnectionSignal;
 use Appinio\Edition\Edition;
@@ -13,6 +13,7 @@ use Appinio\Edition\WpOrgEdition;
 use Appinio\Frontend\SearchButton;
 use Appinio\Frontend\SearchResults;
 use Appinio\Frontend\SearchWidget;
+use Appinio\Rest\Routes;
 use Appinio\Sync\BulkSync;
 use Appinio\Sync\ProductSync;
 
@@ -48,7 +49,8 @@ final class Plugin
         $apiKey = get_option('appinio_api_key', '');
 
         (new SettingsPage)->register();
-        (new ButtonSettings($file))->register();
+        // Before the no-key early return: the wizard connects through these routes.
+        (new Routes)->register();
         (new SearchWidget)->register();
         (new SearchButton($file))->register();
 
@@ -63,6 +65,7 @@ final class Plugin
         (new ProductSync)->register();
         (new BulkSync)->register();
         (new SearchResults)->register();
+        (new QuotaNotice)->register();
     }
 
     /**

@@ -6,6 +6,128 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+Target: 1.3.0. Spec: `docs/superpowers/specs/2026-12-09-woo-plugin-self-serve-admin-design.md`
+in the API repo. Needs the API's `/v1/plugin/account`, `/v1/plugin/disconnect`,
+`/v1/plugin/llm` (with `default_models`), `/v1/plugin/checkout`, `/v1/plugin/portal`, the
+`activating` plan status and the `reconnect` flag of `/v1/register/request-otp` (same feature,
+API branch `feature/plugin-self-serve-admin`).
+
+### Added
+
+- **Admin app** (WooCommerce → Appinio Search), built with `@wordpress/components` and
+  `@wordpress/scripts` (`admin/src` → `admin/build`). It replaces the server-rendered
+  settings page. The layout follows WooCommerce's own settings pages (Settings → Site
+  visibility): sections on the page background, stacked fields 400 px wide, "Save changes" at
+  the end. The page is connected to the WooCommerce header bar (`wc_admin_connect_page()`).
+  Each tab groups its options in cards (as on WooCommerce → Settings → Payments). Tab order:
+  Sync, Widget, Plan & account. The plan card says what to do next and what happens at the
+  limit; usage shows a percent and what counts; a past trial or reset date is never shown;
+  "Save AI provider" shows only after a change. Written for a merchant without technical
+  knowledge: technical options sit behind folds.
+  - **Status line** above the tabs: one sentence says whether the AI search works, with one
+    action when it does not ("Sync all products", "Check again", "Write to support") and
+    "Open your store" when it does. It reports products missing from the search and old
+    products the search still holds, with the cause: "Sync products automatically" is off
+    (button: turn it on and sync), no sync removed them yet (button: sync), or the store no
+    longer has them (Appinio support removes those).
+  - **"Sync all products" also removes products that are not published**: after it sends
+    the published products, it removes from the search every product the plugin sent
+    earlier that is now a draft, pending, private, scheduled or in the trash. This repairs
+    the search after a time with "Sync products automatically" off. `GET appinio/v1/status`
+    adds `auto_sync` and `cleaned`.
+  - **Payment in progress**: Stripe Checkout returns with `appinio_return=checkout` (cancel:
+    `appinio_return=cancelled`). While the API reports the plan as `activating`, the plan
+    card says the payment is received, hides the billing buttons and reads the account
+    again every 5 s for up to 2 minutes; then it says the plan is active, or asks to reload
+    later or write to support. A cancelled checkout says that nothing was charged.
+  - **Recommended AI model**: choosing an AI provider fills in the model Appinio recommends
+    for it (`default_models` of `GET /v1/plugin/llm`). A model left at the recommendation is
+    saved as empty, so the store follows the recommendation when it changes.
+  - **Setup wizard** while the store has no key, or until the first run is finished:
+    connect (email code, or paste the secret key) → first sync with a progress bar → widget
+    theme and search field → Finish.
+  - **Reconnect**: the code request always sends `reconnect: true`. For a store that is
+    already registered, only the account email gets a code; the store gets a new key pair
+    and goes straight to the tabs (index, plan and settings stay). The screen never says
+    which email address owns the store.
+  - **Tabs for a connected store**: *Sync* (sync all, auto-sync; the counts under
+    "Details"; "Remove all products" with a confirm under "Advanced"),
+    *Plan & account* (plan, status, usage bars and reset date, billing actions; AI provider,
+    account, keys, "Issue new keys" and "Disconnect store" under "Advanced") and *Widget*.
+    Every setting says what it does and when to change it.
+  - **The Widget tab follows the owner's decisions, for a store owner who does not know the
+    code.** Behaviour first, look last. Cards in order:
+    1. "How visitors open the AI search": one choice. "Search field and AI search button"
+       (the default: a click in the store's search field opens the AI search) or "Only the
+       AI search button" (the store keeps its standard search; option `appinio_field_opens`,
+       sent to the widget as `input-binding="off"`, widget v0.15.0+). With the field, the
+       fold "The AI search does not open?" first suggests the button, then a CSS selector.
+       With only the button, a warning says that the button is needed, with a link to card 3.
+    2. "Search results": two separate choices, each AI results or standard results. After a
+       search from the search field (Enter; the existing `appinio_results_page`) and after
+       "Show all results" in the AI search window (new `appinio_show_all`; the link carries
+       `appinio_all=1`, and the results page uses that choice for it).
+    3. "Add the AI search button": the block editor, the header of a block theme and the
+       shortcode with a "Copy" button. The two styles and the shortcode options
+       `variant="icon"` and `label` are in a fold.
+    4. "Look": the theme of the search window, then the label, colours and icon of the
+       AI search button. Button and text colour stand side by side, with a short swatch.
+    The right column stays in view while the owner scrolls: "How the search works now" (a
+    plain list of what visitors get with the values on the tab) and the preview (the search
+    window in the chosen theme, the button in both styles). The save bar sticks to the bottom
+    of the screen and says "You have unsaved changes." when a value differs from the saved
+    one. The wizard's last step shows the same choice of how visitors open the AI search,
+    and says that the button can be added later. The block's "Style" setting explains
+    "Icon only".
+  - **Payment in the wordpress.org build through Stripe**: "Upgrade" opens Stripe Checkout,
+    "Manage payment and invoices" and "Cancel subscription" open the Stripe customer portal.
+    The plugin follows only `https://checkout.stripe.com` and `https://billing.stripe.com`.
+    The API decides which actions show (`actions`). The Woo build keeps WooCommerce.com
+    billing only.
+  - **AI provider (own key)**: the plan AI, or OpenAI, Azure OpenAI, Anthropic, Gemini or
+    Mistral with the store's own key. The key is write-only; the screen shows its last four
+    characters. The API checks a new key before it saves it.
+- **REST routes** `appinio/v1/*` for the app (capability `manage_woocommerce`):
+  `connect/request-otp|verify|reset|key`, `disconnect`, `status`, `sync`, `sync/delete-all`,
+  `account`, `billing`, `billing/checkout|portal|cancel`, `settings`, `onboarding/complete`,
+  `llm` (GET, PUT).
+- **Quota notices**: at 80% and 100% of the request or AI token allowance, an admin notice on
+  WooCommerce screens and the Appinio Search screen. It reads only the cached account (1 hour),
+  so it adds no API call to an admin page.
+- `Api\Client`: `pluginAccount()`, `pluginDisconnect()`, `pluginLlm()`, `updatePluginLlm()`,
+  `pluginCheckout()`, `pluginPortal()`; an optional key in the constructor (to check a pasted
+  key before it is saved); `requestOtp(..., reconnect: true)`.
+- Option `appinio_onboarding_pending` (set only for a newly created store or a pasted key;
+  removed on Finish) and transient `appinio_account`. `uninstall.php` removes both.
+- The Woo build bundles JSON translations of the admin app
+  (`.github/scripts/make-json-translations.py`).
+- CI job `admin-app`: lint, build, `git diff --exit-code admin/build`, no
+  `react-jsx-runtime` dependency, unit tests (Vitest through `wp-scripts test-unit-js`).
+
+### Changed
+
+- `readme.txt` names the current tabs, folds and buttons (**Plan & account**, **Advanced**,
+  **Remove all products**, **Upgrade to Pro**).
+- **The zips ship the built admin app, not its sources.** `admin/build` is not in git: every
+  release path (`release.yml`, `deploy-wordpress-org.yml`, the Woo build) runs
+  `.github/scripts/build-admin.sh` (`npm ci && npm run build` and checks) and packs
+  `admin/build`. `admin/src` and the JS toolchain (`package.json`, `package-lock.json`,
+  `babel.config.js`, `eslint.config.cjs`) are left out of every zip. `readme.txt` links to the
+  public repository for the source and the build command (WordPress.org guideline 4). CI checks
+  that no zip contains them.
+- The admin app uses the classic JSX runtime (`babel.config.js`), so the build needs no
+  `react-jsx-runtime` script (WordPress 6.6+). The plugin keeps WordPress 6.3+.
+- Bulk sync and bulk delete start through the REST routes (`BulkSync::start()`); the
+  `admin-post.php` handlers and the Heartbeat status are gone.
+- `Edition::billing()` returns the billing upstream (`Billing\StripeBilling` or
+  `Admin\WooBilling`); `WooBilling` returns data and renders no HTML.
+
+### Removed
+
+- The server-rendered settings page, the registration form (`Admin\Registration`) and the
+  "AI Search Button" settings section (`Admin\ButtonSettings`, `assets/js/button-settings.js`).
+  Their settings live on in the Widget tab (`Settings\WidgetSettings`) with the same options.
+
 ## [1.2.0] - 2026-12-07
 
 Spec: `knowledge/specs/2026-11-27-woo-marketplace-design.md` in the API repo (app-in-io/api#467).

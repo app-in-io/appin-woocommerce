@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Appinio Search 1.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/appinio-search\n"
-"POT-Creation-Date: 2026-12-07T16:36:27+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
+"POT-Creation-Date: 2026-12-10T10:57:39+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: Eesti\n"
 "Language: et\n"
@@ -20,11 +20,13 @@ msgstr ""
 msgid ""
 "Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
 msgstr ""
+"Appinio Search – AI-põhine semantiline ja mitmekeelne tooteotsing "
+"WooCommerce'ile"
 
 #. Plugin URI of the plugin
 #: appinio-search.php
 msgid "https://app-in.io/woocommerce"
-msgstr ""
+msgstr "https://app-in.io/woocommerce"
 
 #. Description of the plugin
 #: appinio-search.php
@@ -38,415 +40,300 @@ msgstr ""
 #. Author of the plugin
 #: appinio-search.php
 msgid "appinio"
-msgstr ""
+msgstr "appinio"
 
 #: inio-search.php:49
 msgid "Appinio Search requires WooCommerce to be installed and active."
 msgstr ""
 "Appinio Search nõuab, et WooCommerce oleks paigaldatud ja aktiveeritud."
 
-#: src/Admin/ButtonSettings.php:76
-msgid "AI Search Button"
-msgstr "AI-otsingu nupp"
-
-#: src/Admin/ButtonSettings.php:79
+#: src/Admin/QuotaNotice.php:44
 msgid ""
-"A button that opens the AI search. Add it with the \"AI search button\" "
-"block or the [appinio_search_button] shortcode. These settings apply to "
-"every button."
+"Appinio Search: your store has used its whole monthly allowance. Search can "
+"stop until the allowance resets. Upgrade the plan to keep it running."
 msgstr ""
-"Nupp, mis avab AI-otsingu. Lisa see ploki „AI-otsingu nupp“ või lühikoodiga "
-"[appinio_search_button]. Need seaded kehtivad igale nupule."
+"Appinio Search: sinu pood on kasutanud ära kogu kuise mahu. Otsing võib "
+"peatuda, kuni maht uueneb. Uuenda paketti, et otsing töötaks edasi."
 
-#: src/Admin/ButtonSettings.php:84
-msgid "Button Label"
-msgstr "Nupu tekst"
-
-#: src/Admin/ButtonSettings.php:85
-msgid "Button Colour"
-msgstr "Nupu värv"
-
-#: src/Admin/ButtonSettings.php:86
-msgid "Button Text Colour"
-msgstr "Nupu teksti värv"
-
-#: src/Admin/ButtonSettings.php:87
-msgid "Button Icon"
-msgstr "Nupu ikoon"
-
-#: src/Admin/ButtonSettings.php:131
-msgid "Button icon"
-msgstr "Nupu ikoon"
-
-#: src/Admin/ButtonSettings.php:132
-msgid "Use this icon"
-msgstr "Kasuta seda ikooni"
-
-#: src/Admin/ButtonSettings.php:142 blocks/search-button/index.js:59
-msgid "AI search"
-msgstr "AI-otsing"
-
-#: src/Admin/ButtonSettings.php:146
+#: src/Admin/QuotaNotice.php:45
 msgid ""
-"Text on the button. Leave empty to show \"AI search\" in the visitor's "
-"language. With Polylang or WPML, translate your text under their string "
-"translations."
-msgstr ""
-"Nupu tekst. Jäta tühjaks, et näidata „AI-otsing“ külastaja keeles. Polylangi "
-"või WPML-iga tõlgi oma tekst nende stringitõlgete all."
+"Appinio Search: your store has used more than 80% of its monthly allowance."
+msgstr "Appinio Search: sinu pood on kasutanud üle 80% oma kuisest mahust."
 
-#: src/Admin/ButtonSettings.php:155
-msgid "Button background. Leave empty for the default blue."
-msgstr "Nupu taust. Jäta tühjaks, et kasutada vaikimisi sinist."
+#: src/Admin/QuotaNotice.php:52
+msgid "See your plan"
+msgstr "Vaata oma paketti"
 
-#: src/Admin/ButtonSettings.php:164
-msgid "Text and icon colour on the button. Leave empty for white."
-msgstr "Teksti ja ikooni värv nupul. Jäta tühjaks, et kasutada valget."
+#: src/Admin/SettingsPage.php:58
+msgid "Settings"
+msgstr "Seaded"
 
-#: src/Admin/ButtonSettings.php:182
-msgid "Choose icon"
-msgstr "Vali ikoon"
+#: src/Admin/SettingsPage.php:70 src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:83
+msgid "Appinio Search"
+msgstr "Appinio Search"
 
-#: src/Admin/ButtonSettings.php:186
-msgid "Remove"
-msgstr "Eemalda"
+#: src/Admin/SettingsPage.php:138
+msgid "The admin app of Appinio Search is missing. Reinstall the plugin."
+msgstr "Appinio Searchi halduse rakendus puudub. Paigalda plugin uuesti."
 
-#: src/Admin/ButtonSettings.php:190
+#: src/Rest/BillingController.php:41
+msgid "Could not load your plan. Please try again in a moment."
+msgstr "Sinu paketti ei õnnestunud laadida. Proovi hetke pärast uuesti."
+
+#: src/Rest/BillingController.php:78
 msgid ""
-"Replaces the sparkle icon. Use a small square image; it is shown at 16 × 16 "
-"pixels."
+"A Pro subscription is already active, or a purchase is in progress. Reload "
+"this page in a minute."
 msgstr ""
-"Asendab sädeleva ikooni. Kasuta väikest ruudukujulist pilti; seda näidatakse "
-"suuruses 16 × 16 pikslit."
+"Pro tellimus on juba aktiivne või ost on pooleli. Laadi see leht minuti "
+"pärast uuesti."
 
-#: src/Admin/Registration.php:60
+#: src/Rest/BillingController.php:79
+msgid ""
+"Your Appinio account already pays through another billing method. Please "
+"contact Appinio support."
+msgstr ""
+"Sinu Appinio konto maksab juba teise makseviisi kaudu. Võta ühendust Appinio "
+"toega."
+
+#: src/Rest/BillingController.php:80
+msgid ""
+"This store's address does not match your Appinio account. Please contact "
+"Appinio support."
+msgstr ""
+"Selle poe aadress ei vasta sinu Appinio kontole. Võta ühendust Appinio toega."
+
+#: src/Rest/BillingController.php:81
+msgid ""
+"Confirm your account email first: open the link in the email from Appinio."
+msgstr ""
+"Kinnita esmalt oma konto e-posti aadress: ava link Appinio saadetud e-kirjas."
+
+#: src/Rest/BillingController.php:82
+msgid "This build manages payment on WooCommerce.com."
+msgstr "Selles versioonis toimub maksmine WooCommerce.com-is."
+
+#: src/Rest/BillingController.php:83 admin/src/components/BillingSection.js:47
+msgid "Could not reach the payment page. Please try again in a few minutes."
+msgstr "Makselehte ei õnnestunud avada. Proovi mõne minuti pärast uuesti."
+
+#: src/Rest/BillingController.php:84
+msgid ""
+"Payment is not available for this store right now. Please contact Appinio "
+"support."
+msgstr ""
+"Maksmine pole selle poe jaoks praegu saadaval. Võta ühendust Appinio toega."
+
+#: src/Rest/ConnectController.php:54
 msgid ""
 "Please agree to the Terms of Service, Privacy Policy, Data Processing "
 "Agreement and WooCommerce Service Terms to continue."
 msgstr ""
+"Jätkamiseks nõustu teenusetingimuste, privaatsuspoliitika, "
+"andmetöötluslepingu ja WooCommerce'i teenusetingimustega."
 
-#: src/Admin/Registration.php:72
+#: src/Rest/ConnectController.php:61
 msgid "Please enter a valid email address."
-msgstr ""
+msgstr "Sisesta kehtiv e-posti aadress."
 
-#: src/Admin/Registration.php:90
-msgid "Your registration session expired. Please start again."
-msgstr ""
+#: src/Rest/ConnectController.php:84
+msgid "That email or store address looks invalid. Please check and try again."
+msgstr "See e-posti või poe aadress tundub vigane. Kontrolli ja proovi uuesti."
 
-#: src/Admin/Registration.php:100
+#: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
+msgid "Could not reach Appinio. Please try again in a moment."
+msgstr "Appinioga ei õnnestunud ühendust saada. Proovi hetke pärast uuesti."
+
+#: src/Rest/ConnectController.php:96
+msgid "Your code has expired. Please start again."
+msgstr "Sinu kood on aegunud. Alusta uuesti."
+
+#: src/Rest/ConnectController.php:102
 msgid "Enter the 6-digit code from the email."
-msgstr ""
+msgstr "Sisesta e-kirjas olev 6-kohaline kood."
 
-#: src/Admin/Registration.php:123 src/Admin/Registration.php:195
+#: src/Rest/ConnectController.php:122
+msgid "That code is invalid or expired. Check the email or request a new code."
+msgstr "See kood on vigane või aegunud. Kontrolli e-kirja või küsi uus kood."
+
+#: src/Rest/ConnectController.php:123
 msgid ""
-"A store for this website is already registered. Paste its API key below "
-"instead."
+"Your Appinio account already has a store. Each subscription covers one "
+"store. Write to support@app-in.io to add more."
 msgstr ""
+"Sinu Appinio kontol on juba pood. Iga tellimus katab ühe poe. Rohkemate "
+"lisamiseks kirjuta aadressil support@app-in.io."
 
-#: src/Admin/Registration.php:124
-msgid "That code is invalid or expired. Check the email or resend a new code."
-msgstr ""
-
-#: src/Admin/Registration.php:126
+#: src/Rest/ConnectController.php:126
 msgid ""
 "Could not reach Appinio to verify the code. Please try again in a moment."
 msgstr ""
+"Koodi kontrollimiseks ei õnnestunud Appinioga ühendust saada. Proovi hetke "
+"pärast uuesti."
 
-#: src/Admin/Registration.php:147
-msgid "Connect your store"
-msgstr ""
+#: src/Rest/ConnectController.php:146
+msgid "This is the public key. Paste the secret key: it starts with \"sk_\"."
+msgstr "See on avalik võti. Kleebi salajane võti: see algab „sk_“."
 
-#: src/Admin/Registration.php:176
-msgid "We emailed you a 6-digit code. Enter it below to finish."
-msgstr ""
+#: src/Rest/ConnectController.php:150
+msgid "Paste the secret key: it starts with \"sk_\"."
+msgstr "Kleebi salajane võti: see algab „sk_“."
 
-#. translators: %d: number of seconds
-#: src/Admin/Registration.php:188
-#, php-format
-msgid "A code was already sent. You can request a new one in %d seconds."
-msgstr ""
-
-#: src/Admin/Registration.php:200
-msgid "That email or store address looks invalid. Please check and try again."
-msgstr ""
-
-#: src/Admin/Registration.php:205
-msgid "Could not reach Appinio. Please try again in a moment."
-msgstr ""
-
-#: src/Admin/Registration.php:221
-msgid "Email"
-msgstr ""
-
-#: src/Admin/Registration.php:227
-msgid "Store name"
-msgstr ""
-
-#: src/Admin/Registration.php:235
-msgid "Send code"
-msgstr ""
-
-#: src/Admin/Registration.php:240
-msgid "Already have an API key? Paste it in the settings form below instead."
-msgstr ""
-
-#. translators: %1$s: Terms of Service link, %2$s: Privacy Policy link, %3$s: Data Processing Agreement link, %4$s: WooCommerce Service Terms link
-#: src/Admin/Registration.php:257
-#, php-format
-msgid "I agree to the %1$s, %2$s, %3$s and %4$s."
-msgstr ""
-
-#: src/Admin/Registration.php:258
-msgid "Terms of Service"
-msgstr ""
-
-#: src/Admin/Registration.php:259
-msgid "Privacy Policy"
-msgstr ""
-
-#: src/Admin/Registration.php:260
-msgid "Data Processing Agreement"
-msgstr ""
-
-#: src/Admin/Registration.php:261
-msgid "WooCommerce Service Terms"
-msgstr ""
-
-#. translators: %s: email address
-#: src/Admin/Registration.php:291
-#, php-format
+#: src/Rest/ConnectController.php:156
 msgid ""
-"We sent a 6-digit code to <strong>%s</strong>. Enter it below to finish."
+"Appinio did not accept this key. Check that you copied the whole secret key."
 msgstr ""
+"Appinio ei aktsepteerinud seda võtit. Kontrolli, et kopeerisid kogu salajase "
+"võtme."
 
-#: src/Admin/Registration.php:301
-msgid "Verification code"
-msgstr ""
-
-#: src/Admin/Registration.php:304
-msgid "Verify & connect"
-msgstr ""
-
-#: src/Admin/Registration.php:331
-msgid "Resend code"
-msgstr ""
-
-#: src/Admin/Registration.php:343
-msgid "Change email / start over"
-msgstr ""
-
-#. translators: %d: number of seconds remaining before the code can be resent
-#: src/Admin/Registration.php:361
-#, php-format
-msgid "Seconds until you can resend: %d"
-msgstr ""
-
-#: src/Admin/Registration.php:397 src/Admin/WooBilling.php:341
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:77
-msgid "Settings"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:197 src/Admin/SettingsPage.php:198
-msgid "Appinio Search"
-msgstr "Appinio Search"
-
-#: src/Admin/SettingsPage.php:245
-msgid "Connection"
-msgstr "Ühendus"
-
-#: src/Admin/SettingsPage.php:248
-msgid "Connect your WooCommerce store to Appinio AI Search."
-msgstr "Ühenda oma WooCommerce'i pood Appinio AI otsinguga."
-
-#: src/Admin/SettingsPage.php:255
-msgid "API Key"
-msgstr "API-võti"
-
-#: src/Admin/SettingsPage.php:263
-msgid "Auto Sync"
-msgstr "Automaatne sünkroonimine"
-
-#: src/Admin/SettingsPage.php:271
-msgid "Search Widget"
-msgstr "Otsinguvidin"
-
-#: src/Admin/SettingsPage.php:274
-msgid "Configure the live search widget that appears on your store."
-msgstr "Seadista reaalajas otsinguvidin, mis kuvatakse sinu poes."
-
-#: src/Admin/SettingsPage.php:281
-msgid "Public Key"
-msgstr "Avalik võti"
-
-#: src/Admin/SettingsPage.php:289
-msgid "Search Input Selector"
-msgstr "Otsinguvälja selektor"
-
-#: src/Admin/SettingsPage.php:297
-msgid "Search Results Page"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:305
-msgid "Widget Appearance"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:335
-msgid "Your Appinio API key. Registering above fills it in for you."
-msgstr "Sinu Appinio API-võti. Ülal registreerimine täidab selle sinu eest."
-
-#. translators: %s: link to the Appinio dashboard
-#: src/Admin/SettingsPage.php:338
-#, php-format
-msgid "Your Appinio API key. Found in the %s under Sites > API Keys."
-msgstr "Sinu Appinio API-võti. Leiad selle %s jaotisest Sites > API Keys."
-
-#: src/Admin/SettingsPage.php:350
-msgid "Automatically sync products when created, updated, or deleted."
-msgstr "Sünkrooni tooted automaatselt loomisel, uuendamisel või kustutamisel."
-
-#: src/Admin/SettingsPage.php:365
+#: src/Rest/ConnectController.php:190
 msgid ""
-"Public key for the search widget. Safe to expose in browser. Registering "
-"above fills it in for you."
+"Another Appinio integration manages this store (for example the Shopify "
+"app). Write to support@app-in.io."
 msgstr ""
-"Otsinguvidina avalik võti. Seda võib brauseris näidata. Ülal registreerimine "
-"täidab selle sinu eest."
+"Seda poodi haldab teine Appinio integratsioon (näiteks Shopify rakendus). "
+"Kirjuta aadressil support@app-in.io."
 
-#. translators: %s: link to the Appinio dashboard
-#: src/Admin/SettingsPage.php:368
-#, php-format
+#: src/Rest/RestController.php:73
 msgid ""
-"Public key for the search widget. Safe to expose in browser. Found in the %s "
-"under Sites > API Keys."
+"Appinio did not accept the saved key. Disconnect and connect the store again."
 msgstr ""
-"Otsinguvidina avalik võti. Seda võib turvaliselt brauseris kasutada. Leiad "
-"selle %s jaotisest Sites > API Keys."
+"Appinio ei aktsepteerinud salvestatud võtit. Katkesta poe ühendus ja ühenda "
+"pood uuesti."
 
-#: src/Admin/SettingsPage.php:383
+#: src/Rest/RestController.php:77
 msgid ""
-"Custom CSS selector for the search input. Leave empty to use automatic "
-"detection."
+"Your Appinio account or this store is paused. Write to support@app-in.io."
 msgstr ""
-"Kohandatud CSS-selektor otsinguväljale. Jäta tühjaks automaatseks "
-"tuvastamiseks."
+"Sinu Appinio konto või see pood on peatatud. Kirjuta aadressil support@app-"
+"in.io."
 
-#: src/Admin/SettingsPage.php:393
+#: src/Rest/RestController.php:81
+msgid "Appinio did not accept these values. Check the fields and try again."
+msgstr ""
+"Appinio ei aktsepteerinud neid väärtusi. Kontrolli välju ja proovi uuesti."
+
+#: src/Rest/RestController.php:90
 msgid ""
-"Power the WordPress search results page (/?s=) with AI. Products use AI "
-"search; other content stays native. Falls back to native search if Appinio "
-"is unavailable."
+"Appinio refused the request. Please try again or write to support@app-in.io."
 msgstr ""
+"Appinio lükkas päringu tagasi. Proovi uuesti või kirjuta aadressil "
+"support@app-in.io."
 
-#: src/Admin/SettingsPage.php:401
-msgid "Light"
-msgstr ""
+#: src/Rest/SyncController.php:49
+msgid "Connect the store first."
+msgstr "Ühenda esmalt pood."
 
-#: src/Admin/SettingsPage.php:402
-msgid "Dark"
-msgstr ""
+#: src/Rest/SyncController.php:53
+msgid "A bulk operation is already running. Please wait for it to finish."
+msgstr "Hulgitoiming juba käib. Oota, kuni see lõpeb."
 
-#: src/Admin/SettingsPage.php:403
-msgid "Auto (match store background)"
-msgstr ""
+#: admin/src/App.js:60
+msgid "Could not load the settings."
+msgstr "Seadeid ei õnnestunud laadida."
 
-#: src/Admin/SettingsPage.php:418
+#: admin/src/App.js:90 admin/src/components/Wizard.js:143
+msgid "Could not save the settings."
+msgstr "Seadeid ei õnnestunud salvestada."
+
+#: admin/src/App.js:106
 msgid ""
-"Colour theme for the search widget. Auto follows your store's background "
-"(light or dark)."
+"The store is disconnected. To connect it again, use the email address of the "
+"Appinio account: you get new keys, and your index and plan stay."
 msgstr ""
+"Poe ühendus on katkestatud. Uuesti ühendamiseks kasuta Appinio konto e-posti "
+"aadressi: saad uued võtmed, sinu indeks ja pakett jäävad alles."
 
-#: src/Admin/SettingsPage.php:434
-msgid "A bulk operation is already running — please wait for it to finish."
-msgstr ""
+#: admin/src/App.js:134
+msgid "Sync"
+msgstr "Sünkroonimine"
 
-#: src/Admin/SettingsPage.php:442
-msgid "Your store is connected! You can now sync your products."
-msgstr ""
+#: admin/src/App.js:135
+msgid "Plan & account"
+msgstr "Pakett ja konto"
 
-#: src/Admin/SettingsPage.php:477
-msgid "Appinio dashboard"
-msgstr "Appinio juhtpaneel"
+#: admin/src/App.js:136
+msgid "Widget"
+msgstr "Vidin"
 
-#: src/Admin/SettingsPage.php:507
-msgid "Sync Status"
-msgstr "Sünkroonimise olek"
+#: admin/src/App.js:147
+msgid "Settings saved."
+msgstr "Seaded salvestatud."
 
-#: src/Admin/SettingsPage.php:510
-msgid "Published products"
-msgstr "Avaldatud tooted"
+#: admin/src/App.js:197
+msgid "Save changes"
+msgstr "Salvesta muudatused"
 
-#: src/Admin/SettingsPage.php:513
-msgid "Synced (queued)"
-msgstr ""
+#: admin/src/App.js:207
+msgid "Product sync"
+msgstr "Toodete sünkroonimine"
 
-#: src/Admin/SettingsPage.php:516
-msgid "Indexed in search"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:522
-msgid "Last sync"
-msgstr "Viimane sünkroonimine"
-
-#. translators: 1: number of products in the search index, 2: number queued
-#: src/Admin/SettingsPage.php:536
-#, php-format
+#. translators: 1: plan name, 2: monthly price.
+#: admin/src/components/BillingSection.js:87
 msgid ""
-"%1$d of %2$d product is in the search index — some queued items haven't "
-"indexed yet or failed. Retry sync."
-msgid_plural ""
-"%1$d of %2$d products are in the search index — some queued items haven't "
-"indexed yet or failed. Retry sync."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Admin/SettingsPage.php:546
-msgid "The last indexing run reported a failure — retry sync to be safe."
+"%1$s: more searches and AI answers, %2$s a month. Stripe takes the payment "
+"and asks for your billing address and VAT number."
 msgstr ""
+"%1$s: rohkem otsinguid ja AI vastuseid, %2$s kuus. Makse võtab vastu Stripe, "
+"kes küsib sinu arveldusaadressi ja käibemaksukohustuslase numbrit."
 
-#. translators: %d: number of products
-#: src/Admin/SettingsPage.php:555
-#, php-format
+#. translators: %s: plan name.
+#: admin/src/components/BillingSection.js:96
 msgid ""
-"%d product could not be removed from the index — check the debug log or "
-"retry."
-msgid_plural ""
-"%d products could not be removed from the index — check the debug log or "
-"retry."
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Admin/SettingsPage.php:568
-msgid "Delete in progress..."
+"%s: more searches and AI answers. Stripe takes the payment and asks for your "
+"billing address and VAT number."
 msgstr ""
+"%s: rohkem otsinguid ja AI vastuseid. Makse võtab vastu Stripe, kes küsib "
+"sinu arveldusaadressi ja käibemaksukohustuslase numbrit."
 
-#: src/Admin/SettingsPage.php:568
-msgid "Sync in progress..."
-msgstr "Sünkroonimine käib…"
+#. translators: %s: plan name.
+#: admin/src/components/BillingSection.js:123
+msgid "Upgrade to %s"
+msgstr "Uuenda paketile %s"
 
-#: src/Admin/SettingsPage.php:575
-msgid "Sync All Products"
-msgstr "Sünkrooni kõik tooted"
+#: admin/src/components/BillingSection.js:126
+msgid "Upgrade"
+msgstr "Uuenda"
 
-#: src/Admin/SettingsPage.php:581
-msgid "This will remove all products from Appinio index. Continue?"
-msgstr "See eemaldab kõik tooted Appinio indeksist. Kas jätkata?"
+#: admin/src/components/BillingSection.js:144
+msgid "Manage payment and invoices"
+msgstr "Halda makseid ja arveid"
 
-#: src/Admin/SettingsPage.php:582
-msgid "Delete All from Index"
-msgstr "Kustuta kõik indeksist"
+#: admin/src/components/BillingSection.js:166
+#: admin/src/components/BillingSection.js:357
+#: admin/src/components/BillingSection.js:391
+msgid "Cancel subscription"
+msgstr "Tühista tellimus"
 
-#: src/Admin/WooBilling.php:95
-msgid "Your plan"
-msgstr "Sinu pakett"
+#. translators: %s: support email address.
+#: admin/src/components/BillingSection.js:174
+msgid ""
+"Stripe opens in this tab. Your card, invoices and cancellation are there. A "
+"cancelled plan stays active until the end of the paid month. To change the "
+"billing address or VAT number, write to %s."
+msgstr ""
+"Stripe avaneb sellel vahekaardil. Seal on sinu kaart, arved ja tühistamine. "
+"Tühistatud pakett jääb aktiivseks makstud kuu lõpuni. Arveldusaadressi või "
+"käibemaksukohustuslase numbri muutmiseks kirjuta aadressil %s."
 
-#: src/Admin/WooBilling.php:100
+#. translators: %s: support email address.
+#: admin/src/components/BillingSection.js:188
+msgid "Your plan is managed by Appinio support. Write to %s to change it."
+msgstr ""
+"Sinu paketti haldab Appinio tugi. Selle muutmiseks kirjuta aadressil %s."
+
+#: admin/src/components/BillingSection.js:220
 msgid "Could not load your plan. Please reload the page in a moment."
 msgstr "Sinu paketti ei õnnestunud laadida. Laadi leht hetke pärast uuesti."
 
-#: src/Admin/WooBilling.php:114
+#: admin/src/components/BillingSection.js:249
+msgid ""
+"Your subscription is canceled. Pro stays active until the end of the paid "
+"month."
+msgstr "Sinu tellimus on tühistatud. Pro jääb aktiivseks makstud kuu lõpuni."
+
+#: admin/src/components/BillingSection.js:271
 msgid ""
 "Payment pending: WooCommerce.com is confirming your purchase. Reload this "
 "page in a minute."
@@ -454,19 +341,18 @@ msgstr ""
 "Makse ootel: WooCommerce.com kinnitab sinu ostu. Laadi see leht minuti "
 "pärast uuesti."
 
-#. translators: %s: date
-#: src/Admin/WooBilling.php:150
-#, php-format
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:281
+#: admin/src/components/SubscriptionTab.js:287
 msgid "Trial ends %s."
 msgstr "Prooviperiood lõpeb %s."
 
-#. translators: %s: date
-#: src/Admin/WooBilling.php:171
-#, php-format
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:290
 msgid "Billed by WooCommerce.com. Next payment: %s."
 msgstr "Arveldab WooCommerce.com. Järgmine makse: %s."
 
-#: src/Admin/WooBilling.php:174
+#: admin/src/components/BillingSection.js:300
 msgid ""
 "WooCommerce.com could not take the last payment and will try again. Check "
 "your payment method on WooCommerce.com."
@@ -474,106 +360,1147 @@ msgstr ""
 "WooCommerce.com ei saanud viimast makset kätte ja proovib uuesti. Kontrolli "
 "oma makseviisi WooCommerce.com-is."
 
-#. translators: %s: date
-#: src/Admin/WooBilling.php:177
-#, php-format
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:310
 msgid "Canceled. Pro stays active until %s."
 msgstr "Tühistatud. Pro jääb aktiivseks kuni %s."
 
-#. translators: %s: monthly price in US dollars
-#: src/Admin/WooBilling.php:206
-#, php-format
+#. translators: %s: monthly price in US dollars.
+#: admin/src/components/BillingSection.js:322
 msgid ""
 "Pro: more searches and up to 3 stores, %s a month, billed by WooCommerce.com."
 msgstr ""
 "Pro: rohkem otsinguid ja kuni 3 poodi, %s kuus, arveldab WooCommerce.com."
 
-#: src/Admin/WooBilling.php:211
+#: admin/src/components/BillingSection.js:346
 msgid "Upgrade to Pro"
 msgstr "Uuenda Pro paketile"
 
-#: src/Admin/WooBilling.php:217
-msgid ""
-"Cancel your Pro subscription? Pro stays active until the end of the paid "
-"month."
-msgstr "Kas tühistada Pro tellimus? Pro jääb aktiivseks makstud kuu lõpuni."
+#: admin/src/components/BillingSection.js:363
+msgid "Cancel your Pro subscription?"
+msgstr "Tühistada sinu Pro tellimus?"
 
-#: src/Admin/WooBilling.php:222
-msgid "Cancel subscription"
-msgstr "Tühista tellimus"
-
-#: src/Admin/WooBilling.php:237
+#: admin/src/components/BillingSection.js:370
 msgid ""
-"Your subscription is canceled. Pro stays active until the end of the paid "
-"month."
-msgstr "Sinu tellimus on tühistatud. Pro jääb aktiivseks makstud kuu lõpuni."
-
-#: src/Admin/WooBilling.php:239
-msgid ""
-"A Pro subscription is already active, or a purchase is in progress. Reload "
-"this page in a minute."
-msgstr "Pro tellimus on juba aktiivne või ost on pooleli. Laadi see leht minuti pärast uuesti."
-
-#: src/Admin/WooBilling.php:240
-msgid ""
-"Your Appinio account already pays through another billing method. Please "
-"contact Appinio support to move it to WooCommerce.com."
+"Pro stays active until the end of the paid month. After that the store moves "
+"to the Free plan."
 msgstr ""
-"Sinu Appinio konto maksab juba teise makseviisi kaudu. Võta ühendust Appinio "
-"toega, et see WooCommerce.com-i üle viia."
+"Pro jääb aktiivseks makstud kuu lõpuni. Pärast seda läheb pood üle Free "
+"paketile."
 
-#: src/Admin/WooBilling.php:241
+#: admin/src/components/BillingSection.js:398
+msgid "Keep Pro"
+msgstr "Jäta Pro alles"
+
+#: admin/src/components/ConnectForm.js:71
+msgid "Something went wrong. Please try again."
+msgstr "Midagi läks valesti. Proovi uuesti."
+
+#: admin/src/components/ConnectForm.js:125
 msgid ""
-"This store's address does not match your Appinio account. Please contact "
-"Appinio support."
+"Appinio adds an AI search to your store. Shoppers describe what they need in "
+"their own words, and the search finds the right products."
 msgstr ""
-"Selle poe aadress ei vasta sinu Appinio kontole. Võta ühendust Appinio toega."
+"Appinio lisab teie poodi tehisintellektil põhineva otsingu. Ostjad "
+"kirjeldavad oma sõnadega, mida nad vajavad, ja otsing leiab sobivad tooted."
 
-#: src/Admin/WooBilling.php:242
-msgid "Could not reach WooCommerce.com. Please try again in a few minutes."
-msgstr "WooCommerce.com ei vasta. Proovi mõne minuti pärast uuesti."
-
-#: src/Admin/WooBilling.php:243
+#: admin/src/components/ConnectForm.js:133
 msgid ""
-"WooCommerce.com billing is not available for this store right now. Please "
-"contact Appinio support."
+"Enter the email address of the Appinio account that owns this store. We send "
+"it a code. The code gives this store a new key pair, and the old keys stop "
+"working."
 msgstr ""
-"WooCommerce.com arveldus pole selle poe jaoks praegu saadaval. Võta ühendust "
-"Appinio toega."
+"Sisesta selle Appinio konto e-posti aadress, kellele see pood kuulub. "
+"Saadame sellele aadressile koodi. Kood annab poele uue võtmepaari ja vanad "
+"võtmed lakkavad töötamast."
 
-#: src/Admin/WooBilling.php:302
-msgid "Free plan"
-msgstr "Tasuta pakett"
-
-#: src/Admin/WooBilling.php:303
-msgid "Pro plan"
-msgstr "Pro pakett"
-
-#: src/Admin/WooBilling.php:304
-msgid "Founding trial"
-msgstr "Asutajate prooviperiood"
-
-#: src/Admin/WooBilling.php:305
-msgid "Enterprise plan"
-msgstr "Enterprise pakett"
-
-#: src/Edition/WooMarketplaceEdition.php:55
+#: admin/src/components/ConnectForm.js:137
 msgid ""
-"Create your Appinio account right here — we'll email you a 6-digit code to "
-"confirm."
+"To start, enter your email address. We send you a 6-digit code. A new store "
+"gets a free Appinio account."
 msgstr ""
-"Loo oma Appinio konto otse siin – saadame sulle kinnitamiseks 6-kohalise "
-"koodi e-postiga."
+"Alustamiseks sisestage oma e-posti aadress. Saadame teile 6-kohalise koodi. "
+"Uus pood saab tasuta Appinio konto."
 
-#: src/Edition/WpOrgEdition.php:40
+#: admin/src/components/ConnectForm.js:145
+msgid "Email"
+msgstr "E-post"
+
+#: admin/src/components/ConnectForm.js:155
+msgid "Store name"
+msgstr "Poe nimi"
+
+#: admin/src/components/ConnectForm.js:156
 msgid ""
-"Create your free Appinio account right here — we'll email you a 6-digit code "
-"to confirm."
-msgstr ""
+"The name of your shop. It helps you find this store in your Appinio account."
+msgstr "Teie poe nimi. Selle järgi leiate selle poe oma Appinio kontolt."
 
-#: src/Sync/BulkSync.php:95 src/Sync/BulkSync.php:117
-msgid "Unauthorized."
-msgstr "Volitamata."
+#: admin/src/components/ConnectForm.js:169
+msgid ""
+"I agree to the <terms>Terms of Service</terms>, <privacy>Privacy Policy</"
+"privacy>, <dpa>Data Processing Agreement</dpa> and <woo>WooCommerce Service "
+"Terms</woo>."
+msgstr ""
+"Nõustun <terms>teenusetingimuste</terms>, <privacy>privaatsuspoliitika</"
+"privacy>, <dpa>andmetöötluslepingu</dpa> ja <woo>WooCommerce'i "
+"teenusetingimustega</woo>."
+
+#: admin/src/components/ConnectForm.js:189
+msgid "Send code"
+msgstr "Saada kood"
+
+#: admin/src/components/ConnectForm.js:198
+#: admin/src/components/SubscriptionTab.js:510
+#: admin/src/components/SyncPanel.js:295
+msgid "Cancel"
+msgstr "Loobu"
+
+#: admin/src/components/ConnectForm.js:204
+msgid "To send the code, agree to the terms above."
+msgstr "Koodi saatmiseks nõustu ülal olevate tingimustega."
+
+#: admin/src/components/ConnectForm.js:212
+msgid "Did Appinio support give you a secret key?"
+msgstr "Kas Appinio tugi andis teile salajase võtme?"
+
+#: admin/src/components/ConnectForm.js:221
+msgid "Enter the key"
+msgstr "Sisesta võti"
+
+#. translators: 1: email address, 2: support email address.
+#: admin/src/components/ConnectForm.js:233
+msgid ""
+"We sent a 6-digit code to %1$s. If this store was registered before, only "
+"the address it was registered with gets a code. No code after a few minutes? "
+"Check the spam folder, use the address you registered with, or write to %2$s."
+msgstr ""
+"Saatsime 6-kohalise koodi aadressile %1$s. Kui see pood oli varem "
+"registreeritud, saab koodi ainult aadress, millega see registreeriti. Koodi "
+"pole mõne minuti pärast ikka veel? Kontrolli rämpsposti kausta, kasuta "
+"aadressi, millega registreerusid, või kirjuta aadressil %2$s."
+
+#: admin/src/components/ConnectForm.js:244
+msgid "Verification code"
+msgstr "Kinnituskood"
+
+#: admin/src/components/ConnectForm.js:259
+msgid "Verify & connect"
+msgstr "Kinnita ja ühenda"
+
+#. translators: %d: seconds until a new code can be requested.
+#: admin/src/components/ConnectForm.js:270
+msgid "Resend code (%d s)"
+msgstr "Saada kood uuesti (%d s)"
+
+#: admin/src/components/ConnectForm.js:276
+msgid "Resend code"
+msgstr "Saada kood uuesti"
+
+#: admin/src/components/ConnectForm.js:284
+msgid "Change email / start over"
+msgstr "Muuda e-posti / alusta uuesti"
+
+#: admin/src/components/ConnectForm.js:292
+msgid "To resend the code, start over and agree to the terms again."
+msgstr "Koodi uuesti saatmiseks alusta uuesti ja nõustu uuesti tingimustega."
+
+#: admin/src/components/ConnectForm.js:304
+msgid ""
+"Paste the secret key of this store. It starts with \"sk_\". You find it in "
+"the Appinio dashboard under Sites > API Keys. The public key is filled in "
+"for you."
+msgstr ""
+"Kleebi selle poe salajane võti. See algab „sk_“. Leiad selle Appinio "
+"töölaualt jaotisest Sites > API Keys. Avalik võti täidetakse sinu eest."
+
+#: admin/src/components/ConnectForm.js:312
+#: admin/src/components/SubscriptionTab.js:396
+msgid "Secret key"
+msgstr "Salajane võti"
+
+#: admin/src/components/ConnectForm.js:326
+msgid "Connect"
+msgstr "Ühenda"
+
+#: admin/src/components/ConnectForm.js:334
+msgid "Connect with an email code instead"
+msgstr "Ühenda hoopis e-posti koodiga"
+
+#: admin/src/components/LlmSection.js:69
+msgid "Could not load the AI provider."
+msgstr "AI teenusepakkujat ei õnnestunud laadida."
+
+#: admin/src/components/LlmSection.js:108
+msgid "Could not save the AI provider."
+msgstr "AI teenusepakkujat ei õnnestunud salvestada."
+
+#: admin/src/components/LlmSection.js:122
+msgid ""
+"The AI search uses Appinio AI, which your plan includes. Most stores keep "
+"it. To use your own AI account instead, choose its provider and enter its "
+"API key. Then your provider bills the AI costs, and the AI token limit no "
+"longer applies."
+msgstr ""
+"AI-otsing kasutab Appinio AI-d, mis on teie paketis. Enamik poode jätab "
+"selle nii. Oma AI-konto kasutamiseks valige selle teenusepakkuja ja "
+"sisestage selle API-võti. Siis arveldab AI kulud teie teenusepakkuja ja AI-"
+"tokenite piirang ei kehti."
+
+#: admin/src/components/LlmSection.js:133
+msgid "AI provider saved."
+msgstr "AI teenusepakkuja salvestatud."
+
+#: admin/src/components/LlmSection.js:139
+#: admin/src/components/SubscriptionTab.js:329
+msgid "AI provider"
+msgstr "AI teenusepakkuja"
+
+#: admin/src/components/LlmSection.js:144
+msgid "Appinio AI (included in the plan)"
+msgstr "Appinio AI (sisaldub paketis)"
+
+#: admin/src/components/LlmSection.js:167
+msgid "API key (required)"
+msgstr "API-võti (kohustuslik)"
+
+#: admin/src/components/LlmSection.js:168
+msgid "API key"
+msgstr "API-võti"
+
+#. translators: %s: last four characters of the saved key.
+#: admin/src/components/LlmSection.js:179
+msgid ""
+"A key ending in …%s is saved. Leave empty to keep it. Appinio checks a new "
+"key before it saves it."
+msgstr ""
+"Salvestatud on võti, mis lõpeb …%s. Jäta tühjaks, et see alles jätta. "
+"Appinio kontrollib uut võtit enne salvestamist."
+
+#: admin/src/components/LlmSection.js:185
+msgid ""
+"Appinio checks the key with your provider before it saves it. The key is "
+"stored encrypted and is never shown again."
+msgstr ""
+"Appinio kontrollib võtit sinu teenusepakkuja juures enne salvestamist. Võti "
+"salvestatakse krüpteeritult ja seda ei näidata enam kunagi."
+
+#: admin/src/components/LlmSection.js:194
+msgid "Model"
+msgstr "Mudel"
+
+#. translators: %s: model name.
+#: admin/src/components/LlmSection.js:202
+msgid ""
+"Appinio recommends %s for this provider. Change it only when you need "
+"another model of your provider."
+msgstr ""
+"Appinio soovitab selle teenusepakkuja jaoks mudelit %s. Muutke seda ainult "
+"siis, kui vajate oma teenusepakkuja teist mudelit."
+
+#: admin/src/components/LlmSection.js:208
+msgid "Leave empty for the default model of the provider."
+msgstr "Jäta tühjaks, et kasutada teenusepakkuja vaikimisi mudelit."
+
+#: admin/src/components/LlmSection.js:221
+msgid "Endpoint (required)"
+msgstr "Lõpp-punkt (kohustuslik)"
+
+#: admin/src/components/LlmSection.js:225
+msgid "Endpoint"
+msgstr "Lõpp-punkt"
+
+#: admin/src/components/LlmSection.js:236
+msgid ""
+"An endpoint is saved. Leave empty to keep it. A new endpoint also needs the "
+"key again."
+msgstr ""
+"Lõpp-punkt on salvestatud. Jäta tühjaks, et see alles jätta. Uue lõpp-punkti "
+"jaoks on vaja ka võti uuesti sisestada."
+
+#: admin/src/components/LlmSection.js:240
+msgid "The https address of your Azure OpenAI resource."
+msgstr "Sinu Azure OpenAI ressursi https-aadress."
+
+#: admin/src/components/LlmSection.js:249
+msgid "API version"
+msgstr "API versioon"
+
+#: admin/src/components/LlmSection.js:256
+msgid "Leave empty for the default version."
+msgstr "Jäta tühjaks, et kasutada vaikimisi versiooni."
+
+#: admin/src/components/LlmSection.js:275
+msgid "Save AI provider"
+msgstr "Salvesta AI teenusepakkuja"
+
+#: admin/src/components/StatusLine.js:24 admin/src/components/SyncPanel.js:213
+msgid "Sync all products"
+msgstr "Sünkrooni kõik tooted"
+
+#. translators: 1: products in the search, 2: published products.
+#: admin/src/components/StatusLine.js:34
+msgid ""
+"The AI search has %1$s products, but your store has %2$s published products."
+msgstr "AI-otsingus on %1$s toodet, kuid teie poes on %2$s avaldatud toodet."
+
+#: admin/src/components/StatusLine.js:42
+msgid "Write to support"
+msgstr "Kirjuta toele"
+
+#: admin/src/components/StatusLine.js:50
+msgid ""
+"The setting \"Sync products automatically\" is off, so products that you "
+"unpublished or deleted stayed in the search, and shoppers can still find "
+"them. Turn the setting on and sync all products: the sync also removes the "
+"products that are not published."
+msgstr ""
+"Seade „Sünkrooni tooted automaatselt“ on välja lülitatud. Seetõttu jäid "
+"tooted, mille avaldamise lõpetasite või mille kustutasite, otsingusse ja "
+"ostjad leiavad neid endiselt. Lülitage seade sisse ja sünkroonige kõik "
+"tooted: sünkroonimine eemaldab ka avaldamata tooted."
+
+#: admin/src/components/StatusLine.js:56
+msgid "Turn the setting on and sync all products"
+msgstr "Lülita seade sisse ja sünkrooni kõik tooted"
+
+#: admin/src/components/StatusLine.js:77
+msgid ""
+"Shoppers can still find products that are no longer published. Sync all "
+"products: the sync also removes them from the search."
+msgstr ""
+"Ostjad leiavad endiselt tooteid, mis pole enam avaldatud. Sünkroonige kõik "
+"tooted: sünkroonimine eemaldab need ka otsingust."
+
+#: admin/src/components/StatusLine.js:86
+msgid ""
+"The last full sync removed every product that is not published. The other "
+"old products were deleted from your store while the plugin or the setting "
+"\"Sync products automatically\" was off, so the plugin cannot find them any "
+"more. Appinio support can remove them."
+msgstr ""
+"Viimane täielik sünkroonimine eemaldas kõik avaldamata tooted. Ülejäänud "
+"vanad tooted kustutati teie poest ajal, kui plugin või seade „Sünkrooni "
+"tooted automaatselt“ oli välja lülitatud, seega ei leia plugin neid enam. "
+"Appinio tugi saab need eemaldada."
+
+#. translators: %s: number of published products.
+#: admin/src/components/StatusLine.js:100
+msgid ""
+"The AI search works. Shoppers can find all %s of your published products."
+msgstr "AI-otsing töötab. Ostjad leiavad kõik %s teie avaldatud toodet."
+
+#: admin/src/components/StatusLine.js:109
+msgid "Open your store"
+msgstr "Ava pood"
+
+#: admin/src/components/StatusLine.js:117
+msgid ""
+"Your products are being synced with the AI search: published products are "
+"added, products that are not published are removed. This takes a few "
+"minutes. You can leave this page."
+msgstr ""
+"Teie tooteid sünkroonitakse AI-otsinguga: avaldatud tooted lisatakse, "
+"avaldamata tooted eemaldatakse. See võtab mõne minuti. Võite sellelt lehelt "
+"lahkuda."
+
+#: admin/src/components/StatusLine.js:125
+msgid "Your products are being removed from the AI search."
+msgstr "Teie tooteid eemaldatakse AI-otsingust."
+
+#: admin/src/components/StatusLine.js:133
+msgid ""
+"Appinio did not answer, so this page cannot show if the AI search works. Try "
+"again in a few minutes."
+msgstr ""
+"Appinio ei vastanud, seega ei saa see leht näidata, kas AI-otsing töötab. "
+"Proovige mõne minuti pärast uuesti."
+
+#: admin/src/components/StatusLine.js:139
+msgid "Check again"
+msgstr "Kontrolli uuesti"
+
+#: admin/src/components/StatusLine.js:146
+msgid ""
+"The last update of the AI search did not finish. Some products can be "
+"missing in the search."
+msgstr ""
+"AI-otsingu viimane uuendus ei lõppenud. Mõned tooted võivad otsingust "
+"puududa."
+
+#. translators: 1: products in the search, 2: published products.
+#: admin/src/components/StatusLine.js:156
+msgid ""
+"Shoppers can find %1$s of your %2$s published products. The other products "
+"are not in the AI search yet."
+msgstr ""
+"Ostjad leiavad %1$s teie %2$s avaldatud tootest. Teised tooted pole veel AI-"
+"otsingus."
+
+#: admin/src/components/StatusLine.js:168
+msgid ""
+"Your store has no published products yet. Products come into the AI search "
+"when you publish them."
+msgstr ""
+"Teie poes pole veel avaldatud tooteid. Tooted jõuavad AI-otsingusse, kui te "
+"need avaldate."
+
+#: admin/src/components/SubscriptionTab.js:45
+msgid "Trial"
+msgstr "Prooviperiood"
+
+#: admin/src/components/SubscriptionTab.js:47
+msgid "Active"
+msgstr "Aktiivne"
+
+#: admin/src/components/SubscriptionTab.js:49
+msgid "Payment failed"
+msgstr "Makse ebaõnnestus"
+
+#: admin/src/components/SubscriptionTab.js:51
+msgid "Activating"
+msgstr "Aktiveerimisel"
+
+#: admin/src/components/SubscriptionTab.js:53
+msgid "Canceled, active until the end of the period"
+msgstr "Tühistatud, aktiivne perioodi lõpuni"
+
+#: admin/src/components/SubscriptionTab.js:93
+msgid "Could not load your account. Please reload the page in a moment."
+msgstr "Sinu kontot ei õnnestunud laadida. Laadi leht hetke pärast uuesti."
+
+#: admin/src/components/SubscriptionTab.js:150
+msgid "Could not disconnect the store. Please try again."
+msgstr "Poe ühendust ei õnnestunud katkestada. Proovi uuesti."
+
+#: admin/src/components/SubscriptionTab.js:195
+msgid "Your plan"
+msgstr "Sinu pakett"
+
+#: admin/src/components/SubscriptionTab.js:216
+msgid "Checkout was cancelled. Nothing was charged."
+msgstr "Makse katkestati. Raha ei võetud."
+
+#: admin/src/components/SubscriptionTab.js:226
+msgid ""
+"Payment received. Your plan is being activated. This usually takes a few "
+"seconds."
+msgstr ""
+"Makse on kätte saadud. Teie paketti aktiveeritakse. Tavaliselt võtab see "
+"mõne sekundi."
+
+#. translators: %s: support email address.
+#: admin/src/components/SubscriptionTab.js:238
+msgid ""
+"The activation takes longer than usual. Reload this page later, or write to "
+"<a>%s</a>."
+msgstr ""
+"Aktiveerimine võtab tavalisest kauem. Laadige see leht hiljem uuesti või "
+"kirjutage aadressile <a>%s</a>."
+
+#. translators: %s: plan name.
+#: admin/src/components/SubscriptionTab.js:255
+msgid "Payment done. Your %s plan is active."
+msgstr "Makse on tehtud. Teie pakett %s on aktiivne."
+
+#. translators: %s: number of searches.
+#: admin/src/components/SubscriptionTab.js:267
+msgid ""
+"Includes %s searches a month. When all are used, the AI search can stop "
+"until the counts start again."
+msgstr ""
+"Sisaldab %s otsingut kuus. Kui kõik on kasutatud, võib AI-otsing peatuda, "
+"kuni loendus algab uuesti."
+
+#: admin/src/components/SubscriptionTab.js:277
+msgid "The last payment failed. Update your payment method to keep the plan."
+msgstr ""
+"Viimane makse ebaõnnestus. Uuenda oma makseviisi, et pakett alles jääks."
+
+#: admin/src/components/SubscriptionTab.js:303
+msgid "Usage this period"
+msgstr "Kasutus sel perioodil"
+
+#: admin/src/components/SubscriptionTab.js:314
+#: admin/src/components/SyncPanel.js:242
+msgid "Advanced"
+msgstr "Täpsemalt"
+
+#: admin/src/components/SubscriptionTab.js:319
+msgid "Most stores never change these settings."
+msgstr "Enamik poode ei muuda neid seadeid kunagi."
+
+#: admin/src/components/SubscriptionTab.js:335
+msgid "Account & keys"
+msgstr "Konto ja võtmed"
+
+#: admin/src/components/SubscriptionTab.js:342
+msgid "New keys are saved. The old keys no longer work."
+msgstr "Uued võtmed on salvestatud. Vanad võtmed enam ei tööta."
+
+#: admin/src/components/SubscriptionTab.js:349
+msgid ""
+"The plugin already uses these keys. You do not need to copy or enter them "
+"anywhere."
+msgstr ""
+"Plugin kasutab neid võtmeid juba. Sa ei pea neid kuhugi kopeerima ega "
+"sisestama."
+
+#: admin/src/components/SubscriptionTab.js:358
+msgid "Account email"
+msgstr "Konto e-post"
+
+#: admin/src/components/SubscriptionTab.js:367
+msgid "Store domain"
+msgstr "Poe domeen"
+
+#: admin/src/components/SubscriptionTab.js:376
+msgid "Connected since"
+msgstr "Ühendatud alates"
+
+#: admin/src/components/SubscriptionTab.js:388
+msgid "Public key"
+msgstr "Avalik võti"
+
+#: admin/src/components/SubscriptionTab.js:428
+msgid "Issue new keys"
+msgstr "Väljasta uued võtmed"
+
+#: admin/src/components/SubscriptionTab.js:434
+msgid ""
+"Replaces both keys after a code to the account email. Use it when a key may "
+"have leaked."
+msgstr ""
+"Asendab mõlemad võtmed pärast koodi konto e-postile. Kasuta seda, kui võti "
+"võib olla lekkinud."
+
+#: admin/src/components/SubscriptionTab.js:449
+#: admin/src/components/SubscriptionTab.js:502
+msgid "Disconnect store"
+msgstr "Katkesta poe ühendus"
+
+#: admin/src/components/SubscriptionTab.js:455
+msgid "Stops sync and search on this store. Your index and plan stay."
+msgstr ""
+"Peatab selles poes sünkroonimise ja otsingu. Sinu indeks ja pakett jäävad "
+"alles."
+
+#. translators: %s: support email address.
+#: admin/src/components/SubscriptionTab.js:470
+msgid "Questions? Write to <a>%s</a>."
+msgstr "Küsimusi? Kirjutage aadressile <a>%s</a>."
+
+#: admin/src/components/SubscriptionTab.js:484
+msgid "Disconnect this store?"
+msgstr "Katkestada selle poe ühendus?"
+
+#: admin/src/components/SubscriptionTab.js:488
+msgid ""
+"Appinio revokes the keys of this store. Products stop syncing and the search "
+"widget stops working. Your index, plan and settings stay. To connect again, "
+"use the email address of the account."
+msgstr ""
+"Appinio tühistab selle poe võtmed. Toodete sünkroonimine peatub ja "
+"otsinguvidin lakkab töötamast. Sinu indeks, pakett ja seaded jäävad alles. "
+"Uuesti ühendamiseks kasuta konto e-posti aadressi."
+
+#: admin/src/components/SyncPanel.js:38
+msgid "Could not load the sync status."
+msgstr "Sünkroonimise olekut ei õnnestunud laadida."
+
+#: admin/src/components/SyncPanel.js:54
+msgid "Could not start the operation."
+msgstr "Toimingut ei õnnestunud käivitada."
+
+#: admin/src/components/SyncPanel.js:115
+msgid "Published products"
+msgstr "Avaldatud tooted"
+
+#: admin/src/components/SyncPanel.js:119
+msgid "Sent by the plugin"
+msgstr "Plugina saadetud"
+
+#: admin/src/components/SyncPanel.js:123
+msgid "In the AI search"
+msgstr "AI-otsingus"
+
+#. translators: %s: number of products the search still takes in.
+#: admin/src/components/SyncPanel.js:132
+msgid "(%s still coming)"
+msgstr "(%s veel tulemas)"
+
+#: admin/src/components/SyncPanel.js:138
+msgid "Last full sync"
+msgstr "Viimane täielik sünkroonimine"
+
+#: admin/src/components/SyncPanel.js:140
+msgid "Never"
+msgstr "Mitte kunagi"
+
+#: admin/src/components/SyncPanel.js:167
+msgid ""
+"The plugin sends your published products to Appinio, so shoppers can find "
+"them with the AI search. Draft, private and trashed products are never sent."
+msgstr ""
+"Plugin saadab teie avaldatud tooted Appiniole, et ostjad leiaksid need AI-"
+"otsinguga. Mustandeid, privaatseid ja prügikasti viidud tooteid ei saadeta "
+"kunagi."
+
+#: admin/src/components/SyncPanel.js:176
+msgid "Removing products from the AI search…"
+msgstr "Tooteid eemaldatakse AI-otsingust…"
+
+#. translators: 1: products sent, 2: published products.
+#: admin/src/components/SyncPanel.js:182
+msgid ""
+"Sending products: %1$s of %2$s. Then the sync removes products that are not "
+"published."
+msgstr ""
+"Toodete saatmine: %1$s / %2$s. Seejärel eemaldab sünkroonimine avaldamata "
+"tooted."
+
+#. translators: %s: number of products.
+#: admin/src/components/SyncPanel.js:197
+msgid "%s products could not be removed from the AI search in the last run."
+msgstr "Viimasel käivitusel ei õnnestunud %s toodet AI-otsingust eemaldada."
+
+#: admin/src/components/SyncPanel.js:216
+msgid ""
+"Sends all published products again. Use it after a large import, or when "
+"products are missing in the search."
+msgstr ""
+"Saadab kõik avaldatud tooted uuesti. Kasutage seda pärast suurt importi või "
+"kui otsingust puuduvad tooted."
+
+#: admin/src/components/SyncPanel.js:225
+msgid "Sync products automatically"
+msgstr "Sünkrooni tooted automaatselt"
+
+#: admin/src/components/SyncPanel.js:226
+msgid ""
+"When on, a product is sent a few seconds after you create, change or delete "
+"it. Turn it off only while you run a large import, then run \"Sync all "
+"products\"."
+msgstr ""
+"Kui see on sees, saadetakse toode paar sekundit pärast selle loomist, "
+"muutmist või kustutamist. Lülita see välja ainult suure impordi ajaks ja "
+"käivita seejärel „Sünkrooni kõik tooted“."
+
+#: admin/src/components/SyncPanel.js:237
+msgid "Details"
+msgstr "Üksikasjad"
+
+#: admin/src/components/SyncPanel.js:252 admin/src/components/SyncPanel.js:288
+msgid "Remove all products"
+msgstr "Eemalda kõik tooted"
+
+#: admin/src/components/SyncPanel.js:255
+msgid ""
+"Removes your products from the AI search, for example before you remove the "
+"plugin. Your store does not change."
+msgstr ""
+"Eemaldab teie tooted AI-otsingust, näiteks enne plugina eemaldamist. Teie "
+"pood ei muutu."
+
+#: admin/src/components/SyncPanel.js:266
+msgid "Remove all products from the AI search?"
+msgstr "Kas eemaldada kõik tooted AI-otsingust?"
+
+#: admin/src/components/SyncPanel.js:273
+msgid ""
+"The AI search finds no products until you sync again. Your store and its "
+"products do not change."
+msgstr ""
+"AI-otsing ei leia ühtegi toodet, kuni sa uuesti sünkroonid. Sinu pood ja "
+"selle tooted ei muutu."
+
+#. translators: 1: amount used, 2: explanation, e.g. "unlimited (your own key)".
+#: admin/src/components/UsageBars.js:29
+msgid "%1$s used, %2$s"
+msgstr "%1$s kasutatud, %2$s"
+
+#. translators: 1: amount used, 2: monthly limit, 3: percent used.
+#: admin/src/components/UsageBars.js:35
+msgid "%1$s of %2$s (%3$s%%)"
+msgstr "%1$s / %2$s (%3$s%%)"
+
+#: admin/src/components/UsageBars.js:71
+msgid "Searches"
+msgstr "Otsingud"
+
+#: admin/src/components/UsageBars.js:73 admin/src/components/UsageBars.js:89
+msgid "unlimited"
+msgstr "piiramatu"
+
+#: admin/src/components/UsageBars.js:76
+msgid ""
+"Each search a visitor runs counts as one. If you also use the Appinio chat, "
+"each chat message counts too. Syncing products does not count."
+msgstr ""
+"Iga külastaja tehtud otsing loeb ühena. Kui kasutate ka Appinio vestlust, "
+"loeb ka iga vestlussõnum. Toodete sünkroonimine ei loe."
+
+#: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
+msgid "AI tokens"
+msgstr "AI tokenid"
+
+#: admin/src/components/UsageBars.js:88
+msgid "unlimited (your own key)"
+msgstr "piiramatu (oma võti)"
+
+#: admin/src/components/UsageBars.js:93
+msgid ""
+"The amount of text the AI reads and writes to understand searches and answer "
+"in chat. With your own AI key there is no token limit."
+msgstr ""
+"Tekstihulk, mida AI loeb ja kirjutab, et otsinguid mõista ja vestluses "
+"vastata. Oma AI-võtmega tokenite limiiti pole."
+
+#. translators: %s: date.
+#: admin/src/components/UsageBars.js:103
+msgid "The counts start again on %s."
+msgstr "Loendus algab uuesti %s."
+
+#: admin/src/components/WidgetPanel.js:83
+msgid "Copied"
+msgstr "Kopeeritud"
+
+#: admin/src/components/WidgetPanel.js:84
+msgid "Copy"
+msgstr "Kopeeri"
+
+#: admin/src/components/WidgetPanel.js:97
+msgid "A click in the search field opens the AI search."
+msgstr "Klõps otsinguväljal avab AI-otsingu."
+
+#: admin/src/components/WidgetPanel.js:101
+msgid ""
+"The search field keeps your standard search. It does not open the AI search."
+msgstr "Otsinguväli jääb teie tavaotsinguks. See ei ava AI-otsingut."
+
+#: admin/src/components/WidgetPanel.js:105
+msgid "The AI search button opens the AI search wherever you add it."
+msgstr "AI-otsingu nupp avab AI-otsingu kõikjal, kuhu selle lisate."
+
+#: admin/src/components/WidgetPanel.js:109
+msgid "A search from the search field (Enter) shows AI results."
+msgstr "Otsing otsinguväljalt (Enter) näitab AI-tulemusi."
+
+#: admin/src/components/WidgetPanel.js:113
+msgid ""
+"A search from the search field (Enter) shows the standard results of your "
+"store."
+msgstr "Otsing otsinguväljalt (Enter) näitab teie poe tavatulemusi."
+
+#: admin/src/components/WidgetPanel.js:117
+msgid "\"Show all results\" in the AI search window shows AI results."
+msgstr "„Näita kõiki tulemusi“ AI-otsingu aknas näitab AI-tulemusi."
+
+#: admin/src/components/WidgetPanel.js:121
+msgid ""
+"\"Show all results\" in the AI search window shows the standard results of "
+"your store."
+msgstr "„Näita kõiki tulemusi“ AI-otsingu aknas näitab teie poe tavatulemusi."
+
+#: admin/src/components/WidgetPanel.js:154
+#: admin/src/components/WidgetPanel.js:828
+msgid "Button icon"
+msgstr "Nupu ikoon"
+
+#: admin/src/components/WidgetPanel.js:155
+msgid "Use this icon"
+msgstr "Kasuta seda ikooni"
+
+#: admin/src/components/WidgetPanel.js:199
+msgid "warm winter jacket"
+msgstr "soe talvejope"
+
+#: admin/src/components/WidgetPanel.js:238 blocks/search-button/index.js:59
+msgid "AI search"
+msgstr "AI-otsing"
+
+#: admin/src/components/WidgetPanel.js:256
+#: admin/src/components/WidgetPanel.js:705
+msgid "Search window"
+msgstr "Otsinguaken"
+
+#: admin/src/components/WidgetPanel.js:270
+msgid "Opens only from the AI search button."
+msgstr "Avaneb ainult AI-otsingu nupult."
+
+#: admin/src/components/WidgetPanel.js:274
+msgid "Opens from the search field and from the AI search button."
+msgstr "Avaneb otsinguväljalt ja AI-otsingu nupult."
+
+#: admin/src/components/WidgetPanel.js:279
+msgid "Light on a light store, dark on a dark store."
+msgstr "Heledas poes hele, tumedas poes tume."
+
+#: admin/src/components/WidgetPanel.js:288
+#: admin/src/components/WidgetPanel.js:741
+msgid "AI search button"
+msgstr "AI-otsingu nupp"
+
+#: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
+msgid "Icon and text"
+msgstr "Ikoon ja tekst"
+
+#: admin/src/components/WidgetPanel.js:300 blocks/search-button/index.js:94
+msgid "Icon only"
+msgstr "Ainult ikoon"
+
+#: admin/src/components/WidgetPanel.js:305
+msgid "Shows only where you add it. A click opens the same search window."
+msgstr ""
+"Näidatakse ainult seal, kuhu selle lisate. Klõps avab sama otsinguakna."
+
+#: admin/src/components/WidgetPanel.js:328
+msgid "How the search works now"
+msgstr "Kuidas otsing praegu töötab"
+
+#: admin/src/components/WidgetPanel.js:404
+msgid "AI results"
+msgstr "AI-tulemused"
+
+#: admin/src/components/WidgetPanel.js:405
+msgid "Standard results"
+msgstr "Tavatulemused"
+
+#: admin/src/components/WidgetPanel.js:412
+msgid "How visitors open the AI search"
+msgstr "Kuidas külastajad AI-otsingu avavad"
+
+#: admin/src/components/WidgetPanel.js:416
+msgid "Choose how visitors open the AI search window"
+msgstr "Valige, kuidas külastajad AI-otsingu akna avavad"
+
+#: admin/src/components/WidgetPanel.js:425
+msgid "Search field and AI search button"
+msgstr "Otsinguväli ja AI-otsingu nupp"
+
+#: admin/src/components/WidgetPanel.js:429
+msgid ""
+"A click in the search field of your store opens the AI search. The plugin "
+"finds the search field of most themes by itself. The AI search button also "
+"opens it, wherever you add it."
+msgstr ""
+"Klõps teie poe otsinguväljal avab AI-otsingu. Plugin leiab enamiku teemade "
+"otsinguvälja ise. Ka AI-otsingu nupp avab selle, kõikjal, kuhu selle lisate."
+
+#: admin/src/components/WidgetPanel.js:436
+msgid "Only the AI search button"
+msgstr "Ainult AI-otsingu nupp"
+
+#: admin/src/components/WidgetPanel.js:440
+msgid ""
+"The search field of your store keeps your standard search, as before. "
+"Visitors open the AI search with the AI search button."
+msgstr ""
+"Teie poe otsinguväli jääb teie tavaotsinguks, nagu varem. Külastajad avavad "
+"AI-otsingu AI-otsingu nupuga."
+
+#: admin/src/components/WidgetPanel.js:453
+msgid ""
+"Add the AI search button later on the Widget tab. Without it, visitors "
+"cannot open the AI search."
+msgstr ""
+"Lisage AI-otsingu nupp hiljem vahekaardil „Vidin“. Ilma selleta ei saa "
+"külastajad AI-otsingut avada."
+
+#: admin/src/components/WidgetPanel.js:458
+msgid ""
+"Add the AI search button to your pages. Without it, visitors cannot open the "
+"AI search. <a>How to add the button</a>"
+msgstr ""
+"Lisage AI-otsingu nupp oma lehtedele. Ilma selleta ei saa külastajad AI-"
+"otsingut avada. <a>Kuidas nuppu lisada</a>"
+
+#: admin/src/components/WidgetPanel.js:468
+msgid ""
+"Later, on the Widget tab, you can also add an AI search button to your pages."
+msgstr ""
+"Hiljem saate vahekaardil „Vidin“ lisada oma lehtedele ka AI-otsingu nupu."
+
+#: admin/src/components/WidgetPanel.js:480
+msgid "The AI search does not open?"
+msgstr "AI-otsing ei avane?"
+
+#: admin/src/components/WidgetPanel.js:486
+msgid ""
+"Some themes hide their search field from the plugin. Then there are two "
+"fixes."
+msgstr ""
+"Mõni teema peidab oma otsinguvälja plugina eest. Siis on kaks lahendust."
+
+#: admin/src/components/WidgetPanel.js:494
+msgid ""
+"The easiest: add the AI search button. You can do it later on the Widget tab."
+msgstr ""
+"Kõige lihtsam: lisage AI-otsingu nupp. Saate seda teha hiljem vahekaardil "
+"„Vidin“."
+
+#: admin/src/components/WidgetPanel.js:499
+msgid "The easiest: add the AI search button. <a>How to add the button</a>"
+msgstr "Kõige lihtsam: lisage AI-otsingu nupp. <a>Kuidas nuppu lisada</a>"
+
+#: admin/src/components/WidgetPanel.js:507
+msgid ""
+"Or enter the CSS selector of your search field below. Ask your web developer "
+"for it."
+msgstr ""
+"Või sisestage allpool oma otsinguvälja CSS-selektor. Küsige seda oma "
+"veebiarendajalt."
+
+#: admin/src/components/WidgetPanel.js:515
+msgid "How the plugin finds the field"
+msgstr "Kuidas plugin välja leiab"
+
+#: admin/src/components/WidgetPanel.js:523
+msgid "Find it automatically"
+msgstr "Leia automaatselt"
+
+#: admin/src/components/WidgetPanel.js:530
+msgid "Custom CSS selector"
+msgstr "Kohandatud CSS-selektor"
+
+#: admin/src/components/WidgetPanel.js:542
+msgid "CSS selector"
+msgstr "CSS-selektor"
+
+#: admin/src/components/WidgetPanel.js:546
+msgid "For example: #search-input or .header .search-field"
+msgstr "Näiteks: #search-input või .header .search-field"
+
+#: admin/src/components/WidgetPanel.js:566
+msgid "Search results"
+msgstr "Otsingutulemused"
+
+#: admin/src/components/WidgetPanel.js:569
+msgid ""
+"Choose which results visitors see on the search results page. AI results: "
+"products from the AI search, and pages and posts from your standard search. "
+"Standard results: the page your store shows without this plugin."
+msgstr ""
+"Valige, milliseid tulemusi külastajad otsingutulemuste lehel näevad. AI-"
+"tulemused: tooted AI-otsingust ning lehed ja postitused teie tavaotsingust. "
+"Tavatulemused: leht, mida teie pood ilma selle pluginata näitab."
+
+#: admin/src/components/WidgetPanel.js:576
+msgid "After a search from the search field (Enter)"
+msgstr "Pärast otsingut otsinguväljalt (Enter)"
+
+#: admin/src/components/WidgetPanel.js:580
+msgid ""
+"Choose standard results when another plugin builds this page, or when you "
+"keep your standard search."
+msgstr ""
+"Valige tavatulemused, kui seda lehte loob mõni teine plugin või kui "
+"säilitate oma tavaotsingu."
+
+#: admin/src/components/WidgetPanel.js:598
+msgid "After \"Show all results\" in the AI search window"
+msgstr "Pärast „Näita kõiki tulemusi“ AI-otsingu aknas"
+
+#: admin/src/components/WidgetPanel.js:602
+msgid "AI results show the same products as the AI search window."
+msgstr "AI-tulemused näitavad samu tooteid mis AI-otsingu aken."
+
+#: admin/src/components/WidgetPanel.js:625
+msgid "Add the AI search button"
+msgstr "Lisa AI-otsingu nupp"
+
+#: admin/src/components/WidgetPanel.js:628
+msgid ""
+"A button that opens the AI search. It shows only where you add it. Add it in "
+"one of these ways:"
+msgstr ""
+"Nupp, mis avab AI-otsingu. See on näha ainult seal, kuhu selle lisate. "
+"Lisage see ühel neist viisidest:"
+
+#: admin/src/components/WidgetPanel.js:635
+msgid ""
+"Pages and posts in the block editor: click +, search for \"AI search "
+"button\" and add the block."
+msgstr ""
+"Lehed ja postitused plokiredaktoris: klõpsake +, otsige „AI-otsingu nupp“ ja "
+"lisage plokk."
+
+#: admin/src/components/WidgetPanel.js:641
+msgid ""
+"The header of a block theme: go to Appearance → Editor, open the header and "
+"add the block \"AI search button\"."
+msgstr ""
+"Plokiteema päis: avage Välimus → Redaktor, avage päis ja lisage plokk „AI-"
+"otsingu nupp“."
+
+#: admin/src/components/WidgetPanel.js:647
+msgid ""
+"Classic editor, widget areas and page builders: paste this shortcode where "
+"the button goes."
+msgstr ""
+"Klassikaline redaktor, vidinaalad ja lehekoostajad: kleepige see lühikood "
+"sinna, kus nupp peab olema."
+
+#: admin/src/components/WidgetPanel.js:656
+msgid "Button styles and shortcode options"
+msgstr "Nupu stiilid ja lühikoodi valikud"
+
+#: admin/src/components/WidgetPanel.js:663
+msgid "Icon and text: the icon and the label. This is the default."
+msgstr "Ikoon ja tekst: ikoon ja tekst. See on vaikimisi."
+
+#: admin/src/components/WidgetPanel.js:669
+msgid ""
+"Icon only: a small button with the icon. Visitors see the label when they "
+"point at the button, and screen readers read it."
+msgstr ""
+"Ainult ikoon: väike nupp ikooniga. Külastajad näevad teksti, kui osutavad "
+"nupule, ja ekraanilugejad loevad selle ette."
+
+#: admin/src/components/WidgetPanel.js:676
+msgid ""
+"Choose the style of each button in the block settings (Style). With the "
+"shortcode, add variant=\"icon\":"
+msgstr ""
+"Valige iga nupu stiil ploki seadetes (Stiil). Lühikoodi puhul lisage "
+"variant=\"icon\":"
+
+#: admin/src/components/WidgetPanel.js:686
+msgid ""
+"One button with its own label: set Label in the block settings, or add it to "
+"the shortcode:"
+msgstr ""
+"Üks nupp oma tekstiga: määrake Tekst ploki seadetes või lisage see lühikoodi:"
+
+#: admin/src/components/WidgetPanel.js:701
+msgid "Look"
+msgstr "Välimus"
+
+#: admin/src/components/WidgetPanel.js:711
+msgid "Widget theme"
+msgstr "Vidina teema"
+
+#: admin/src/components/WidgetPanel.js:712
+msgid ""
+"Colours of the search window. They apply to both ways: the search field and "
+"the button. \"Auto\" follows the background of your store."
+msgstr ""
+"Otsinguakna värvid. Need kehtivad mõlemale võimalusele: otsinguväljale ja "
+"nupule. „Automaatne“ järgib teie poe tausta."
+
+#: admin/src/components/WidgetPanel.js:720
+msgid "Light"
+msgstr "Hele"
+
+#: admin/src/components/WidgetPanel.js:724
+msgid "Dark"
+msgstr "Tume"
+
+#: admin/src/components/WidgetPanel.js:728
+msgid "Auto (match store background)"
+msgstr "Automaatne (vastavalt poe taustale)"
+
+#: admin/src/components/WidgetPanel.js:749
+msgid "Button label"
+msgstr "Nupu tekst"
+
+#: admin/src/components/WidgetPanel.js:753
+msgid "Leave empty to show \"AI search\" in the language of the visitor."
+msgstr "Jäta tühjaks, et näidata külastaja keeles „AI search“."
+
+#: admin/src/components/WidgetPanel.js:765
+msgid "Button colour"
+msgstr "Nupu värv"
+
+#: admin/src/components/WidgetPanel.js:788
+msgid "The default is blue. Clear the colour to go back to it."
+msgstr "Vaikimisi on sinine. Tühjendage värv, et selle juurde naasta."
+
+#: admin/src/components/WidgetPanel.js:796
+msgid "Button text colour"
+msgstr "Nupu teksti värv"
+
+#: admin/src/components/WidgetPanel.js:819
+msgid "The default is white. Clear the colour to go back to it."
+msgstr "Vaikimisi on valge. Tühjendage värv, et selle juurde naasta."
+
+#: admin/src/components/WidgetPanel.js:846
+msgid "Choose icon"
+msgstr "Vali ikoon"
+
+#: admin/src/components/WidgetPanel.js:863
+msgid "Remove"
+msgstr "Eemalda"
+
+#: admin/src/components/WidgetPanel.js:871
+msgid ""
+"Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
+msgstr ""
+"Asendab säde-ikooni. Väike ruudukujuline pilt, kuvatakse suuruses 16 × 16 "
+"pikslit."
+
+#: admin/src/components/WidgetPanel.js:898
+msgid "You have unsaved changes."
+msgstr "Teil on salvestamata muudatusi."
+
+#: admin/src/components/WidgetPanel.js:911
+msgid "Preview"
+msgstr "Eelvaade"
+
+#: admin/src/components/WidgetPanel.js:917
+msgid "Simplified pictures. Open your store to try the real search."
+msgstr "Lihtsustatud pildid. Päris otsingu proovimiseks avage oma pood."
+
+#: admin/src/components/Wizard.js:44
+msgid "Could not start the sync."
+msgstr "Sünkroonimist ei õnnestunud käivitada."
+
+#: admin/src/components/Wizard.js:69
+msgid ""
+"The plugin sends your published products to Appinio. Appinio builds the AI "
+"search index from them. A large catalogue takes a few minutes; you can go on "
+"while it runs."
+msgstr ""
+"Plugin saadab sinu avaldatud tooted Appiniole. Appinio loob nendest AI-"
+"otsingu indeksi. Suure kataloogi puhul kulub paar minutit; võid samal ajal "
+"edasi minna."
+
+#. translators: 1: products sent, 2: published products.
+#: admin/src/components/Wizard.js:78
+msgid "%1$s of %2$s products sent"
+msgstr "%1$s / %2$s toodet saadetud"
+
+#. translators: %s: products in the search index.
+#: admin/src/components/Wizard.js:86
+msgid "%s indexed"
+msgstr "%s indekseeritud"
+
+#: admin/src/components/Wizard.js:97
+msgid "Continue while it runs"
+msgstr "Jätka töö ajal"
+
+#: admin/src/components/Wizard.js:98
+msgid "Continue"
+msgstr "Jätka"
+
+#: admin/src/components/Wizard.js:150
+msgid "Connect your store"
+msgstr "Ühenda oma pood"
+
+#: admin/src/components/Wizard.js:151
+msgid "First sync"
+msgstr "Esimene sünkroonimine"
+
+#: admin/src/components/Wizard.js:152
+msgid "Search widget"
+msgstr "Otsinguvidin"
+
+#: admin/src/components/Wizard.js:214
+msgid "Your store is connected. Choose how the search looks, then finish."
+msgstr "Sinu pood on ühendatud. Vali, kuidas otsing välja näeb, ja lõpeta."
+
+#: admin/src/components/Wizard.js:222
+msgid "Finish"
+msgstr "Lõpeta"
 
 #: blocks/search-button/index.js:69
 msgid "Button"
@@ -595,15 +1522,15 @@ msgstr ""
 msgid "Style"
 msgstr "Stiil"
 
-#: blocks/search-button/index.js:89
-msgid "Icon and text"
-msgstr "Ikoon ja tekst"
+#: blocks/search-button/index.js:87
+msgid ""
+"Icon only: a small button with the icon. Visitors see the label when they "
+"point at it, and screen readers read it."
+msgstr ""
+"Ainult ikoon: väike nupp ikooniga. Külastajad näevad teksti, kui sellele "
+"osutavad, ja ekraanilugejad loevad selle ette."
 
-#: blocks/search-button/index.js:90
-msgid "Icon only"
-msgstr "Ainult ikoon"
-
-#: blocks/search-button/index.js:103
+#: blocks/search-button/index.js:107
 msgid ""
 "Set the public search key in the Appinio Search settings. Until then, the "
 "button is not shown on the store."
@@ -611,7 +1538,7 @@ msgstr ""
 "Määra avalik otsinguvõti Appinio Searchi seadetes. Seni nuppu poes ei "
 "näidata."
 
-#: blocks/search-button/index.js:108
+#: blocks/search-button/index.js:112
 msgid "Open settings"
 msgstr "Ava seaded"
 
@@ -639,24 +1566,3 @@ msgstr "ai"
 msgctxt "block keyword"
 msgid "appinio"
 msgstr "appinio"
-
-
-#~ msgid "Getting started"
-#~ msgstr "Alustamine"
-
-#~ msgid "Create a free account at %s."
-#~ msgstr "Loo tasuta konto aadressil %s."
-
-#~ msgid "Copy your API key from the %s under Sites > API Keys."
-#~ msgstr "Kopeeri oma API-võti %s jaotisest Sites > API Keys."
-
-#~ msgid "Paste it below, save, then run Sync All Products."
-#~ msgstr ""
-#~ "Kleebi see allolevale väljale, salvesta ja käivita „Sünkrooni kõik "
-#~ "tooted“."
-
-#~ msgid "Create a free Appinio account"
-#~ msgstr "Loo tasuta Appinio konto"
-
-#~ msgid "Synced"
-#~ msgstr "Sünkroonitud"

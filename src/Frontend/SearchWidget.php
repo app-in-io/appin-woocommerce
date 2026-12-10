@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Appinio\Frontend;
 
 use Appinio\I18n\LanguageResolver;
+use Appinio\Settings\WidgetSettings;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -85,19 +86,27 @@ final class SearchWidget
             $attrs .= \sprintf(' input-selector="%s"', esc_attr($selector));
         }
 
+        // The owner keeps the store's standard search: the widget binds no search field and
+        // opens only from the AI search button (widget v0.15.0+; an older one ignores it).
+        if (! WidgetSettings::sanitizeBool(get_option(WidgetSettings::FIELD_OPENS, true))) {
+            $attrs .= ' input-binding="off"';
+        }
+
         // Canonical "Show all results" target. The widget is platform-agnostic and only
         // knows a generic default; this store's real search URL (permalink-aware) is the
         // plugin's job. Built via get_search_link() so it honors both plain (?s=) and
         // pretty (/search/term/) permalinks, matching the results-page takeover, which
         // hooks is_search() + the `s` var for either form.
+        // The link carries SearchResults::FROM_WIDGET, so that results page follows the
+        // owner's "Show all results" choice, apart from the store's own search form.
         $token = '__APPINIO_Q__';
-        $searchUrl = esc_url(get_search_link($token));
+        $searchUrl = esc_url(add_query_arg(SearchResults::FROM_WIDGET, '1', get_search_link($token)));
         // If a permalink/search filter mangled the token (slug-sanitized, lowercased, …)
         // it won't be found — fall back to the always-valid plain ?s= form so the
         // {query} placeholder is never lost.
         $showAllUrl = str_contains($searchUrl, $token)
             ? str_replace($token, '{query}', $searchUrl)
-            : esc_url(home_url('/')) . '?s={query}';
+            : esc_url(home_url('/')) . '?s={query}&' . SearchResults::FROM_WIDGET . '=1';
         $attrs .= \sprintf(' show-all-url="%s"', $showAllUrl);
 
         // Widget appearance chosen by the store owner (the widget honors an explicit
@@ -111,7 +120,7 @@ final class SearchWidget
 
         echo wp_kses(
             \sprintf('<semantic-search %s></semantic-search>', $attrs),
-            ['semantic-search' => ['api-key' => true, 'platform' => true, 'category-id' => true, 'input-selector' => true, 'show-all-url' => true, 'theme' => true, 'lang' => true]]
+            ['semantic-search' => ['api-key' => true, 'platform' => true, 'category-id' => true, 'input-selector' => true, 'input-binding' => true, 'show-all-url' => true, 'theme' => true, 'lang' => true]]
         );
 
         if ($theme === 'auto') {

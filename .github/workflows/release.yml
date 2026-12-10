@@ -34,15 +34,37 @@ jobs:
         if: ${{ !github.event.release.prerelease }}
         run: python3 .github/scripts/woo-changelog.py CHANGELOG.md /dev/null "${GITHUB_REF_NAME#v}"
 
+      - id: setup_node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      # admin/build is not in git: build it from the tagged admin/src. The zip ships the
+      # build only; the sources stay in the public repository (readme.txt links to it).
+      # The Woo build later in this job reuses this admin/build.
+      - name: Build the admin app
+        id: build_admin
+        run: bash .github/scripts/build-admin.sh
+
       - name: Build zip
         id: build_zip
         # Export the clean tree via `git archive` (respects .gitattributes export-ignore — no
-        # .git/tests/vendor/.po/.mo). We do NOT bundle compiled `.mo`: WordPress.org forbids
-        # shipping translations and delivers them via translate.wordpress.org language packs.
-        # Only the `.pot` template ships (source `.po`/`.mo` are excluded).
+        # .git/tests/vendor/.po/.mo, no admin/src or JS toolchain). We do NOT bundle compiled
+        # `.mo`: WordPress.org forbids shipping translations and delivers them via
+        # translate.wordpress.org language packs. Only the `.pot` template ships (source
+        # `.po`/`.mo` are excluded). git archive leaves out the untracked admin/build, so
+        # the step copies it in.
         run: |
           rm -rf build && mkdir -p build
           git archive --prefix=appinio-search/ HEAD | tar -x -C build
+          mkdir -p build/appinio-search/admin/build
+          cp -a admin/build/. build/appinio-search/admin/build/
+          test -f build/appinio-search/admin/build/index.js
+          if [ -e build/appinio-search/admin/src ]; then
+            echo "::error::the zip ships admin/src"
+            exit 1
+          fi
           rm -f appinio-search.zip
           (cd build && zip -qr ../appinio-search.zip appinio-search)
 
@@ -102,6 +124,10 @@ jobs:
             FAILED_STEP="Set version from tag"
           elif [ "${{ steps.changelog_gate.outcome }}" = "failure" ]; then
             FAILED_STEP="Check CHANGELOG has this version"
+          elif [ "${{ steps.setup_node.outcome }}" = "failure" ]; then
+            FAILED_STEP="Set up Node"
+          elif [ "${{ steps.build_admin.outcome }}" = "failure" ]; then
+            FAILED_STEP="Build the admin app"
           elif [ "${{ steps.build_zip.outcome }}" = "failure" ]; then
             FAILED_STEP="Build zip"
           elif [ "${{ steps.upload_release.outcome }}" = "failure" ]; then

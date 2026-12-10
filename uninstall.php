@@ -12,6 +12,8 @@ $appinio_search_options = [
     'appinio_public_key',
     'appinio_search_selector',
     'appinio_results_page',
+    'appinio_field_opens',
+    'appinio_show_all',
     'appinio_widget_theme',
     'appinio_button_label',
     'appinio_button_color',
@@ -23,6 +25,7 @@ $appinio_search_options = [
     'appinio_bulk_operation',
     'appinio_bulk_heartbeat',
     'appinio_last_delete_failed',
+    'appinio_onboarding_pending',
 ];
 
 $appinio_search_hooks = [
@@ -41,6 +44,9 @@ $appinio_search_purge = static function () use ($appinio_search_options, $appini
 
     delete_transient('appinio_indexed_count');
     delete_transient('appinio_remote_counts');
+    delete_transient('appinio_account');
+    // Per-user transients (the open code step, the open WooCommerce.com checkout) end on
+    // their own within 15 minutes.
     delete_post_meta_by_key('_appinio_indexed');
 
     if (\function_exists('as_unschedule_all_actions')) {

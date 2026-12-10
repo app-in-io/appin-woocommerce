@@ -4,16 +4,21 @@ declare(strict_types=1);
 
 namespace Appinio\Edition;
 
+use Appinio\Billing\BillingUpstream;
+use Appinio\Billing\StripeBilling;
+
 if (! defined('ABSPATH')) {
     exit;
 }
 
 /**
- * The wordpress.org build: the merchant manages the plan on the Appinio dashboard.
+ * The wordpress.org build: the merchant pays through Stripe, from the plugin.
  */
 final class WpOrgEdition implements Edition
 {
     public const NAME = 'wporg';
+
+    public function __construct(private ?BillingUpstream $billing = null) {}
 
     public function name(): string
     {
@@ -35,12 +40,10 @@ final class WpOrgEdition implements Edition
         return 'https://my.app-in.io';
     }
 
-    public function registrationIntro(): string
-    {
-        return __('Create your free Appinio account right here — we\'ll email you a 6-digit code to confirm.', 'appinio-search');
-    }
-
     public function register(): void {}
 
-    public function renderBillingPanel(): void {}
+    public function billing(): BillingUpstream
+    {
+        return $this->billing ??= new StripeBilling;
+    }
 }

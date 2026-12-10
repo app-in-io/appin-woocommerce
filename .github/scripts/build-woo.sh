@@ -9,10 +9,13 @@
 #      wordpress.org release as an "update" over it (both builds keep the folder
 #      `appinio-search`, because the text domain must match the folder).
 #   3. A short `readme.txt` (QIT Validation needs one; no links to the Appinio dashboard).
-#   4. WooCommerce.com serves no language packs, so the compiled `.mo` files ship in
-#      `languages/`, and a `changelog.txt` (WooCommerce.com requires it) lists the releases.
+#   4. WooCommerce.com serves no language packs, so the compiled `.mo` files and the JSON
+#      translations of the admin app ship in `languages/`, and a `changelog.txt`
+#      (WooCommerce.com requires it) lists the releases.
 #
 # The wordpress.org build never contains the Woo-only classes (.distignore / .gitattributes).
+#
+# Needs a built admin/build (.github/scripts/build-admin.sh); it ships that, not admin/src.
 #
 # Usage: .github/scripts/build-woo.sh            (run from anywhere; writes to the repo root)
 set -euo pipefail
@@ -35,6 +38,11 @@ mkdir -p "$staging"
 git ls-files -z --cached --others --exclude-standard | rsync -a --from0 --files-from=- ./ "${staging}/"
 rsync -a --exclude-from=.distignore-woo "${staging}/" "${dest}/"
 rm -rf "$staging"
+
+# admin/build is not in git (git ls-files above leaves it out): copy the built app in.
+[ -f admin/build/index.js ] || { echo "::error::admin/build is missing: run .github/scripts/build-admin.sh (or npm run build) first" >&2; exit 1; }
+mkdir -p "${dest}/admin/build"
+rsync -a admin/build/ "${dest}/admin/build/"
 
 main="${dest}/appinio-search.php"
 
@@ -91,11 +99,20 @@ fi
 version="$(sed -nE 's/^ \* Version: +([0-9][^ ]*)$/\1/p' "$main")"
 [ -n "$version" ] || { echo "::error::could not read the Version header" >&2; exit 1; }
 bash .github/scripts/compile-translations.sh "${dest}/languages"
+python3 .github/scripts/make-json-translations.py languages "${dest}/languages"
 python3 .github/scripts/woo-changelog.py CHANGELOG.md "${dest}/changelog.txt" "$version"
 
-for required in src/Edition/WooMarketplaceEdition.php src/Admin/WooBilling.php changelog.txt readme.txt; do
+for required in src/Edition/WooMarketplaceEdition.php src/Admin/WooBilling.php admin/build/index.js admin/build/index.asset.php changelog.txt readme.txt; do
     [ -f "${dest}/${required}" ] || { echo "::error::${required} is missing from the Woo build" >&2; exit 1; }
 done
+
+# The sources of the admin app and its toolchain stay in the repository.
+for source in admin/src package.json package-lock.json babel.config.js eslint.config.cjs node_modules; do
+    [ ! -e "${dest}/${source}" ] || { echo "::error::${source} must not ship in the Woo build" >&2; exit 1; }
+done
+
+# wordpress.org only: Stripe billing. WooCommerce.com forbids billing outside it (.distignore-woo).
+[ ! -e "${dest}/src/Billing/StripeBilling.php" ] || { echo "::error::StripeBilling.php must not ship in the Woo build" >&2; exit 1; }
 
 (cd "$build" && zip -qr "../../${zip_name}" appinio-search)
 

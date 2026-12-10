@@ -14,7 +14,23 @@ if (! defined('ABSPATH')) {
 
 class BulkSync
 {
+    public const OPERATION_SYNC = 'sync';
+
+    public const OPERATION_DELETE = 'delete';
+
     private const BATCH_SIZE = 20;
+
+    /**
+     * Statuses of a product that must not be in the search. A product the plugin sent
+     * earlier can have one of these when auto-sync was off as it changed.
+     */
+    private const NOT_PUBLISHED = ['draft', 'pending', 'private', 'future', 'trash'];
+
+    /** Product IDs whose removal failed in this run; the removal part skips them. */
+    private const CLEANUP_FAILED = 'appinio_cleanup_failed_ids';
+
+    /** When the last "Sync all products" finished its removal part. */
+    public const LAST_CLEANUP = 'appinio_last_cleanup';
 
     // A run whose heartbeat is older than this is treated as crashed, not in-progress.
     private const STALE_AFTER = 300;
@@ -39,92 +55,33 @@ class BulkSync
 
     public function register(): void
     {
-        add_action('admin_post_appinio_bulk_sync', [$this, 'handleBulkSync']);
-        add_action('admin_post_appinio_bulk_delete', [$this, 'handleBulkDelete']);
         add_action('appinio_bulk_sync_batch', [$this, 'processBatch']);
         add_action('appinio_bulk_delete_batch', [$this, 'processDeleteBatch']);
-        // Ride WordPress's built-in Heartbeat API rather than a bespoke setInterval poller:
-        // the admin heartbeat is already ticking on this screen, is DOM-ready-safe, and needs
-        // no custom nonce/admin-ajax action of our own.
-        add_filter('heartbeat_received', [$this, 'heartbeatReceived'], 10, 2);
+        add_action('appinio_bulk_cleanup_batch', [$this, 'processCleanupBatch']);
     }
 
     /**
-     * Attach live sync status to the admin Heartbeat response.
+     * Start "Sync all products" or "Delete all from index". Returns false, and starts
+     * nothing, while another run is in progress.
      *
-     * Only runs when the settings page opted in (`$data['appinio_sync_status']`, set client-side
-     * on our screen only) so we never pay the reconciliation cost on unrelated admin heartbeats.
-     *
-     * @param  array<string, mixed>  $response
-     * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
+     * Works without register(): the admin app may start the first sync in the same request
+     * that saved the key, when boot() had no key and registered no batch hooks. The batches
+     * run later, in an Action Scheduler request that boots with the key.
      */
-    public function heartbeatReceived(array $response, array $data): array
+    public function start(string $operation): bool
     {
-        if (empty($data['appinio_sync_status']) || ! current_user_can('manage_woocommerce')) {
-            return $response;
-        }
-
-        $remote = $this->remoteState();
-
-        $response['appinio_sync_status'] = [
-            'running' => (bool) get_option('appinio_bulk_sync_running', false),
-            'operation' => (string) get_option('appinio_bulk_operation', 'sync'),
-            'synced' => $this->indexState->count(),
-            'last_sync' => get_option('appinio_last_sync', ''),
-            'delete_failed' => (int) get_option('appinio_last_delete_failed', 0),
-            // Real index reconciliation (from the search backend, 30s-cached): how many
-            // products actually landed, how many jobs are still in flight, and the last
-            // index status. null on any field means the backend was unavailable.
-            'indexed' => $remote->products(),
-            'pending' => $remote->pending(),
-            'index_status' => $remote->status(),
-        ];
-
-        return $response;
-    }
-
-    /**
-     * Handle "Sync All Products" button click.
-     */
-    public function handleBulkSync(): void
-    {
-        check_admin_referer('appinio_bulk_sync');
-
-        if (! current_user_can('manage_woocommerce')) {
-            wp_die(esc_html__('Unauthorized.', 'appinio-search'));
-        }
-
         // Re-entrancy guard: a run already in progress must not spawn a second chain.
         if ($this->isBulkRunning()) {
-            $this->redirect(admin_url('admin.php?page=appinio-search&appinio_busy=1'));
-
-            return;
+            return false;
         }
 
-        $this->startBulk('sync', 'appinio_bulk_sync_batch');
-        $this->redirect(admin_url('admin.php?page=appinio-search'));
-    }
-
-    /**
-     * Handle "Delete All from Index" button click.
-     */
-    public function handleBulkDelete(): void
-    {
-        check_admin_referer('appinio_bulk_delete');
-
-        if (! current_user_can('manage_woocommerce')) {
-            wp_die(esc_html__('Unauthorized.', 'appinio-search'));
+        if ($operation === self::OPERATION_DELETE) {
+            $this->startBulk(self::OPERATION_DELETE, 'appinio_bulk_delete_batch');
+        } else {
+            $this->startBulk(self::OPERATION_SYNC, 'appinio_bulk_sync_batch');
         }
 
-        if ($this->isBulkRunning()) {
-            $this->redirect(admin_url('admin.php?page=appinio-search&appinio_busy=1'));
-
-            return;
-        }
-
-        $this->startBulk('delete', 'appinio_bulk_delete_batch');
-        $this->redirect(admin_url('admin.php?page=appinio-search'));
+        return true;
     }
 
     /**
@@ -149,7 +106,10 @@ class BulkSync
     {
         if (\function_exists('as_unschedule_all_actions')) {
             as_unschedule_all_actions($hook, [], 'appinio-search');
+            as_unschedule_all_actions('appinio_bulk_cleanup_batch', [], 'appinio-search');
         }
+
+        delete_option(self::CLEANUP_FAILED);
 
         update_option('appinio_bulk_sync_running', true, false);
         update_option('appinio_bulk_operation', $operation, false);
@@ -157,16 +117,6 @@ class BulkSync
         update_option('appinio_last_delete_failed', 0, false); // clear any stale delete-failure notice
 
         as_schedule_single_action(time(), $hook, [1], 'appinio-search');
-    }
-
-    /**
-     * Redirect and halt after an admin-post action. Extracted (and protected, non-final)
-     * so the handlers above can be unit-tested — tests override this to avoid exit().
-     */
-    protected function redirect(string $url): void
-    {
-        wp_safe_redirect($url);
-        exit;
     }
 
     /**
@@ -245,12 +195,76 @@ class BulkSync
             }
         }
 
-        // Schedule next batch
+        // Schedule next batch; after the last one, remove products that are no longer published.
         if (\count($products) === self::BATCH_SIZE) {
             as_schedule_single_action(time(), 'appinio_bulk_sync_batch', [$page + 1], 'appinio-search');
         } else {
-            $this->finishSync();
+            as_schedule_single_action(time(), 'appinio_bulk_cleanup_batch', [], 'appinio-search');
         }
+    }
+
+    /**
+     * The removal part of "Sync all products": remove from the search the products that the
+     * plugin sent earlier and that are no longer published. With auto-sync off, unpublishing
+     * or trashing a product does not reach the search; this repairs that. A product the
+     * store no longer has cannot be found here (its flag went with it).
+     *
+     * Each removed product loses its flag, so the next query finds the next ones. A failed
+     * removal keeps its flag; its ID is skipped for the rest of the run, so the run ends.
+     */
+    public function processCleanupBatch(): void
+    {
+        update_option('appinio_bulk_heartbeat', time(), false);
+
+        $failedIds = array_map('intval', (array) get_option(self::CLEANUP_FAILED, []));
+
+        $this->lang->beginAllLanguages();
+
+        try {
+            $productIds = get_posts([
+                'post_type' => 'product',
+                'post_status' => self::NOT_PUBLISHED,
+                'meta_key' => IndexState::META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- the key is indexed; at most BATCH_SIZE rows.
+                'post__not_in' => $failedIds, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- only the few IDs that failed in this run.
+                'fields' => 'ids',
+                'posts_per_page' => self::BATCH_SIZE,
+                'orderby' => 'ID',
+                'order' => 'ASC',
+                'no_found_rows' => true,
+                ...$this->lang->allLanguagesQueryArgs(),
+            ]);
+        } finally {
+            $this->lang->endAllLanguages();
+        }
+
+        if ($productIds === []) {
+            update_option(self::LAST_CLEANUP, current_time('mysql'), false);
+            $this->finishSync();
+
+            return;
+        }
+
+        $client = new Client;
+        $failed = 0;
+
+        foreach ($productIds as $productId) {
+            $productId = (int) $productId;
+            $result = $client->deleteProduct((string) $productId);
+
+            if ($result['ok'] || $result['status'] === 404) {
+                $this->indexState->markDeindexed($productId);
+            } else {
+                $failed++;
+                $failedIds[] = $productId;
+            }
+        }
+
+        if ($failed > 0) {
+            update_option(self::CLEANUP_FAILED, $failedIds, false);
+            update_option('appinio_last_delete_failed', (int) get_option('appinio_last_delete_failed', 0) + $failed, false);
+        }
+
+        as_schedule_single_action(time(), 'appinio_bulk_cleanup_batch', [], 'appinio-search');
     }
 
     /**
@@ -315,6 +329,7 @@ class BulkSync
 
     private function finishSync(): void
     {
+        delete_option(self::CLEANUP_FAILED);
         update_option('appinio_bulk_sync_running', false, false);
         delete_option('appinio_bulk_heartbeat');
         update_option('appinio_last_sync', current_time('mysql'), false);

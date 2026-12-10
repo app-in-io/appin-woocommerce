@@ -73,7 +73,8 @@ class EditionsTest extends TestCase
         self::assertSame('/woo/connected', $woo->connectedEndpoint());
         self::assertSame('https://my.app-in.io', $wporg->dashboardUrl());
         self::assertNull($woo->dashboardUrl());
-        self::assertStringContainsString('free', $wporg->registrationIntro());
-        self::assertStringNotContainsString('free', $woo->registrationIntro());
+        // wordpress.org pays through Stripe, the Woo build only through WooCommerce.com.
+        self::assertSame('stripe', $wporg->billing()->name());
+        self::assertSame('woocommerce.com', $woo->billing()->name());
     }
 }

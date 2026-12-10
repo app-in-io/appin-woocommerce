@@ -4,365 +4,228 @@ declare(strict_types=1);
 
 namespace Appinio\Tests\Admin;
 
-use Appinio\Admin\Registration;
 use Appinio\Admin\SettingsPage;
 use Appinio\Edition\WooMarketplaceEdition;
-use Appinio\Sync\IndexState;
+use Appinio\Edition\WpOrgEdition;
+use Appinio\Tests\Concerns\FakesWordPress;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 class SettingsPageTest extends TestCase
 {
+    use FakesWordPress;
+
+    private string $pluginDir;
+
+    /** @var array<string, array<int, mixed>> */
+    private array $enqueued = [];
+
     protected function setUp(): void
     {
         parent::setUp();
         Monkey\setUp();
+        $this->fakeWordPress();
 
-        // Escaping / i18n helpers: pass the text through so we can assert on it.
+        $this->pluginDir = sys_get_temp_dir() . '/appinio-settings-page-' . uniqid();
+        mkdir($this->pluginDir . '/admin/build', 0777, true);
+        file_put_contents(
+            $this->pluginDir . '/admin/build/index.asset.php',
+            "<?php return ['dependencies' => ['wp-api-fetch', 'wp-components', 'wp-element', 'wp-i18n'], 'version' => 'abc123'];"
+        );
+
         Functions\when('esc_html__')->returnArg();
-        Functions\when('esc_attr__')->returnArg();
         Functions\when('esc_html')->returnArg();
-        Functions\when('esc_attr')->returnArg();
         Functions\when('esc_url')->returnArg();
-        Functions\when('__')->returnArg();
-        // Field descriptions wrap the link markup in wp_kses_post — pass it through.
-        Functions\when('wp_kses_post')->returnArg();
-        // The drift warning uses _n() — return the matching form so sprintf can run.
-        Functions\when('_n')->alias(static fn ($single, $plural, $number) => $number === 1 ? $single : $plural);
-    }
-
-    /**
-     * Render the full settings page with a connected store, a given local "queued" count
-     * and a given cached remote-counts snapshot (the value RemoteIndexState reads from its
-     * transient). Returns the rendered HTML.
-     *
-     * @param  array<string, mixed>  $remote
-     */
-    private function renderDashboard(int $queued, array $remote): string
-    {
-        Functions\when('get_option')->alias(fn ($key, $default = '') => match ($key) {
-            'appinio_api_key' => 'sk_live_x',
-            'appinio_bulk_sync_running' => false,
-            'appinio_last_sync' => '',
-            default => $default,
-        });
-        // IndexState reads 'appinio_indexed_count'; RemoteIndexState reads 'appinio_remote_counts'.
-        Functions\when('get_transient')->alias(fn ($key) => $key === 'appinio_remote_counts' ? $remote : $queued);
-        Functions\when('current_user_can')->justReturn(true);
         Functions\when('get_admin_page_title')->justReturn('Appinio Search');
-        Functions\when('wp_count_posts')->justReturn((object) ['publish' => 20]);
-        Functions\when('wp_nonce_url')->returnArg();
-        Functions\when('admin_url')->returnArg();
-        Functions\when('settings_fields')->justReturn(null);
-        Functions\when('do_settings_sections')->justReturn(null);
-        Functions\when('submit_button')->justReturn(null);
-
-        ob_start();
-        (new SettingsPage)->render();
-
-        return (string) ob_get_clean();
+        Functions\when('get_bloginfo')->justReturn('My <Shop>');
+        Functions\when('wp_get_current_user')->justReturn((object) ['user_email' => 'admin@shop.test']);
+        Functions\when('plugins_url')->alias(static fn (string $path) => 'https://shop.test/wp-content/plugins/appinio-search/' . $path);
+        foreach (['wp_enqueue_script', 'wp_set_script_translations', 'wp_add_inline_script', 'wp_enqueue_style', 'wp_style_add_data', 'wp_enqueue_media'] as $function) {
+            Functions\when($function)->alias(function (...$args) use ($function): void {
+                $this->enqueued[$function] = $args;
+            });
+        }
     }
 
     protected function tearDown(): void
     {
+        @unlink($this->pluginDir . '/admin/build/index.asset.php');
+        @rmdir($this->pluginDir . '/admin/build');
+        @rmdir($this->pluginDir . '/admin');
+        @rmdir($this->pluginDir);
+        unset($_GET['tab'], $_GET['appinio_return']);
         Monkey\tearDown();
         parent::tearDown();
     }
 
-    public function test_api_key_field_links_to_dashboard(): void
+    private function page(?\Appinio\Edition\Edition $edition = null, ?string $pluginDir = null): SettingsPage
     {
-        Functions\when('get_option')->justReturn('');
+        return new SettingsPage(edition: $edition ?? new WpOrgEdition, pluginFile: ($pluginDir ?? $this->pluginDir) . '/appinio-search.php');
+    }
+
+    public function test_render_outputs_only_the_mount_point(): void
+    {
+        ob_start();
+        $this->page()->render();
+        $html = (string) ob_get_clean();
+
+        self::assertSame('<div class="wrap"><h1>Appinio Search</h1><div id="appinio-admin-root"></div></div>', $html);
+    }
+
+    public function test_render_says_so_when_the_build_is_missing(): void
+    {
+        ob_start();
+        $this->page(pluginDir: $this->pluginDir . '/nowhere')->render();
+        $html = (string) ob_get_clean();
+
+        self::assertStringContainsString('The admin app of Appinio Search is missing', $html);
+        self::assertStringContainsString('id="appinio-admin-root"', $html);
+    }
+
+    public function test_render_needs_the_capability(): void
+    {
+        Functions\when('current_user_can')->justReturn(false);
 
         ob_start();
-        (new SettingsPage)->renderApiKeyField();
-        $output = ob_get_clean();
+        $this->page()->render();
 
-        self::assertStringContainsString('href="https://my.app-in.io"', $output);
-        self::assertStringContainsString('Appinio dashboard', $output);
+        self::assertSame('', ob_get_clean());
     }
 
-    public function test_public_key_field_links_to_dashboard(): void
+    public function test_the_app_loads_on_the_appinio_screen_with_the_build_dependencies(): void
     {
-        Functions\when('get_option')->justReturn('');
+        $this->page()->enqueueScripts('woocommerce_page_appinio-search');
 
-        ob_start();
-        (new SettingsPage)->renderPublicKeyField();
-        $output = ob_get_clean();
+        [$handle, $src, $deps, $version] = $this->enqueued['wp_enqueue_script'];
+        self::assertSame('appinio-search-admin', $handle);
+        self::assertSame('https://shop.test/wp-content/plugins/appinio-search/admin/build/index.js', $src);
+        self::assertSame(['wp-api-fetch', 'wp-components', 'wp-element', 'wp-i18n'], $deps);
+        self::assertSame('abc123', $version);
+        self::assertSame(['appinio-search-admin', 'appinio-search', $this->pluginDir . '/languages'], $this->enqueued['wp_set_script_translations']);
+        self::assertSame(['wp-components'], $this->enqueued['wp_enqueue_style'][2]);
+        self::assertSame(['appinio-search-admin', 'rtl', 'replace'], $this->enqueued['wp_style_add_data']);
+        self::assertArrayHasKey('wp_enqueue_media', $this->enqueued);
 
-        self::assertStringContainsString('href="https://my.app-in.io"', $output);
+        [, $script, $position] = $this->enqueued['wp_add_inline_script'];
+        self::assertSame('before', $position);
+        self::assertStringStartsWith('window.appinioAdmin = ', $script);
+        self::assertStringNotContainsString('<Shop>', $script, 'JSON_HEX_TAG keeps the inline script safe');
     }
 
-    public function test_the_woo_build_shows_no_dashboard_link(): void
+    public function test_nothing_loads_on_other_screens(): void
     {
-        Functions\when('get_option')->justReturn('');
-        $page = new SettingsPage(edition: new WooMarketplaceEdition);
+        $this->page()->enqueueScripts('edit.php');
 
-        ob_start();
-        $page->renderApiKeyField();
-        $page->renderPublicKeyField();
-        $output = ob_get_clean();
-
-        self::assertStringNotContainsString('my.app-in.io', $output);
-        self::assertStringContainsString('Registering above fills it in for you.', $output);
+        self::assertSame([], $this->enqueued);
     }
 
-    public function test_registration_card_shown_when_no_api_key(): void
+    public function test_boot_data_of_a_fresh_install_opens_the_wizard(): void
     {
-        Functions\when('get_option')->justReturn('');
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('get_admin_page_title')->justReturn('Appinio Search');
-        Functions\when('settings_fields')->justReturn(null);
-        Functions\when('do_settings_sections')->justReturn(null);
-        Functions\when('submit_button')->justReturn(null);
+        $boot = $this->page()->bootData();
 
-        // With no API key the sync section hands off to the self-serve registration card.
-        $registration = new class extends Registration
-        {
-            public function renderCard(): void
-            {
-                echo '<!--registration-card-->';
-            }
-        };
-
-        ob_start();
-        (new SettingsPage(new IndexState, $registration))->render();
-        $output = ob_get_clean();
-
-        self::assertStringContainsString('registration-card', $output);
-        self::assertStringNotContainsString('Sync Status', $output);
+        self::assertSame('wporg', $boot['edition']);
+        self::assertFalse($boot['connected']);
+        self::assertFalse($boot['onboarding']);
+        self::assertNull($boot['pending']);
+        self::assertSame('admin@shop.test', $boot['email']);
+        self::assertSame('https://shop.test', $boot['storeUrl']);
+        self::assertSame('https://my.app-in.io', $boot['dashboardUrl']);
+        self::assertArrayNotHasKey('appinio_api_key', $boot, 'the secret key never reaches the browser');
+        self::assertStringNotContainsString('sk_', (string) json_encode($boot));
     }
 
-    public function test_sync_status_shown_when_api_key_set(): void
+    public function test_boot_data_of_an_existing_install_goes_to_the_tabs(): void
     {
-        Functions\when('get_option')->alias(fn ($key, $default = '') => match ($key) {
-            'appinio_api_key' => 'sk_live_x',
-            'appinio_bulk_sync_running' => false,
-            'appinio_last_sync' => '',
-            default => $default,
-        });
-        // IndexState count (cache hit = 5) + a cached remote snapshot so no HTTP is made.
-        Functions\when('get_transient')->alias(fn ($key) => $key === 'appinio_remote_counts'
-            ? ['available' => true, 'products' => 5, 'pending' => 0, 'status' => 'completed', 'last_indexed_at' => null]
-            : 5);
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('get_admin_page_title')->justReturn('Appinio Search');
-        Functions\when('wp_count_posts')->justReturn((object) ['publish' => 10]);
-        Functions\when('wp_nonce_url')->returnArg();
-        Functions\when('admin_url')->returnArg();
-        Functions\when('settings_fields')->justReturn(null);
-        Functions\when('do_settings_sections')->justReturn(null);
-        Functions\when('submit_button')->justReturn(null);
+        $this->options = ['appinio_api_key' => 'sk_live_secret', 'appinio_public_key' => 'pk_live_x'];
+        $_GET['tab'] = 'Subscription';
+        $_GET['appinio_return'] = '1';
 
-        ob_start();
-        (new SettingsPage)->render();
-        $output = ob_get_clean();
+        $boot = $this->page()->bootData();
 
-        self::assertStringContainsString('Sync Status', $output);
-        self::assertStringContainsString('Sync in progress', $output); // sync label
-        self::assertStringNotContainsString('Getting started', $output);
-    }
-
-    public function test_delete_operation_shows_delete_label(): void
-    {
-        Functions\when('get_option')->alias(fn ($key, $default = '') => match ($key) {
-            'appinio_api_key' => 'sk_live_x',
-            'appinio_bulk_sync_running' => true,
-            'appinio_bulk_operation' => 'delete',
-            default => $default,
-        });
-        // IndexState count (cache hit = 3) + a cached remote snapshot so no HTTP is made.
-        Functions\when('get_transient')->alias(fn ($key) => $key === 'appinio_remote_counts'
-            ? ['available' => true, 'products' => 3, 'pending' => 0, 'status' => 'completed', 'last_indexed_at' => null]
-            : 3);
-        Functions\when('current_user_can')->justReturn(true);
-        Functions\when('get_admin_page_title')->justReturn('Appinio Search');
-        Functions\when('wp_count_posts')->justReturn((object) ['publish' => 10]);
-        Functions\when('wp_nonce_url')->returnArg();
-        Functions\when('admin_url')->returnArg();
-        Functions\when('settings_fields')->justReturn(null);
-        Functions\when('do_settings_sections')->justReturn(null);
-        Functions\when('submit_button')->justReturn(null);
-
-        ob_start();
-        (new SettingsPage)->render();
-        $output = ob_get_clean();
-
-        self::assertStringContainsString('Delete in progress', $output);
-    }
-
-    public function test_indexed_in_search_row_shows_backend_count_and_hides_drift_when_converged(): void
-    {
-        $output = $this->renderDashboard(10, [
-            'available' => true, 'products' => 10, 'pending' => 0, 'status' => 'completed', 'last_indexed_at' => null,
-        ]);
-
-        self::assertStringContainsString('Indexed in search', $output);
-        self::assertStringContainsString('<strong class="appinio-indexed-count">10</strong>', $output);
-        // indexed == queued and status completed → drift badge present but hidden.
-        self::assertStringContainsString('appinio-index-drift" style="color:#b32d2e;display:none"', $output);
-    }
-
-    public function test_indexed_row_shows_em_dash_when_backend_unavailable(): void
-    {
-        $output = $this->renderDashboard(10, ['available' => false]);
-
-        self::assertStringContainsString('<strong class="appinio-indexed-count">—</strong>', $output);
-        // Unavailable → we can't tell, so no drift warning.
-        self::assertStringContainsString('appinio-index-drift" style="color:#b32d2e;display:none"', $output);
-    }
-
-    public function test_drift_badge_visible_when_indexed_below_queued_and_settled(): void
-    {
-        $output = $this->renderDashboard(10, [
-            'available' => true, 'products' => 4, 'pending' => 0, 'status' => 'completed', 'last_indexed_at' => null,
-        ]);
-
-        // Fewer indexed than queued, queue drained → the badge is shown with a counting message.
-        self::assertStringContainsString('appinio-index-drift" style="color:#b32d2e;">', $output);
-        self::assertStringNotContainsString('appinio-index-drift" style="color:#b32d2e;display:none"', $output);
-        self::assertStringContainsString('4 of 10 products are in the search index', $output);
-    }
-
-    public function test_no_drift_badge_while_indexing_is_in_flight(): void
-    {
-        $output = $this->renderDashboard(10, [
-            'available' => true, 'products' => 4, 'pending' => 6, 'status' => 'running', 'last_indexed_at' => null,
-        ]);
-
-        // pending > 0 → the lag is expected, so the badge must stay hidden (no false alarm).
-        self::assertStringContainsString('appinio-index-drift" style="color:#b32d2e;display:none"', $output);
-    }
-
-    public function test_drift_badge_shows_non_counting_copy_when_last_index_failed(): void
-    {
-        $output = $this->renderDashboard(10, [
-            'available' => true, 'products' => 10, 'pending' => 0, 'status' => 'failed', 'last_indexed_at' => null,
-        ]);
-
-        // Counts match but the last run failed → badge shown with the plain failure copy,
-        // NOT the self-contradictory "10 of 10 … haven't indexed yet" counting message.
-        self::assertStringContainsString('appinio-index-drift" style="color:#b32d2e;">', $output);
-        self::assertStringContainsString('The last indexing run reported a failure', $output);
-        self::assertStringNotContainsString('10 of 10 products are in the search index', $output);
+        self::assertTrue($boot['connected']);
+        self::assertFalse($boot['onboarding']);
+        self::assertSame('subscription', $boot['initialTab']);
+        self::assertTrue($boot['returnedFromBilling']);
+        self::assertSame('1', $boot['billingReturn']);
+        self::assertStringNotContainsString('sk_live_secret', (string) json_encode($boot));
     }
 
     /**
-     * @return array<string, array{mixed, string}>
+     * @return array<string, array{string, string}>
      */
-    public static function themeProvider(): array
+    public static function billingReturns(): array
     {
         return [
-            'light stays light' => ['light', 'light'],
-            'dark stays dark' => ['dark', 'dark'],
-            'auto stays auto' => ['auto', 'auto'],
-            'unknown falls back' => ['neon', 'light'],
-            'empty falls back' => ['', 'light'],
-            // WordPress hands the raw request value to sanitize callbacks — a non-string
-            // must not fatal under strict_types, it must fall back to light.
-            'array falls back' => [['dark'], 'light'],
-            'null falls back' => [null, 'light'],
+            'paid checkout' => ['checkout', 'checkout'],
+            'cancelled checkout' => ['cancelled', 'cancelled'],
+            'portal' => ['1', '1'],
+            'unknown value' => ['<script>', ''],
         ];
     }
 
-    #[DataProvider('themeProvider')]
-    public function test_sanitize_theme_restricts_to_known_values(mixed $input, string $expected): void
+    #[DataProvider('billingReturns')]
+    public function test_boot_data_says_where_the_merchant_comes_back_from(string $query, string $expected): void
     {
-        self::assertSame($expected, (new SettingsPage)->sanitizeTheme($input));
+        $this->options = ['appinio_api_key' => 'sk_live_secret'];
+        $_GET['appinio_return'] = $query;
+
+        self::assertSame($expected, $this->page()->bootData()['billingReturn']);
     }
 
-    public function test_theme_field_renders_options_with_current_selected(): void
+    public function test_the_woo_build_has_no_dashboard_link(): void
     {
-        Functions\when('get_option')->justReturn('dark');
-        Functions\when('selected')->alias(
-            static fn ($value, $current, $echo = true): string => (string) $value === (string) $current ? 'selected' : ''
-        );
+        $boot = $this->page(new WooMarketplaceEdition)->bootData();
 
-        ob_start();
-        (new SettingsPage)->renderThemeField();
-        $output = ob_get_clean();
-
-        self::assertStringContainsString('name="appinio_widget_theme"', $output);
-        self::assertStringContainsString('value="light"', $output);
-        self::assertStringContainsString('value="dark"', $output);
-        self::assertStringContainsString('value="auto"', $output);
-        // The stored value is preselected.
-        self::assertStringContainsString('value="dark" selected', $output);
-    }
-
-    /**
-     * options.php saves an option group only for the capability that the filter
-     * option_page_capability_{group} returns, manage_options by default. The page is shown to
-     * manage_woocommerce, so without the filter a Shop Manager sees the form and gets a 403
-     * on save.
-     */
-    public function test_saving_the_settings_needs_the_same_capability_as_the_page(): void
-    {
-        Functions\when('plugin_basename')->returnArg();
-
-        $page = new SettingsPage;
-        $page->register();
-
-        self::assertNotFalse(has_filter('option_page_capability_appinio_search', [$page, 'settingsCapability']));
-        self::assertSame('manage_woocommerce', $page->settingsCapability());
+        self::assertSame('woo', $boot['edition']);
+        self::assertNull($boot['dashboardUrl']);
     }
 
     public function test_action_links_prepend_settings_shortcut(): void
     {
-        Functions\when('admin_url')->alias(
-            static fn ($path = '') => 'https://shop.test/wp-admin/' . ltrim((string) $path, '/')
-        );
+        $links = $this->page()->addActionLinks(['deactivate' => '<a>Deactivate</a>']);
 
-        $links = (new SettingsPage)->addActionLinks(['deactivate' => '<a>Deactivate</a>']);
-
-        // Settings is prepended (index 0) with a link to the plugin's settings page,
-        // and the existing action links are preserved.
-        self::assertStringContainsString('page=appinio-search', $links[0]);
-        self::assertStringContainsString('Settings', $links[0]);
+        self::assertSame('<a href="https://shop.test/wp-admin/admin.php?page=appinio-search">Settings</a>', $links[0]);
         self::assertSame('<a>Deactivate</a>', $links['deactivate']);
     }
 
-    public function test_enqueue_scripts_rides_the_heartbeat_api_on_the_settings_screen(): void
+    public function test_the_menu_entry_needs_the_shop_manager_capability(): void
     {
-        $handle = null;
-        $script = null;
-        Functions\when('wp_enqueue_script')->justReturn(true);
-        Functions\expect('wp_add_inline_script')->once()->andReturnUsing(
-            function ($h, $s) use (&$handle, &$script): bool {
-                $handle = $h;
-                $script = $s;
+        $args = [];
+        Functions\when('add_submenu_page')->alias(static function (...$given) use (&$args): void {
+            $args = $given;
+        });
 
-                return true;
-            }
-        );
+        $this->page()->addMenu();
 
-        (new SettingsPage)->enqueueScripts('woocommerce_page_appinio-search');
-
-        // Must attach to the heartbeat script (runs after wp.heartbeat, DOM-safe), NOT jquery-core
-        // in the header where the sync section does not exist yet.
-        self::assertSame('heartbeat', $handle);
-        self::assertStringContainsString('heartbeat-tick', $script);
-        self::assertStringContainsString('heartbeat-send', $script);
-        self::assertStringNotContainsString('setInterval', $script);
+        self::assertSame('woocommerce', $args[0]);
+        self::assertSame('manage_woocommerce', $args[3]);
+        self::assertSame('appinio-search', $args[4]);
     }
 
-    public function test_enqueue_scripts_is_a_noop_off_the_settings_screen(): void
+    /**
+     * A separate process: once Brain Monkey defines wc_admin_connect_page(), it stays
+     * defined, and the other tests here check the page without WooCommerce's header.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function test_with_woocommerce_the_page_gets_the_woocommerce_header(): void
     {
-        $called = false;
-        Functions\when('wp_enqueue_script')->alias(function () use (&$called) {
-            $called = true;
-
-            return true;
-        });
-        Functions\when('wp_add_inline_script')->alias(function () use (&$called) {
-            $called = true;
-
-            return true;
+        $connected = [];
+        Functions\when('add_submenu_page')->justReturn('woocommerce_page_appinio-search');
+        Functions\when('wc_admin_connect_page')->alias(static function (array $options) use (&$connected): void {
+            $connected = $options;
         });
 
-        (new SettingsPage)->enqueueScripts('edit.php');
+        $this->page()->addMenu();
+        ob_start();
+        $this->page()->render();
+        $html = (string) ob_get_clean();
 
-        self::assertFalse($called, 'enqueueScripts must not enqueue anything off the settings screen');
+        self::assertSame(['id' => 'appinio-search', 'screen_id' => 'woocommerce_page_appinio-search', 'title' => 'Appinio Search'], $connected);
+        self::assertStringContainsString('<h1 class="screen-reader-text">Appinio Search</h1>', $html, 'the header shows the title');
     }
 }

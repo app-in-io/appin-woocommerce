@@ -49,3 +49,70 @@ if (! class_exists('WP_Query')) {
         }
     }
 }
+
+// Minimal REST classes for the controllers in src/Rest. Only what the controllers call.
+if (! class_exists('WP_Error')) {
+    class WP_Error
+    {
+        /**
+         * @param  array<string, mixed>  $data
+         */
+        public function __construct(private string $code = '', private string $message = '', private mixed $data = []) {}
+
+        public function get_error_code(): string
+        {
+            return $this->code;
+        }
+
+        public function get_error_message(): string
+        {
+            return $this->message;
+        }
+
+        public function get_error_data(): mixed
+        {
+            return $this->data;
+        }
+    }
+}
+
+if (! class_exists('WP_REST_Request')) {
+    class WP_REST_Request
+    {
+        /**
+         * @param  array<string, mixed>  $params
+         * @param  array<string, mixed>|null  $json
+         */
+        public function __construct(private array $params = [], private ?array $json = null) {}
+
+        public function get_param(string $key): mixed
+        {
+            return $this->params[$key] ?? null;
+        }
+
+        /**
+         * @return array<string, mixed>
+         */
+        public function get_params(): array
+        {
+            return [...$this->params, ...($this->json ?? [])];
+        }
+    }
+}
+
+if (! class_exists('WP_REST_Response')) {
+    class WP_REST_Response
+    {
+        public function __construct(private mixed $data = null, private int $status = 200) {}
+
+        public function get_data(): mixed
+        {
+            return $this->data;
+        }
+
+        public function get_status(): int
+        {
+            return $this->status;
+        }
+    }
+}

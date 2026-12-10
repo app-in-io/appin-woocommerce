@@ -39,6 +39,29 @@ jobs:
       - name: Run tests
         run: vendor/bin/phpunit
 
+  # The admin app (admin/src → admin/build). admin/build is not in git: every release path
+  # builds it with .github/scripts/build-admin.sh. This job runs the same script.
+  admin-app:
+    name: Admin app (build + unit tests)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build (npm ci + npm run build + checks)
+        run: bash .github/scripts/build-admin.sh
+
+      - name: Lint
+        run: npm run lint:js
+
+      - name: Unit tests
+        run: npm run test:unit
+
   # The same checks the WordPress.org directory runs on submission. The sibling
   # appin-chat plugin was pended twice by a human reviewer for things a machine
   # could have caught; this job is so that does not happen to this plugin.
@@ -49,6 +72,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build the admin app
+        run: bash .github/scripts/build-admin.sh
+
       # Check the artifact users actually receive, not the raw checkout. `git archive`
       # applies .gitattributes export-ignore, so dist/ contains exactly what the release
       # zip contains — no .git, no tests/, no vendor/, no dev configs. Checking the
@@ -57,6 +88,16 @@ jobs:
         run: |
           mkdir -p dist/appinio-search
           git archive HEAD | tar x --directory=dist/appinio-search
+          # admin/build is not in git; the release copies it in the same way.
+          mkdir -p dist/appinio-search/admin/build
+          cp -a admin/build/. dist/appinio-search/admin/build/
+          test -f dist/appinio-search/admin/build/index.js
+          for source in admin/src package.json package-lock.json babel.config.js eslint.config.cjs node_modules; do
+            if [ -e "dist/appinio-search/${source}" ]; then
+              echo "::error::${source} must not ship in the zip"
+              exit 1
+            fi
+          done
           find dist -type f | sort
 
       # The Woo-only classes are not in this tree. Load it with its own autoloader and check
@@ -80,6 +121,14 @@ jobs:
 
       - name: Install gettext
         run: sudo apt-get update && sudo apt-get install -y gettext
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build the admin app
+        run: bash .github/scripts/build-admin.sh
 
       - name: Build the Woo zip
         run: bash .github/scripts/build-woo.sh
@@ -105,6 +154,18 @@ jobs:
             exit 1
           fi
           ls woo-check/appinio-search/languages/*.mo
+          ls woo-check/appinio-search/languages/*.json
+          test -f woo-check/appinio-search/admin/build/index.js
+          for source in admin/src package.json package-lock.json babel.config.js eslint.config.cjs node_modules; do
+            if [ -e "woo-check/appinio-search/${source}" ]; then
+              echo "::error::the Woo zip ships ${source}"
+              exit 1
+            fi
+          done
+          if [ -e woo-check/appinio-search/src/Billing/StripeBilling.php ]; then
+            echo "::error::the Woo zip ships Stripe billing"
+            exit 1
+          fi
 
   # Translations: `.po` (+ `.pot`) are source and committed; `.mo` are never committed. The
   # wordpress.org build ships no `.mo` (language packs come from translate.wordpress.org); only

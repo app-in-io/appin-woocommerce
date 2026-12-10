@@ -29,6 +29,18 @@
 /README.md
 /CLAUDE.md
 /set-secrets.sh
+# Admin app sources and toolchain: the zip ships only admin/build, built at release
+# (.github/scripts/build-admin.sh). readme.txt links to the sources.
+/admin/src
+/node_modules
+/package.json
+/package-lock.json
+/babel.config.js
+/eslint.config.cjs
+/test-results
+/playwright-report
+# wordpress.org build only: Stripe billing. WooCommerce.com forbids billing outside it.
+/src/Billing/StripeBilling.php
 .DS_Store
 
 
