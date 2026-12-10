@@ -6,6 +6,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`Tested up to` bumped to WordPress 7.2.** WordPress 7.2 is out, and Plugin Check fails
+  `outdated_tested_upto_header` on 7.1. Plugin Check runs the plugin on 7.2 in CI. No code changes.
+- **Dev dependency:** `szepeviktor/phpstan-wordpress` 2.0.3 → 2.0.5 (#48).
+
 ## [1.2.0] - 2026-12-07
 
 Spec: `knowledge/specs/2026-11-27-woo-marketplace-design.md` in the API repo (app-in-io/api#467).
