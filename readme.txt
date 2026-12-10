@@ -191,7 +191,9 @@ This works on every page where the search widget loads (a Public Key is set).
 == Changelog ==
 
 = 1.3.0 =
-* New: a new admin page under WooCommerce → Appinio Search. A short wizard connects the store, runs the first sync and sets up the search widget. After that, three tabs: Sync, Widget and Subscription & keys.
+* New: a new admin page under WooCommerce → Appinio Search. A short wizard connects the store, runs the first sync and sets up the search widget. After that, three tabs: Sync, Widget and Plan & account.
+* New: keep your standard search. On the Widget tab, choose "Only the AI search button": the search field of your store works as before, and visitors open the AI search with the AI search button. You also choose which results visitors see after a search from the search field and after "Show all results": AI results or the standard results of your store.
+* New: "Sync all products" also removes products that are no longer published from the search.
 * New: see your plan, this month's search and AI usage, and your keys in WP admin. A notice shows when you reach 80% and 100% of your allowance.
 * New: lost or deleted keys? Connect again with the store owner's email. Appinio sends a code to that email, and the plugin gets new keys.
 * New: upgrade to Pro, manage your subscription and use your own AI provider key from WP admin.
