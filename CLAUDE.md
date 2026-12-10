@@ -2,6 +2,8 @@
 
 WordPress plugin: sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk sync + search widget. PHP 8.1+ | PSR-4 | PHPUnit 11 + Brain Monkey.
 
+Dev tools are pinned to PHP 8.2 (`config.platform.php` in `composer.json`, the lowest PHP in CI). Keep the pin: without it Dependabot proposes dev tools that need a newer PHP than CI runs. Raise it together with the CI matrix.
+
 > **Layout:** This plugin lives at `api/wordpress-plugin/appin-search/` as a subdirectory of the main API project (host checkout dir unchanged; the distributed / wp.org slug is `appinio-search`). It has its own `.git`, CI/CD, and GitHub repo (`app-in-io/appin-woocommerce`). The parent API repo ignores this directory via `.gitignore`.
 
 ## CRITICAL RULES
