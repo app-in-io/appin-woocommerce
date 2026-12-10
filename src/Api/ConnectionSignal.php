@@ -10,9 +10,10 @@ if (! defined('ABSPATH')) {
 
 /**
  * Announces to the Appinio API that the store just connected, whenever the merchant
- * saves (or first sets) their API key. This is what lets a dashboard-first account —
- * one created on the Appinio website and sitting on the Free plan — claim the founding
- * trial after wiring up the plugin.
+ * saves (or first sets) their API key. In the wordpress.org build this lets a
+ * dashboard-first account — one created on the Appinio website and sitting on the Free
+ * plan — claim the founding trial after wiring up the plugin. In the Woo Marketplace
+ * build it marks the account as a WooCommerce.com-billed account.
  *
  * Hooked on WordPress's own option-write actions, which fire *after* the value is
  * persisted, so a freshly constructed {@see Client} reads the new key. `update_option_*`
