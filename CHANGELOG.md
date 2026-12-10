@@ -6,11 +6,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
-Target: 1.3.0. Spec: `docs/superpowers/specs/2026-12-09-woo-plugin-self-serve-admin-design.md`
-in the API repo. Needs the API's `/v1/plugin/account`, `/v1/plugin/disconnect`,
-`/v1/plugin/llm` (with `default_models`), `/v1/plugin/checkout`, `/v1/plugin/portal`, the
-`activating` plan status and the `reconnect` flag of `/v1/register/request-otp` (same feature,
-API branch `feature/plugin-self-serve-admin`).
+## [1.3.0] - 2026-12-10
+
+Spec: `docs/superpowers/specs/2026-12-09-woo-plugin-self-serve-admin-design.md` in the API repo.
+Needs API v1.50.0 or later (`/v1/plugin/*` routes, the `activating` plan status and the
+`reconnect` flag of `/v1/register/request-otp`).
 
 ### Added
 
