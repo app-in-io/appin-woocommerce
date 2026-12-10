@@ -121,6 +121,11 @@ API branch `feature/plugin-self-serve-admin`).
   `admin-post.php` handlers and the Heartbeat status are gone.
 - `Edition::billing()` returns the billing upstream (`Billing\StripeBilling` or
   `Admin\WooBilling`); `WooBilling` returns data and renders no HTML.
+- **`Tested up to` bumped to WordPress 7.2.** WordPress 7.2 is out, and Plugin Check fails
+  `outdated_tested_upto_header` on 7.1. Plugin Check runs the plugin on 7.2 in CI. No code changes.
+- **Dev dependency:** `szepeviktor/phpstan-wordpress` 2.0.3 → 2.0.5 (#48).
+- **Dev dependency:** `phpstan/phpstan` 2.2.5 → 2.4.0 (#49).
+- **Dev dependency:** `php-stubs/woocommerce-stubs` 10.9.2 → 11.3.1 (#51).
 
 ### Removed
 
