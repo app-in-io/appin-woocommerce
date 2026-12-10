@@ -1,21 +1,41 @@
 version: 2
+
+# One grouped PR per ecosystem with minor + patch updates only (same setup as app-in-io/api).
+# Major upgrades are never offered: each one is a manual migration, done in its own PR.
+# Composer resolves dev tools for PHP 8.2 (`config.platform.php` in composer.json), so a minor
+# release that needs a newer PHP than CI runs is not offered either.
+
 updates:
   - package-ecosystem: composer
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     labels:
       - dependencies
       - php
+    groups:
+      composer-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     labels:
       - dependencies
       - ci
+    groups:
+      github-actions-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
