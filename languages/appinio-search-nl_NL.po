@@ -529,14 +529,8 @@ msgstr ""
 "versturen."
 
 #: admin/src/components/ConnectForm.js:304
-msgid ""
-"Paste the secret key of this store. It starts with \"sk_\". You find it in "
-"the Appinio dashboard under Sites > API Keys. The public key is filled in "
-"for you."
-msgstr ""
-"Plak de geheime sleutel van deze winkel. Die begint met ‘sk_’. U vindt hem "
-"in het Appinio-dashboard onder Sites > API Keys. De publieke sleutel wordt "
-"voor u ingevuld."
+msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
+msgstr "Plak de geheime sleutel die u van Appinio-support kreeg. Die begint met ‘sk_’. De publieke sleutel wordt voor u ingevuld."
 
 #: admin/src/components/ConnectForm.js:312
 #: admin/src/components/SubscriptionTab.js:396

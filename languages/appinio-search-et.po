@@ -505,13 +505,8 @@ msgid "To resend the code, start over and agree to the terms again."
 msgstr "Koodi uuesti saatmiseks alusta uuesti ja nõustu uuesti tingimustega."
 
 #: admin/src/components/ConnectForm.js:304
-msgid ""
-"Paste the secret key of this store. It starts with \"sk_\". You find it in "
-"the Appinio dashboard under Sites > API Keys. The public key is filled in "
-"for you."
-msgstr ""
-"Kleebi selle poe salajane võti. See algab „sk_“. Leiad selle Appinio "
-"töölaualt jaotisest Sites > API Keys. Avalik võti täidetakse sinu eest."
+msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
+msgstr "Kleebi salajane võti, mille Appinio tugi sulle andis. See algab „sk_“. Avalik võti täidetakse sinu eest."
 
 #: admin/src/components/ConnectForm.js:312
 #: admin/src/components/SubscriptionTab.js:396
