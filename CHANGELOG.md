@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-11
+
 ### Changed
 
 - **wordpress.org page matches 1.3.0.** `readme.txt`: the description, At a glance, Features,

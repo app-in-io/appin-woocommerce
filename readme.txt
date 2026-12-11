@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -201,6 +201,10 @@ This works on every page where the search widget loads (a Public Key is set).
 5. The Plan & account tab: your plan, this month's searches, and the AI provider and key settings.
 
 == Changelog ==
+
+= 1.3.1 =
+* Changed: the plugin page on wordpress.org now describes the 1.3.0 admin app, with new screenshots.
+* Changed: the "Enter the key" hint no longer points to the Appinio dashboard. Use this path for a secret key that Appinio support gave you.
 
 = 1.3.0 =
 * New: a new admin page under WooCommerce → Appinio Search. A short wizard connects the store, runs the first sync and sets up the search widget. After that, three tabs: Sync, Widget and Plan & account.
