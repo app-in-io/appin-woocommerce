@@ -6,6 +6,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **wordpress.org page matches 1.3.0.** `readme.txt`: the description, At a glance, Features,
+  Requirements, Installation and two FAQ answers now describe the admin app (setup wizard; Sync,
+  Widget and Plan & account tabs; usage notices; billing; own AI provider key) and the AI results
+  page. Registration happens in the plugin, so the text no longer sends merchants to app-in.io or
+  my.app-in.io to sign up or find keys. UI names follow the app ("Sync all products", "Enter the
+  key"). The unverifiable "bge-m3 embeddings" claim is removed.
+- **New screenshots** (`.wordpress-org/screenshot-1…5.png`, real captures): search window, setup
+  wizard, Sync tab, Widget tab, Plan & account tab. The old screenshots showed the settings page
+  that 1.3.0 replaced.
+
 ## [1.3.0] - 2026-12-10
 
 Spec: `docs/superpowers/specs/2026-12-09-woo-plugin-self-serve-admin-design.md` in the API repo.
