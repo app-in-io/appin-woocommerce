@@ -17,6 +17,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 - **New screenshots** (`.wordpress-org/screenshot-1…5.png`, real captures): search window, setup
   wizard, Sync tab, Widget tab, Plan & account tab. The old screenshots showed the settings page
   that 1.3.0 replaced.
+- **Connect form, "Enter the key"**: the hint no longer sends merchants to the Appinio
+  dashboard (Sites > API Keys). It now says to paste the secret key that Appinio support gave
+  them, which matches the link that opens this path. Registration and keys live in the plugin.
+  The template and the de, en_US, et, nl and uk translations are updated.
 
 ## [1.3.0] - 2026-12-10
 

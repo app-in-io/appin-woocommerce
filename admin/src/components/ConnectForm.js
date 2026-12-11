@@ -302,7 +302,7 @@ export default function ConnectForm( {
 				<div className="appinio-stack">
 					<p>
 						{ __(
-							'Paste the secret key of this store. It starts with "sk_". You find it in the Appinio dashboard under Sites > API Keys. The public key is filled in for you.',
+							'Paste the secret key that Appinio support gave you. It starts with "sk_". The public key is filled in for you.',
 							'appinio-search'
 						) }
 					</p>

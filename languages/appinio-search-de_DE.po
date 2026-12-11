@@ -538,14 +538,8 @@ msgstr ""
 "Bedingungen erneut zu."
 
 #: admin/src/components/ConnectForm.js:304
-msgid ""
-"Paste the secret key of this store. It starts with \"sk_\". You find it in "
-"the Appinio dashboard under Sites > API Keys. The public key is filled in "
-"for you."
-msgstr ""
-"Fügen Sie den geheimen Schlüssel dieses Shops ein. Er beginnt mit „sk_“. Sie "
-"finden ihn im Appinio-Dashboard unter Sites > API Keys. Der öffentliche "
-"Schlüssel wird für Sie ausgefüllt."
+msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
+msgstr "Fügen Sie den geheimen Schlüssel ein, den Ihnen der Appinio-Support gegeben hat. Er beginnt mit „sk_“. Der öffentliche Schlüssel wird für Sie ausgefüllt."
 
 #: admin/src/components/ConnectForm.js:312
 #: admin/src/components/SubscriptionTab.js:396
