@@ -16,35 +16,44 @@ Found a bug or have an idea? Tell us on [GitHub](https://github.com/app-in-io/ap
 
 Appinio Search connects your WooCommerce store to Appinio AI Search — semantic, typo-tolerant product search that understands what shoppers *mean*, not just the keywords they type. It also speaks 100+ languages out of the box, including true cross-language search: a query typed in one language finds products described in another.
 
-The plugin does two things:
+Everything happens inside WordPress. Install the plugin, enter your email and the code we send you, and the setup wizard does the rest: it creates your free Appinio account, sets up the keys, sends your products and turns on the AI search. You do not have to visit another website.
 
-1. **Keeps your catalog in sync** — every product create, update, stock change, trash, and restore is pushed to Appinio automatically, in real time. A one-click Bulk Sync indexes your entire catalog in background batches.
-2. **Adds AI search to your storefront** — drops the `<semantic-search>` widget onto your store, wired to your existing search box, so shoppers get instant, relevance-ranked results.
+The plugin does three things:
 
-The plugin is a thin integration layer: all AI, indexing, embedding, and ranking runs on the Appinio cloud service. You need an Appinio account and an API key to use it.
+1. **Keeps your catalog in sync.** Every product create, update, stock change, trash and restore goes to Appinio automatically. "Sync all products" sends the whole catalog in background batches and removes products that are no longer published.
+2. **Adds AI search to your storefront.** A click in your store's search field opens the AI search window. You can also add an AI search button, or keep your standard search and use only the button.
+3. **Shows your plan and usage in WP admin.** On the **Plan & account** tab you see your plan, this month's searches and your keys. You upgrade, manage payment or use your own AI provider key from there.
+
+The AI, indexing and ranking run on the Appinio cloud service. The plugin connects your store to it.
 
 = At a glance =
 
+* Set up in WordPress — sign up with your email and a one-time code. No dashboard, no copying keys.
 * 100+ languages, true cross-language search — no separate configuration per language.
-* Semantic + typo-tolerant — understands meaning and intent, not just exact keywords.
-* Real-time sync + one-click Bulk Sync — every change pushed automatically, whole catalog indexed in background batches.
-* 17+ product fields mapped — including variable/grouped products, brand, and attributes.
-* Managed cloud backend (bge-m3 embeddings), EU-hosted; BYOK (bring your own LLM key) supported.
+* Semantic and typo-tolerant — understands meaning and intent, not just exact keywords.
+* Real-time sync — every product change goes to the search automatically.
+* Plan, usage and billing in WP admin — plus your own AI provider key (OpenAI, Azure OpenAI, Anthropic, Google Gemini or Mistral) if you want one.
 
 = Features =
 
-* Sign up from the plugin — create your Appinio account with an email + one-time code, no dashboard round-trip; your API keys are set up automatically.
-* Multilingual & cross-language — 100+ languages out of the box; a query in one language finds products described in another.
-* Real-time product sync — create, update, stock change, trash, and restore are all pushed automatically.
-* Debounced & reliable — Action Scheduler coalesces WooCommerce's multiple saves into one API call, so a single edit never triggers duplicate indexing.
-* One-click Bulk Sync — index your whole catalog in background batches, with a live progress indicator.
-* Rich field mapping — title, description, price, sale/compare-at price, currency, image, stock, SKU, categories, tags, rating, review count, brand, and product attributes.
-* Variable & grouped products — the parent is indexed with min/max variation price and aggregated attributes; grouped products include their children.
-* AI search widget — the `<semantic-search>` element, loaded from the Appinio CDN and auto-wired to your store's search input.
-* Light / Dark / Auto appearance — pick a widget theme, or let Auto match your store's background.
-* AI search button — add an "AI search" button with a block or the `[appinio_search_button]` shortcode. Set its label (translatable with Polylang or WPML), colours and icon in the settings.
-* Category-aware — on category pages the widget scopes results to that category automatically.
-* Status guard — only published products are indexed; drafts and trashed products are removed from the index.
+* Setup wizard — connect the store, run the first sync and set up the search widget in three short steps.
+* Three tabs after the setup — **Sync**, **Widget** and **Plan & account**.
+* Status line — one sentence says whether the AI search works, with one button to fix it when it does not.
+* Multilingual and cross-language — 100+ languages out of the box; a query in one language finds products described in another.
+* Real-time product sync — create, update, stock change, trash and restore are all sent automatically.
+* Debounced and reliable — Action Scheduler merges WooCommerce's multiple saves into one API call, so one edit never sends a product twice.
+* Sync all products — sends your whole catalog in background batches with a live progress bar, and removes unpublished products from the search.
+* Rich field mapping — title, description, price, sale/compare-at price, currency, image, stock, SKU, categories, tags, rating, review count, brand and product attributes.
+* Variable and grouped products — the parent is indexed with min/max variation price and aggregated attributes; grouped products include their children.
+* AI search window — opens from your store's search field. The plugin finds the search field of most themes by itself.
+* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If Appinio does not answer, the page shows your standard results.
+* Keep your standard search — choose "Only the AI search button", and your search field works as before.
+* AI search button — add it with a block or the `[appinio_search_button]` shortcode. Set its label (translatable with Polylang or WPML), colours and icon on the **Widget** tab, with a live preview.
+* Light / Dark / Auto — pick a widget theme, or let Auto match your store's background.
+* Category-aware — on category pages the search window shows results from that category.
+* Usage notices — WordPress tells you at 80% and 100% of your monthly allowance.
+* Upgrade and billing — upgrade to Pro, change the card, download invoices or cancel from WP admin. Payment runs on Stripe.
+* Status guard — only published products are indexed; drafts and trashed products are removed from the search.
 * HPOS compatible — declares WooCommerce High-Performance Order Storage compatibility.
 
 = Requirements =
@@ -52,7 +61,7 @@ The plugin is a thin integration layer: all AI, indexing, embedding, and ranking
 * WordPress 6.3+
 * WooCommerce 8.0+
 * PHP 8.1+
-* An active Appinio account — [sign up at app-in.io](https://app-in.io).
+* An Appinio account. The setup wizard creates one for free; you only need an email address.
 
 == External services ==
 
@@ -60,7 +69,7 @@ This plugin relies on the Appinio cloud service to provide AI search. It is **no
 
 **What is sent and when:**
 
-1. When a product is created, updated, or its stock changes — and during Bulk Sync — the plugin sends that product's data (title, description, price, currency, image URL, stock status, SKU, categories, tags, rating, review count, brand, attributes, and the product's language when Polylang or WPML sets one) to the Appinio API (`https://api.app-in.io`), authenticated with your secret API key. Appinio indexes it for search. Each request to the Appinio API also carries your site language (the default language of Polylang or WPML when one is active, otherwise the WordPress Site Language setting; for example `nl`). Appinio uses it as your store's default search language.
+1. When a product is created, updated, or its stock changes — and during "Sync all products" — the plugin sends that product's data (title, description, price, currency, image URL, stock status, SKU, categories, tags, rating, review count, brand, attributes, and the product's language when Polylang or WPML sets one) to the Appinio API (`https://api.app-in.io`), authenticated with your secret API key. Appinio indexes it for search. Each request to the Appinio API also carries your site language (the default language of Polylang or WPML when one is active, otherwise the WordPress Site Language setting; for example `nl`). Appinio uses it as your store's default search language.
 2. When a product is trashed or unpublished, the plugin sends a delete request containing the product ID.
 3. On every storefront page load (once a Public Key is configured), the plugin loads the Appinio search widget JavaScript from `https://cdn.app-in.io/v1/search.js`. The visitor's browser fetches this file directly from Appinio's CDN, which receives standard HTTP request metadata (IP address, user agent, referrer).
 4. When a shopper searches, the widget sends the query text and your Public Key to the Appinio API, which returns ranked results.
@@ -84,9 +93,10 @@ Using this plugin means the search widget script runs in visitors' browsers and 
 1. Upload the plugin via **Plugins → Add New → Upload Plugin**, or install it from the WordPress.org plugin directory.
 2. Activate the plugin (WooCommerce must be active).
 3. Go to **WooCommerce → Appinio Search**. A short setup wizard opens.
-4. **Connect**: enter your email and store name, agree to the terms, then enter the 6-digit code we email you. A new store gets a free Appinio account, and both keys are set up for you. (Already have a key? Choose **I already have a secret key** and paste the secret key `sk_live_...` — [find it at my.app-in.io](https://my.app-in.io). The public key is filled in for you.)
+4. **Connect**: enter your email and store name, agree to the terms, then enter the 6-digit code we email you. A new store gets a free Appinio account, and both keys are set up for you. You do not have to visit another website.
+   Did Appinio support give you a secret key (`sk_live_...`)? Click **Enter the key** and paste it. The public key is filled in for you.
 5. **First sync**: the wizard sends your published products to Appinio and shows the progress. You can go on while it runs.
-6. **Search widget**: choose the widget theme and how the plugin finds your search field, then click **Finish**.
+6. **Search widget**: choose how visitors open the AI search and the widget theme, then click **Finish**.
 
 After the wizard, the settings screen has three tabs: **Sync**, **Widget** and **Plan & account**.
 
@@ -99,7 +109,7 @@ After the wizard, the settings screen has three tabs: **Sync**, **Widget** and *
 
 = Do I need an Appinio account? =
 
-Yes. The plugin is a WooCommerce integration for the Appinio cloud service. The setup wizard creates a free account for you with an email code. You can also manage the account at [my.app-in.io](https://my.app-in.io).
+Yes, but you create it inside the plugin. The setup wizard asks for your email, sends you a 6-digit code and creates a free account. You do not have to visit another website. Your plan, usage and keys are on the **Plan & account** tab.
 
 = Does it support multiple languages and cross-language search? =
 
@@ -111,7 +121,7 @@ Keyword plugins match the literal words a shopper types, so typos, synonyms, or 
 
 = Where do I find my API Key and Public Key? =
 
-On the **Plan & account** tab, under **Advanced → Account & keys**. The public key (`pk_live_...`) powers the search widget and is safe to show in the browser. The secret key (`sk_live_...`) sends your products; the plugin shows only its first characters. Both are also in the Appinio dashboard under **Sites → API Keys**.
+On the **Plan & account** tab, under **Advanced → Account & keys**. The public key (`pk_live_...`) powers the search widget and is safe to show in the browser. The secret key (`sk_live_...`) sends your products; the plugin shows only its first characters. The wizard sets up both keys, so you do not have to copy them.
 
 = Will it slow down my store? =
 
@@ -184,9 +194,11 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Screenshots ==
 
-1. The AI search widget on a WooCommerce storefront returning semantic results.
-2. WooCommerce → Appinio Search admin: connection settings, sync status, and Sync All / Delete All controls.
-3. WooCommerce → Appinio Search → Widget: how visitors open the AI search, which results they see, how to add the AI search button, and the look of the search window and the button.
+1. The AI search window on a WooCommerce store: "lightweight shelter for two people" finds the right tents, with photo, category and price.
+2. The setup wizard: enter your email and store name, then the code we send you. The plugin creates your account and keys.
+3. The Sync tab: the status line says the AI search works and finds all published products. "Sync all products" and automatic sync are below it.
+4. The Widget tab: how visitors open the AI search, which results they see, and a preview of the search window and the AI search button.
+5. The Plan & account tab: your plan, this month's searches, and the AI provider and key settings.
 
 == Changelog ==
 
