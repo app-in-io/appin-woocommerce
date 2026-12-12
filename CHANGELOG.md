@@ -6,6 +6,29 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-12
+
+### Added
+
+- **German formal translation** (`languages/appinio-search-de_DE_formal.po`, "Sie"). It is the
+  previous German text, which used "Sie". WordPress keeps formal German in its own locale,
+  `de_DE_formal`.
+
+### Changed
+
+- **Translations follow the glossary of each WordPress translation team.** The Dutch team
+  rejected 115 Dutch strings for glossary terms.
+  - nl: informal "je" everywhere (no "u"/"uw"). AI search is "AI-zoeken", the button
+    "Knop voor AI-zoeken". support → ondersteuning, pictogram → icoon, tabblad → tab,
+    opzeggen → annuleren, verplicht → vereist, versturen → verzenden. The 5 strings the team
+    edited on translate.wordpress.org are taken over.
+  - de: informal "du", as the German team requires for `de_DE`. Blockeditor. The default
+    button label is "KI-Suche".
+  - et: informal "sina" everywhere (half the file used "teie"). invalid → kehtetu,
+    click → klikkima.
+  - uk: AI → ШІ, акаунт → обліковий запис, шорткод → короткий код, клацання → натискання.
+- All five locales are imported to translate.wordpress.org (stable) as suggestions.
+
 ## [1.3.1] - 2026-12-11
 
 ### Changed

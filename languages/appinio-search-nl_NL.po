@@ -34,7 +34,7 @@ msgid ""
 "Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk "
 "sync."
 msgstr ""
-"Synchroniseer WooCommerce-producten met Appinio AI-zoeken. Realtime hooks + "
+"Synchroniseer WooCommerce-producten met Appinio AI Search. Realtime hooks + "
 "bulksynchronisatie."
 
 #. Author of the plugin
@@ -52,19 +52,19 @@ msgid ""
 "Appinio Search: your store has used its whole monthly allowance. Search can "
 "stop until the allowance resets. Upgrade the plan to keep it running."
 msgstr ""
-"Appinio Search: uw winkel heeft zijn volledige maandtegoed verbruikt. Zoeken "
-"kan stoppen tot het tegoed opnieuw begint. Upgrade het abonnement om het te "
-"laten doorwerken."
+"Appinio Search: je winkel heeft zijn volledige maandtegoed verbruikt. Zoeken "
+"kan stoppen tot het tegoed wordt gereset. Upgrade het abonnement zodat "
+"zoeken blijft werken."
 
 #: src/Admin/QuotaNotice.php:45
 msgid ""
 "Appinio Search: your store has used more than 80% of its monthly allowance."
 msgstr ""
-"Appinio Search: uw winkel heeft meer dan 80% van zijn maandtegoed verbruikt."
+"Appinio Search: je winkel heeft meer dan 80% van zijn maandtegoed verbruikt."
 
 #: src/Admin/QuotaNotice.php:52
 msgid "See your plan"
-msgstr "Uw abonnement bekijken"
+msgstr "Je abonnement bekijken"
 
 #: src/Admin/SettingsPage.php:58
 msgid "Settings"
@@ -82,7 +82,7 @@ msgstr ""
 
 #: src/Rest/BillingController.php:41
 msgid "Could not load your plan. Please try again in a moment."
-msgstr "Uw abonnement kon niet worden geladen. Probeer het zo opnieuw."
+msgstr "Je abonnement kon niet worden geladen. Probeer het zo opnieuw."
 
 #: src/Rest/BillingController.php:78
 msgid ""
@@ -97,22 +97,22 @@ msgid ""
 "Your Appinio account already pays through another billing method. Please "
 "contact Appinio support."
 msgstr ""
-"Uw Appinio-account betaalt al via een andere betaalwijze. Neem contact op "
-"met Appinio-support."
+"Je Appinio-account betaalt al via een andere betaalwijze. Neem contact op "
+"met de ondersteuning van Appinio."
 
 #: src/Rest/BillingController.php:80
 msgid ""
 "This store's address does not match your Appinio account. Please contact "
 "Appinio support."
 msgstr ""
-"Het adres van deze winkel komt niet overeen met uw Appinio-account. Neem "
-"contact op met Appinio-support."
+"Het adres van deze winkel komt niet overeen met je Appinio-account. Neem "
+"contact op met de ondersteuning van Appinio."
 
 #: src/Rest/BillingController.php:81
 msgid ""
 "Confirm your account email first: open the link in the email from Appinio."
 msgstr ""
-"Bevestig eerst het e-mailadres van uw account: open de link in de e-mail van "
+"Bevestig eerst het e-mailadres van je account: open de link in de e-mail van "
 "Appinio."
 
 #: src/Rest/BillingController.php:82
@@ -131,7 +131,7 @@ msgid ""
 "support."
 msgstr ""
 "Betalen is op dit moment niet beschikbaar voor deze winkel. Neem contact op "
-"met Appinio-support."
+"met de ondersteuning van Appinio."
 
 #: src/Rest/ConnectController.php:54
 msgid ""
@@ -148,7 +148,7 @@ msgstr "Voer een geldig e-mailadres in."
 #: src/Rest/ConnectController.php:84
 msgid "That email or store address looks invalid. Please check and try again."
 msgstr ""
-"Dat e-mailadres of winkeladres lijkt ongeldig. Controleer het en probeer het "
+"Dat e-mail- of winkeladres lijkt ongeldig. Controleer het en probeer het "
 "opnieuw."
 
 #: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
@@ -157,7 +157,7 @@ msgstr "Appinio kon niet worden bereikt. Probeer het zo opnieuw."
 
 #: src/Rest/ConnectController.php:96
 msgid "Your code has expired. Please start again."
-msgstr "Uw code is verlopen. Begin opnieuw."
+msgstr "Je code is verlopen. Begin opnieuw."
 
 #: src/Rest/ConnectController.php:102
 msgid "Enter the 6-digit code from the email."
@@ -166,15 +166,15 @@ msgstr "Voer de 6-cijferige code uit de e-mail in."
 #: src/Rest/ConnectController.php:122
 msgid "That code is invalid or expired. Check the email or request a new code."
 msgstr ""
-"Die code is ongeldig of verlopen. Controleer de e-mail of vraag een nieuwe "
-"code aan."
+"Die code is ongeldig of verlopen. Controleer de e-mail of doe een aanvraag "
+"voor een nieuwe code."
 
 #: src/Rest/ConnectController.php:123
 msgid ""
 "Your Appinio account already has a store. Each subscription covers one "
 "store. Write to support@app-in.io to add more."
 msgstr ""
-"Uw Appinio-account heeft al een winkel. Elk abonnement geldt voor één "
+"Je Appinio-account heeft al een winkel. Elk abonnement geldt voor één "
 "winkel. Schrijf naar support@app-in.io om er meer toe te voegen."
 
 #: src/Rest/ConnectController.php:126
@@ -197,7 +197,7 @@ msgstr "Plak de geheime sleutel: die begint met ‘sk_’."
 msgid ""
 "Appinio did not accept this key. Check that you copied the whole secret key."
 msgstr ""
-"Appinio heeft deze sleutel niet geaccepteerd. Controleer of u de hele "
+"Appinio heeft deze sleutel niet geaccepteerd. Controleer of je de hele "
 "geheime sleutel hebt gekopieerd."
 
 #: src/Rest/ConnectController.php:190
@@ -219,7 +219,7 @@ msgstr ""
 msgid ""
 "Your Appinio account or this store is paused. Write to support@app-in.io."
 msgstr ""
-"Uw Appinio-account of deze winkel is gepauzeerd. Schrijf naar support@app-"
+"Je Appinio-account of deze winkel is gepauzeerd. Schrijf naar support@app-"
 "in.io."
 
 #: src/Rest/RestController.php:81
@@ -232,7 +232,7 @@ msgstr ""
 msgid ""
 "Appinio refused the request. Please try again or write to support@app-in.io."
 msgstr ""
-"Appinio heeft het verzoek geweigerd. Probeer het opnieuw of schrijf naar "
+"Appinio heeft de aanvraag geweigerd. Probeer het opnieuw of schrijf naar "
 "support@app-in.io."
 
 #: src/Rest/SyncController.php:49
@@ -241,7 +241,7 @@ msgstr "Koppel eerst de winkel."
 
 #: src/Rest/SyncController.php:53
 msgid "A bulk operation is already running. Please wait for it to finish."
-msgstr "Er loopt al een bulkbewerking. Wacht tot die klaar is."
+msgstr "Een bulkbewerking wordt al uitgevoerd. Wacht tot deze klaar is."
 
 #: admin/src/App.js:60
 msgid "Could not load the settings."
@@ -257,8 +257,8 @@ msgid ""
 "Appinio account: you get new keys, and your index and plan stay."
 msgstr ""
 "De winkel is ontkoppeld. Gebruik het e-mailadres van het Appinio-account om "
-"hem opnieuw te koppelen: u krijgt nieuwe sleutels, en uw index en abonnement "
-"blijven behouden."
+"hem opnieuw te koppelen: je krijgt nieuwe sleutels, en je index en "
+"abonnement blijven behouden."
 
 #: admin/src/App.js:134
 msgid "Sync"
@@ -291,7 +291,7 @@ msgid ""
 "and asks for your billing address and VAT number."
 msgstr ""
 "%1$s: meer zoekopdrachten en AI-antwoorden, %2$s per maand. Stripe verwerkt "
-"de betaling en vraagt om uw factuuradres en btw-nummer."
+"de betaling en vraagt om je factuuradres en btw-nummer."
 
 #. translators: %s: plan name.
 #: admin/src/components/BillingSection.js:96
@@ -300,7 +300,7 @@ msgid ""
 "billing address and VAT number."
 msgstr ""
 "%s: meer zoekopdrachten en AI-antwoorden. Stripe verwerkt de betaling en "
-"vraagt om uw factuuradres en btw-nummer."
+"vraagt om je factuuradres en btw-nummer."
 
 #. translators: %s: plan name.
 #: admin/src/components/BillingSection.js:123
@@ -319,7 +319,7 @@ msgstr "Betaling en facturen beheren"
 #: admin/src/components/BillingSection.js:357
 #: admin/src/components/BillingSection.js:391
 msgid "Cancel subscription"
-msgstr "Abonnement opzeggen"
+msgstr "Abonnement annuleren"
 
 #. translators: %s: support email address.
 #: admin/src/components/BillingSection.js:174
@@ -328,35 +328,35 @@ msgid ""
 "cancelled plan stays active until the end of the paid month. To change the "
 "billing address or VAT number, write to %s."
 msgstr ""
-"Stripe opent in dit tabblad. Daar vindt u uw kaart, facturen en opzegging. "
-"Een opgezegd abonnement blijft actief tot het einde van de betaalde maand. "
+"Stripe opent in deze tab. Daar vind je je kaart, facturen en annulering. Een "
+"geannuleerd abonnement blijft actief tot het einde van de betaalde maand. "
 "Schrijf naar %s om het factuuradres of btw-nummer te wijzigen."
 
 #. translators: %s: support email address.
 #: admin/src/components/BillingSection.js:188
 msgid "Your plan is managed by Appinio support. Write to %s to change it."
 msgstr ""
-"Uw abonnement wordt beheerd door Appinio-support. Schrijf naar %s om het te "
-"wijzigen."
+"Je abonnement wordt beheerd door de ondersteuning van Appinio. Schrijf naar "
+"%s om het te wijzigen."
 
 #: admin/src/components/BillingSection.js:220
 msgid "Could not load your plan. Please reload the page in a moment."
-msgstr "Uw abonnement kon niet worden geladen. Laad de pagina zo opnieuw."
+msgstr "Je abonnement kon niet worden geladen. Laad de pagina zo opnieuw."
 
 #: admin/src/components/BillingSection.js:249
 msgid ""
 "Your subscription is canceled. Pro stays active until the end of the paid "
 "month."
 msgstr ""
-"Uw abonnement is opgezegd. Pro blijft actief tot het einde van de betaalde "
-"maand."
+"Je abonnement is geannuleerd. Pro blijft actief tot het einde van de "
+"betaalde maand."
 
 #: admin/src/components/BillingSection.js:271
 msgid ""
 "Payment pending: WooCommerce.com is confirming your purchase. Reload this "
 "page in a minute."
 msgstr ""
-"Betaling in behandeling: WooCommerce.com bevestigt uw aankoop. Laad deze "
+"Betaling in behandeling: WooCommerce.com bevestigt je aankoop. Laad deze "
 "pagina over een minuut opnieuw."
 
 #. translators: %s: date.
@@ -376,12 +376,12 @@ msgid ""
 "your payment method on WooCommerce.com."
 msgstr ""
 "WooCommerce.com kon de laatste betaling niet innen en probeert het opnieuw. "
-"Controleer uw betaalmethode op WooCommerce.com."
+"Controleer je betaalmethode op WooCommerce.com."
 
 #. translators: %s: date.
 #: admin/src/components/BillingSection.js:310
 msgid "Canceled. Pro stays active until %s."
-msgstr "Opgezegd. Pro blijft actief tot %s."
+msgstr "Geannuleerd. Pro blijft actief tot %s."
 
 #. translators: %s: monthly price in US dollars.
 #: admin/src/components/BillingSection.js:322
@@ -397,7 +397,7 @@ msgstr "Upgraden naar Pro"
 
 #: admin/src/components/BillingSection.js:363
 msgid "Cancel your Pro subscription?"
-msgstr "Uw Pro-abonnement opzeggen?"
+msgstr "Je Pro-abonnement annuleren?"
 
 #: admin/src/components/BillingSection.js:370
 msgid ""
@@ -420,9 +420,8 @@ msgid ""
 "Appinio adds an AI search to your store. Shoppers describe what they need in "
 "their own words, and the search finds the right products."
 msgstr ""
-"Appinio voegt een AI-zoekfunctie toe aan je winkel. Klanten beschrijven in "
-"hun eigen woorden wat ze nodig hebben, en de zoekfunctie vindt de juiste "
-"producten."
+"Appinio voegt AI-zoeken toe aan je winkel. Klanten beschrijven in hun eigen "
+"woorden wat ze nodig hebben, en AI-zoeken vindt de juiste producten."
 
 #: admin/src/components/ConnectForm.js:133
 msgid ""
@@ -469,7 +468,7 @@ msgstr ""
 
 #: admin/src/components/ConnectForm.js:189
 msgid "Send code"
-msgstr "Code versturen"
+msgstr "Code verzenden"
 
 #: admin/src/components/ConnectForm.js:198
 #: admin/src/components/SubscriptionTab.js:510
@@ -483,7 +482,7 @@ msgstr "Ga hierboven akkoord met de voorwaarden om de code te versturen."
 
 #: admin/src/components/ConnectForm.js:212
 msgid "Did Appinio support give you a secret key?"
-msgstr "Heeft Appinio-support je een geheime sleutel gegeven?"
+msgstr "Heeft de ondersteuning van Appinio je een geheime sleutel gegeven?"
 
 #: admin/src/components/ConnectForm.js:221
 msgid "Enter the key"
@@ -496,10 +495,11 @@ msgid ""
 "the address it was registered with gets a code. No code after a few minutes? "
 "Check the spam folder, use the address you registered with, or write to %2$s."
 msgstr ""
-"We hebben een 6-cijferige code naar %1$s gestuurd. Was deze winkel al eerder "
-"geregistreerd, dan krijgt alleen het adres waarmee hij is geregistreerd een "
-"code. Na een paar minuten nog geen code? Controleer de spammap, gebruik het "
-"adres waarmee u zich hebt geregistreerd, of schrijf naar %2$s."
+"We hebben een 6-cijferige code naar %1$s verzonden. Was deze winkel al "
+"eerder geregistreerd, dan krijgt alleen het adres waarmee hij is "
+"geregistreerd een code. Na een paar minuten nog geen code? Controleer de "
+"spammap, gebruik het adres waarmee je je hebt geregistreerd, of schrijf naar "
+"%2$s."
 
 #: admin/src/components/ConnectForm.js:244
 msgid "Verification code"
@@ -516,7 +516,7 @@ msgstr "Code opnieuw versturen (%d s)"
 
 #: admin/src/components/ConnectForm.js:276
 msgid "Resend code"
-msgstr "Code opnieuw versturen"
+msgstr "Code opnieuw verzenden"
 
 #: admin/src/components/ConnectForm.js:284
 msgid "Change email / start over"
@@ -529,8 +529,12 @@ msgstr ""
 "versturen."
 
 #: admin/src/components/ConnectForm.js:304
-msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
-msgstr "Plak de geheime sleutel die u van Appinio-support kreeg. Die begint met ‘sk_’. De publieke sleutel wordt voor u ingevuld."
+msgid ""
+"Paste the secret key that Appinio support gave you. It starts with \"sk_\". "
+"The public key is filled in for you."
+msgstr ""
+"Plak de geheime sleutel die je van de ondersteuning van Appinio hebt "
+"gekregen. Die begint met ‘sk_’. De publieke sleutel wordt voor je ingevuld."
 
 #: admin/src/components/ConnectForm.js:312
 #: admin/src/components/SubscriptionTab.js:396
@@ -560,10 +564,10 @@ msgid ""
 "API key. Then your provider bills the AI costs, and the AI token limit no "
 "longer applies."
 msgstr ""
-"De AI-zoekfunctie gebruikt Appinio AI, die in je abonnement zit. De meeste "
-"winkels houden dat zo. Om je eigen AI-account te gebruiken, kies je de "
-"aanbieder en vul je de API-sleutel in. Dan rekent je aanbieder de AI-kosten "
-"af en geldt de limiet voor AI-tokens niet meer."
+"AI-zoeken gebruikt Appinio AI, dat in je abonnement zit. De meeste winkels "
+"houden dat zo. Om je eigen AI-account te gebruiken, kies je de aanbieder en "
+"vul je de API-sleutel in. Dan rekent je aanbieder de AI-kosten af en geldt "
+"de beperking voor AI-tokens niet meer."
 
 #: admin/src/components/LlmSection.js:133
 msgid "AI provider saved."
@@ -580,7 +584,7 @@ msgstr "Appinio AI (inbegrepen in het abonnement)"
 
 #: admin/src/components/LlmSection.js:167
 msgid "API key (required)"
-msgstr "API-sleutel (verplicht)"
+msgstr "API-sleutel (vereist)"
 
 #: admin/src/components/LlmSection.js:168
 msgid "API key"
@@ -600,7 +604,7 @@ msgid ""
 "Appinio checks the key with your provider before it saves it. The key is "
 "stored encrypted and is never shown again."
 msgstr ""
-"Appinio controleert de sleutel bij uw provider voordat het die opslaat. De "
+"Appinio controleert de sleutel bij je provider voordat het die opslaat. De "
 "sleutel wordt versleuteld opgeslagen en nooit meer getoond."
 
 #: admin/src/components/LlmSection.js:194
@@ -622,7 +626,7 @@ msgstr "Laat leeg voor het standaardmodel van de provider."
 
 #: admin/src/components/LlmSection.js:221
 msgid "Endpoint (required)"
-msgstr "Endpoint (verplicht)"
+msgstr "Endpoint (vereist)"
 
 #: admin/src/components/LlmSection.js:225
 msgid "Endpoint"
@@ -638,7 +642,7 @@ msgstr ""
 
 #: admin/src/components/LlmSection.js:240
 msgid "The https address of your Azure OpenAI resource."
-msgstr "Het https-adres van uw Azure OpenAI-resource."
+msgstr "Het https-adres van je Azure OpenAI-resource."
 
 #: admin/src/components/LlmSection.js:249
 msgid "API version"
@@ -661,12 +665,12 @@ msgstr "Alle producten synchroniseren"
 msgid ""
 "The AI search has %1$s products, but your store has %2$s published products."
 msgstr ""
-"De AI-zoekfunctie bevat %1$s producten, maar je winkel heeft %2$s "
-"gepubliceerde producten."
+"AI-zoeken bevat %1$s producten, maar je winkel heeft %2$s gepubliceerde "
+"producten."
 
 #: admin/src/components/StatusLine.js:42
 msgid "Write to support"
-msgstr "Schrijf naar support"
+msgstr "Schrijf naar de ondersteuning"
 
 #: admin/src/components/StatusLine.js:50
 msgid ""
@@ -703,15 +707,16 @@ msgstr ""
 "De laatste volledige synchronisatie heeft elk product verwijderd dat niet "
 "gepubliceerd is. De andere oude producten zijn uit je winkel verwijderd "
 "terwijl de plugin of de instelling \"Producten automatisch synchroniseren\" "
-"uit stond, dus de plugin kan ze niet meer vinden. Appinio-support kan ze "
-"verwijderen."
+"uit stond, dus de plugin kan ze niet meer vinden. De ondersteuning van "
+"Appinio kan ze verwijderen."
 
 #. translators: %s: number of published products.
 #: admin/src/components/StatusLine.js:100
 msgid ""
 "The AI search works. Shoppers can find all %s of your published products."
 msgstr ""
-"De AI-zoekfunctie werkt. Klanten vinden alle %s gepubliceerde producten."
+"AI-zoeken werkt. Klanten vinden alle %s gepubliceerde producten van je "
+"winkel."
 
 #: admin/src/components/StatusLine.js:109
 msgid "Open your store"
@@ -723,21 +728,21 @@ msgid ""
 "added, products that are not published are removed. This takes a few "
 "minutes. You can leave this page."
 msgstr ""
-"Je producten worden gesynchroniseerd met de AI-zoekfunctie: gepubliceerde "
-"producten worden toegevoegd, producten die niet gepubliceerd zijn worden "
-"verwijderd. Dit duurt een paar minuten. Je kunt deze pagina verlaten."
+"Je producten worden gesynchroniseerd met AI-zoeken: gepubliceerde producten "
+"worden toegevoegd, producten die niet gepubliceerd zijn worden verwijderd. "
+"Dit duurt een paar minuten. Je kunt deze pagina verlaten."
 
 #: admin/src/components/StatusLine.js:125
 msgid "Your products are being removed from the AI search."
-msgstr "Je producten worden uit de AI-zoekfunctie verwijderd."
+msgstr "Je producten worden uit AI-zoeken verwijderd."
 
 #: admin/src/components/StatusLine.js:133
 msgid ""
 "Appinio did not answer, so this page cannot show if the AI search works. Try "
 "again in a few minutes."
 msgstr ""
-"Appinio gaf geen antwoord, dus deze pagina kan niet laten zien of de AI-"
-"zoekfunctie werkt. Probeer het over een paar minuten opnieuw."
+"Appinio gaf geen antwoord, dus deze pagina kan niet laten zien of AI-zoeken "
+"werkt. Probeer het over een paar minuten opnieuw."
 
 #: admin/src/components/StatusLine.js:139
 msgid "Check again"
@@ -748,8 +753,8 @@ msgid ""
 "The last update of the AI search did not finish. Some products can be "
 "missing in the search."
 msgstr ""
-"De laatste update van de AI-zoekfunctie is niet afgerond. Sommige producten "
-"kunnen ontbreken in de zoekresultaten."
+"De laatste update van AI-zoeken is niet afgerond. Sommige producten kunnen "
+"ontbreken in de zoekresultaten."
 
 #. translators: 1: products in the search, 2: published products.
 #: admin/src/components/StatusLine.js:156
@@ -758,15 +763,15 @@ msgid ""
 "are not in the AI search yet."
 msgstr ""
 "Klanten vinden %1$s van je %2$s gepubliceerde producten. De andere producten "
-"staan nog niet in de AI-zoekfunctie."
+"staan nog niet in AI-zoeken."
 
 #: admin/src/components/StatusLine.js:168
 msgid ""
 "Your store has no published products yet. Products come into the AI search "
 "when you publish them."
 msgstr ""
-"Je winkel heeft nog geen gepubliceerde producten. Producten komen in de AI-"
-"zoekfunctie zodra je ze publiceert."
+"Je winkel heeft nog geen gepubliceerde producten. Producten komen in AI-"
+"zoeken zodra je ze publiceert."
 
 #: admin/src/components/SubscriptionTab.js:45
 msgid "Trial"
@@ -786,11 +791,11 @@ msgstr "Wordt geactiveerd"
 
 #: admin/src/components/SubscriptionTab.js:53
 msgid "Canceled, active until the end of the period"
-msgstr "Opgezegd, actief tot het einde van de periode"
+msgstr "Geannuleerd, actief tot het einde van de periode"
 
 #: admin/src/components/SubscriptionTab.js:93
 msgid "Could not load your account. Please reload the page in a moment."
-msgstr "Uw account kon niet worden geladen. Laad de pagina zo opnieuw."
+msgstr "Je account kon niet worden geladen. Laad de pagina zo opnieuw."
 
 #: admin/src/components/SubscriptionTab.js:150
 msgid "Could not disconnect the store. Please try again."
@@ -798,7 +803,7 @@ msgstr "De winkel kon niet worden ontkoppeld. Probeer het opnieuw."
 
 #: admin/src/components/SubscriptionTab.js:195
 msgid "Your plan"
-msgstr "Uw abonnement"
+msgstr "Je abonnement"
 
 #: admin/src/components/SubscriptionTab.js:216
 msgid "Checkout was cancelled. Nothing was charged."
@@ -838,8 +843,8 @@ msgstr ""
 #: admin/src/components/SubscriptionTab.js:277
 msgid "The last payment failed. Update your payment method to keep the plan."
 msgstr ""
-"De laatste betaling is mislukt. Werk uw betaalmethode bij om het abonnement "
-"te behouden."
+"De laatste betaling is mislukt. Update je betaalmethode om het abonnement te "
+"behouden."
 
 #: admin/src/components/SubscriptionTab.js:303
 msgid "Usage this period"
@@ -867,8 +872,8 @@ msgid ""
 "The plugin already uses these keys. You do not need to copy or enter them "
 "anywhere."
 msgstr ""
-"De plugin gebruikt deze sleutels al. U hoeft ze nergens te kopiëren of in te "
-"voeren."
+"De plugin gebruikt deze sleutels al. Je hoeft ze nergens te kopiëren of in "
+"te voeren."
 
 #: admin/src/components/SubscriptionTab.js:358
 msgid "Account email"
@@ -880,7 +885,7 @@ msgstr "Winkeldomein"
 
 #: admin/src/components/SubscriptionTab.js:376
 msgid "Connected since"
-msgstr "Gekoppeld sinds"
+msgstr "Verbonden sinds"
 
 #: admin/src/components/SubscriptionTab.js:388
 msgid "Public key"
@@ -906,7 +911,7 @@ msgstr "Winkel ontkoppelen"
 #: admin/src/components/SubscriptionTab.js:455
 msgid "Stops sync and search on this store. Your index and plan stay."
 msgstr ""
-"Stopt synchronisatie en zoeken in deze winkel. Uw index en abonnement "
+"Stopt synchronisatie en zoeken in deze winkel. Je index en abonnement "
 "blijven."
 
 #. translators: %s: support email address.
@@ -925,7 +930,7 @@ msgid ""
 "use the email address of the account."
 msgstr ""
 "Appinio trekt de sleutels van deze winkel in. Producten worden niet meer "
-"gesynchroniseerd en de zoekwidget werkt niet meer. Uw index, abonnement en "
+"gesynchroniseerd en de zoekwidget werkt niet meer. Je index, abonnement en "
 "instellingen blijven behouden. Gebruik het e-mailadres van het account om "
 "opnieuw te koppelen."
 
@@ -947,7 +952,7 @@ msgstr "Verzonden door de plugin"
 
 #: admin/src/components/SyncPanel.js:123
 msgid "In the AI search"
-msgstr "In de AI-zoekfunctie"
+msgstr "In AI-zoeken"
 
 #. translators: %s: number of products the search still takes in.
 #: admin/src/components/SyncPanel.js:132
@@ -967,13 +972,13 @@ msgid ""
 "The plugin sends your published products to Appinio, so shoppers can find "
 "them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
-"De plugin stuurt je gepubliceerde producten naar Appinio, zodat klanten ze "
-"vinden met de AI-zoekfunctie. Concepten, privé- en verwijderde producten "
-"worden nooit verzonden."
+"De plugin verzendt je gepubliceerde producten naar Appinio, zodat klanten ze "
+"vinden met AI-zoeken. Concepten, privéproducten en producten in de "
+"prullenbak worden nooit verzonden."
 
 #: admin/src/components/SyncPanel.js:176
 msgid "Removing products from the AI search…"
-msgstr "Producten worden uit de AI-zoekfunctie verwijderd…"
+msgstr "Producten worden uit AI-zoeken verwijderd…"
 
 #. translators: 1: products sent, 2: published products.
 #: admin/src/components/SyncPanel.js:182
@@ -981,14 +986,14 @@ msgid ""
 "Sending products: %1$s of %2$s. Then the sync removes products that are not "
 "published."
 msgstr ""
-"Producten versturen: %1$s van %2$s. Daarna verwijdert de synchronisatie "
+"Producten verzenden: %1$s van %2$s. Daarna verwijdert de synchronisatie "
 "producten die niet gepubliceerd zijn."
 
 #. translators: %s: number of products.
 #: admin/src/components/SyncPanel.js:197
 msgid "%s products could not be removed from the AI search in the last run."
 msgstr ""
-"%s producten konden bij de laatste run niet uit de AI-zoekfunctie worden "
+"%s producten konden bij de laatste uitvoering niet uit AI-zoeken worden "
 "verwijderd."
 
 #: admin/src/components/SyncPanel.js:216
@@ -1009,9 +1014,9 @@ msgid ""
 "it. Turn it off only while you run a large import, then run \"Sync all "
 "products\"."
 msgstr ""
-"Als dit aan staat, wordt een product enkele seconden na het aanmaken, "
-"wijzigen of verwijderen verstuurd. Zet het alleen uit tijdens een grote "
-"import en voer daarna ‘Alle producten synchroniseren’ uit."
+"Als dit aan staat, wordt een product enkele seconden nadat je het aanmaakt, "
+"wijzigt of verwijdert verzonden. Zet het alleen uit terwijl je een grote "
+"import uitvoert, en voer daarna ‘Alle producten synchroniseren’ uit."
 
 #: admin/src/components/SyncPanel.js:237
 msgid "Details"
@@ -1026,20 +1031,20 @@ msgid ""
 "Removes your products from the AI search, for example before you remove the "
 "plugin. Your store does not change."
 msgstr ""
-"Verwijdert je producten uit de AI-zoekfunctie, bijvoorbeeld voordat je de "
-"plugin verwijdert. Je winkel verandert niet."
+"Verwijdert je producten uit AI-zoeken, bijvoorbeeld voordat je de plugin "
+"verwijdert. Je winkel verandert niet."
 
 #: admin/src/components/SyncPanel.js:266
 msgid "Remove all products from the AI search?"
-msgstr "Alle producten uit de AI-zoekfunctie verwijderen?"
+msgstr "Alle producten uit AI-zoeken verwijderen?"
 
 #: admin/src/components/SyncPanel.js:273
 msgid ""
 "The AI search finds no products until you sync again. Your store and its "
 "products do not change."
 msgstr ""
-"De AI-zoekfunctie vindt geen producten tot u opnieuw synchroniseert. Uw "
-"winkel en de producten veranderen niet."
+"AI-zoeken vindt geen producten tot je opnieuw synchroniseert. Je winkel en "
+"de producten veranderen niet."
 
 #. translators: 1: amount used, 2: explanation, e.g. "unlimited (your own key)".
 #: admin/src/components/UsageBars.js:29
@@ -1064,8 +1069,9 @@ msgid ""
 "Each search a visitor runs counts as one. If you also use the Appinio chat, "
 "each chat message counts too. Syncing products does not count."
 msgstr ""
-"Elke zoekopdracht van een bezoeker telt als één. Gebruik je ook de Appinio-"
-"chat, dan telt elk chatbericht ook. Producten synchroniseren telt niet."
+"Elke zoekopdracht die een bezoeker uitvoert, telt als één. Gebruik je ook de "
+"Appinio-chat, dan telt elk chatbericht ook. Producten synchroniseren telt "
+"niet."
 
 #: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
 msgid "AI tokens"
@@ -1073,7 +1079,7 @@ msgstr "AI-tokens"
 
 #: admin/src/components/UsageBars.js:88
 msgid "unlimited (your own key)"
-msgstr "onbeperkt (eigen sleutel)"
+msgstr "onbeperkt (je eigen sleutel)"
 
 #: admin/src/components/UsageBars.js:93
 msgid ""
@@ -1081,8 +1087,8 @@ msgid ""
 "in chat. With your own AI key there is no token limit."
 msgstr ""
 "De hoeveelheid tekst die de AI leest en schrijft om zoekopdrachten te "
-"begrijpen en in de chat te antwoorden. Met uw eigen AI-sleutel is er geen "
-"tokenlimiet."
+"begrijpen en in de chat te antwoorden. Met je eigen AI-sleutel is er geen "
+"beperking voor tokens."
 
 #. translators: %s: date.
 #: admin/src/components/UsageBars.js:103
@@ -1099,17 +1105,18 @@ msgstr "Kopiëren"
 
 #: admin/src/components/WidgetPanel.js:97
 msgid "A click in the search field opens the AI search."
-msgstr "Een klik in het zoekveld opent de AI-zoekfunctie."
+msgstr "Een klik in het zoekveld opent AI-zoeken."
 
 #: admin/src/components/WidgetPanel.js:101
 msgid ""
 "The search field keeps your standard search. It does not open the AI search."
 msgstr ""
-"Het zoekveld houdt je standaardzoekfunctie. Het opent de AI-zoekfunctie niet."
+"Het zoekveld van je winkel blijft zoeken zoals voorheen. Het opent AI-zoeken "
+"niet."
 
 #: admin/src/components/WidgetPanel.js:105
 msgid "The AI search button opens the AI search wherever you add it."
-msgstr "De AI-zoekknop opent de AI-zoekfunctie overal waar je hem toevoegt."
+msgstr "De knop voor AI-zoeken opent AI-zoeken overal waar je hem toevoegt."
 
 #: admin/src/components/WidgetPanel.js:109
 msgid "A search from the search field (Enter) shows AI results."
@@ -1138,11 +1145,11 @@ msgstr ""
 #: admin/src/components/WidgetPanel.js:154
 #: admin/src/components/WidgetPanel.js:828
 msgid "Button icon"
-msgstr "Knoppictogram"
+msgstr "Knopicoon"
 
 #: admin/src/components/WidgetPanel.js:155
 msgid "Use this icon"
-msgstr "Dit pictogram gebruiken"
+msgstr "Dit icoon gebruiken"
 
 #: admin/src/components/WidgetPanel.js:199
 msgid "warm winter jacket"
@@ -1159,11 +1166,11 @@ msgstr "Zoekvenster"
 
 #: admin/src/components/WidgetPanel.js:270
 msgid "Opens only from the AI search button."
-msgstr "Opent alleen vanuit de AI-zoekknop."
+msgstr "Opent alleen via de knop voor AI-zoeken."
 
 #: admin/src/components/WidgetPanel.js:274
 msgid "Opens from the search field and from the AI search button."
-msgstr "Opent vanuit het zoekveld en vanuit de AI-zoekknop."
+msgstr "Opent via het zoekveld en via de knop voor AI-zoeken."
 
 #: admin/src/components/WidgetPanel.js:279
 msgid "Light on a light store, dark on a dark store."
@@ -1172,15 +1179,15 @@ msgstr "Licht in een lichte winkel, donker in een donkere winkel."
 #: admin/src/components/WidgetPanel.js:288
 #: admin/src/components/WidgetPanel.js:741
 msgid "AI search button"
-msgstr "AI-zoekknop"
+msgstr "Knop voor AI-zoeken"
 
 #: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
 msgid "Icon and text"
-msgstr "Pictogram en tekst"
+msgstr "Icoon en tekst"
 
 #: admin/src/components/WidgetPanel.js:300 blocks/search-button/index.js:94
 msgid "Icon only"
-msgstr "Alleen pictogram"
+msgstr "Alleen icoon"
 
 #: admin/src/components/WidgetPanel.js:305
 msgid "Shows only where you add it. A click opens the same search window."
@@ -1201,15 +1208,15 @@ msgstr "Standaardresultaten"
 
 #: admin/src/components/WidgetPanel.js:412
 msgid "How visitors open the AI search"
-msgstr "Zo openen bezoekers de AI-zoekfunctie"
+msgstr "Zo openen bezoekers AI-zoeken"
 
 #: admin/src/components/WidgetPanel.js:416
 msgid "Choose how visitors open the AI search window"
-msgstr "Kies hoe bezoekers het AI-zoekvenster openen"
+msgstr "Kies hoe bezoekers het venster van AI-zoeken openen"
 
 #: admin/src/components/WidgetPanel.js:425
 msgid "Search field and AI search button"
-msgstr "Zoekveld en AI-zoekknop"
+msgstr "Zoekveld en knop voor AI-zoeken"
 
 #: admin/src/components/WidgetPanel.js:429
 msgid ""
@@ -1217,48 +1224,48 @@ msgid ""
 "finds the search field of most themes by itself. The AI search button also "
 "opens it, wherever you add it."
 msgstr ""
-"Een klik in het zoekveld van je winkel opent de AI-zoekfunctie. De plugin "
-"vindt het zoekveld van de meeste thema's zelf. Ook de AI-zoekknop opent hem, "
+"Een klik in het zoekveld van je winkel opent AI-zoeken. De plugin vindt het "
+"zoekveld van de meeste thema's zelf. Ook de knop voor AI-zoeken opent het, "
 "overal waar je hem toevoegt."
 
 #: admin/src/components/WidgetPanel.js:436
 msgid "Only the AI search button"
-msgstr "Alleen de AI-zoekknop"
+msgstr "Alleen de knop voor AI-zoeken"
 
 #: admin/src/components/WidgetPanel.js:440
 msgid ""
 "The search field of your store keeps your standard search, as before. "
 "Visitors open the AI search with the AI search button."
 msgstr ""
-"Het zoekveld van je winkel houdt je standaardzoekfunctie, zoals voorheen. "
-"Bezoekers openen de AI-zoekfunctie met de AI-zoekknop."
+"Het zoekveld van je winkel blijft zoeken zoals voorheen. Bezoekers openen AI-"
+"zoeken met de knop voor AI-zoeken."
 
 #: admin/src/components/WidgetPanel.js:453
 msgid ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
 msgstr ""
-"Voeg de AI-zoekknop later toe op het tabblad Widget. Zonder knop kunnen "
-"bezoekers de AI-zoekfunctie niet openen."
+"Je kunt de knop voor AI-zoeken later toevoegen op de tab Widget. Zonder knop "
+"kunnen bezoekers AI-zoeken niet openen."
 
 #: admin/src/components/WidgetPanel.js:458
 msgid ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
 msgstr ""
-"Voeg de AI-zoekknop toe aan je pagina's. Zonder knop kunnen bezoekers de AI-"
-"zoekfunctie niet openen. <a>Zo voeg je de knop toe</a>"
+"Je moet de knop voor AI-zoeken aan je pagina's toevoegen. Zonder knop kunnen "
+"bezoekers AI-zoeken niet openen. <a>Hoe je de knop kunt toevoegen</a>"
 
 #: admin/src/components/WidgetPanel.js:468
 msgid ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 msgstr ""
-"Later kun je op het tabblad Widget ook een AI-zoekknop aan je pagina's "
+"Later kun je op de tab Widget ook een knop voor AI-zoeken aan je pagina's "
 "toevoegen."
 
 #: admin/src/components/WidgetPanel.js:480
 msgid "The AI search does not open?"
-msgstr "Opent de AI-zoekfunctie niet?"
+msgstr "Opent AI-zoeken niet?"
 
 #: admin/src/components/WidgetPanel.js:486
 msgid ""
@@ -1272,13 +1279,14 @@ msgstr ""
 msgid ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 msgstr ""
-"Het eenvoudigst: voeg de AI-zoekknop toe. Dat kun je later doen op het "
-"tabblad Widget."
+"Het eenvoudigst: de knop voor AI-zoeken toevoegen. Dat kun je later doen op "
+"de tab Widget."
 
 #: admin/src/components/WidgetPanel.js:499
 msgid "The easiest: add the AI search button. <a>How to add the button</a>"
 msgstr ""
-"Het eenvoudigst: voeg de AI-zoekknop toe. <a>Zo voeg je de knop toe</a>"
+"Het eenvoudigst: de knop voor AI-zoeken toevoegen. <a>Hoe je de knop kunt "
+"toevoegen</a>"
 
 #: admin/src/components/WidgetPanel.js:507
 msgid ""
@@ -1319,9 +1327,9 @@ msgid ""
 "Standard results: the page your store shows without this plugin."
 msgstr ""
 "Kies welke resultaten bezoekers op de zoekresultatenpagina zien. AI-"
-"resultaten: producten uit de AI-zoekfunctie, en pagina's en berichten uit je "
-"standaardzoekfunctie. Standaardresultaten: de pagina die je winkel zonder "
-"deze plugin toont."
+"resultaten: producten uit AI-zoeken, en pagina's en berichten uit het "
+"standaard zoeken van je winkel. Standaardresultaten: de pagina die je winkel "
+"zonder deze plugin toont."
 
 #: admin/src/components/WidgetPanel.js:576
 msgid "After a search from the search field (Enter)"
@@ -1333,43 +1341,43 @@ msgid ""
 "keep your standard search."
 msgstr ""
 "Kies standaardresultaten als een andere plugin deze pagina maakt, of als je "
-"je standaardzoekfunctie houdt."
+"het standaard zoeken van je winkel houdt."
 
 #: admin/src/components/WidgetPanel.js:598
 msgid "After \"Show all results\" in the AI search window"
-msgstr "Na \"Alle resultaten tonen\" in het AI-zoekvenster"
+msgstr "Na ‘Alle resultaten tonen’ in het venster van AI-zoeken"
 
 #: admin/src/components/WidgetPanel.js:602
 msgid "AI results show the same products as the AI search window."
-msgstr "AI-resultaten tonen dezelfde producten als het AI-zoekvenster."
+msgstr "AI-resultaten tonen dezelfde producten als het venster van AI-zoeken."
 
 #: admin/src/components/WidgetPanel.js:625
 msgid "Add the AI search button"
-msgstr "AI-zoekknop toevoegen"
+msgstr "Knop voor AI-zoeken toevoegen"
 
 #: admin/src/components/WidgetPanel.js:628
 msgid ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
 msgstr ""
-"Een knop die de AI-zoekfunctie opent. Hij verschijnt alleen waar je hem "
-"toevoegt. Voeg hem op een van deze manieren toe:"
+"Een knop die AI-zoeken opent. Hij verschijnt alleen waar je hem toevoegt. Je "
+"kunt hem op een van deze manieren toevoegen:"
 
 #: admin/src/components/WidgetPanel.js:635
 msgid ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
 msgstr ""
-"Pagina's en berichten in de blokeditor: klik op +, zoek naar \"AI-zoekknop\" "
-"en voeg het blok toe."
+"Pagina's en berichten in de blok-editor: klik op +, zoek naar ‘Knop voor AI-"
+"zoeken’ en kies het blok om het toe te voegen."
 
 #: admin/src/components/WidgetPanel.js:641
 msgid ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
 msgstr ""
-"De header van een blokthema: ga naar Weergave → Editor, open de header en "
-"voeg het blok \"AI-zoekknop\" toe."
+"De header van een blokthema: ga naar Weergave → Editor en open de header om "
+"het blok ‘Knop voor AI-zoeken’ toe te voegen."
 
 #: admin/src/components/WidgetPanel.js:647
 msgid ""
@@ -1385,15 +1393,15 @@ msgstr "Knopstijlen en shortcode-opties"
 
 #: admin/src/components/WidgetPanel.js:663
 msgid "Icon and text: the icon and the label. This is the default."
-msgstr "Pictogram en tekst: het pictogram en de tekst. Dit is de standaard."
+msgstr "Icoon en tekst: het icoon en de tekst. Dit is de standaard."
 
 #: admin/src/components/WidgetPanel.js:669
 msgid ""
 "Icon only: a small button with the icon. Visitors see the label when they "
 "point at the button, and screen readers read it."
 msgstr ""
-"Alleen pictogram: een kleine knop met het pictogram. Bezoekers zien de tekst "
-"als ze naar de knop wijzen, en schermlezers lezen hem voor."
+"Alleen icoon: een kleine knop met het icoon. Bezoekers zien de tekst als ze "
+"naar de knop wijzen, en schermlezers lezen hem voor."
 
 #: admin/src/components/WidgetPanel.js:676
 msgid ""
@@ -1401,15 +1409,15 @@ msgid ""
 "shortcode, add variant=\"icon\":"
 msgstr ""
 "Kies de stijl van elke knop in de blokinstellingen (Stijl). Bij de shortcode "
-"voeg je variant=\"icon\" toe:"
+"moet je variant=\"icon\" toevoegen:"
 
 #: admin/src/components/WidgetPanel.js:686
 msgid ""
 "One button with its own label: set Label in the block settings, or add it to "
 "the shortcode:"
 msgstr ""
-"Eén knop met een eigen tekst: stel Tekst in bij de blokinstellingen, of voeg "
-"hem toe aan de shortcode:"
+"Eén knop met een eigen tekst: stel Tekst in bij de blokinstellingen, of je "
+"kunt hem aan de shortcode toevoegen:"
 
 #: admin/src/components/WidgetPanel.js:701
 msgid "Look"
@@ -1445,7 +1453,7 @@ msgstr "Knoptekst"
 
 #: admin/src/components/WidgetPanel.js:753
 msgid "Leave empty to show \"AI search\" in the language of the visitor."
-msgstr "Laat leeg om \"AI search\" in de taal van de bezoeker te tonen."
+msgstr "Laat leeg om ‘AI-zoeken’ in de taal van de bezoeker te tonen."
 
 #: admin/src/components/WidgetPanel.js:765
 msgid "Button colour"
@@ -1465,7 +1473,7 @@ msgstr "De standaard is wit. Wis de kleur om ernaar terug te gaan."
 
 #: admin/src/components/WidgetPanel.js:846
 msgid "Choose icon"
-msgstr "Pictogram kiezen"
+msgstr "Icoon kiezen"
 
 #: admin/src/components/WidgetPanel.js:863
 msgid "Remove"
@@ -1475,8 +1483,8 @@ msgstr "Verwijderen"
 msgid ""
 "Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
 msgstr ""
-"Vervangt het sparkle-pictogram. Een kleine vierkante afbeelding, getoond op "
-"16 × 16 pixels."
+"Vervangt het sparkle-icoon. Een kleine vierkante afbeelding, getoond op 16 × "
+"16 pixels."
 
 #: admin/src/components/WidgetPanel.js:898
 msgid "You have unsaved changes."
@@ -1502,14 +1510,14 @@ msgid ""
 "search index from them. A large catalogue takes a few minutes; you can go on "
 "while it runs."
 msgstr ""
-"De plugin verstuurt uw gepubliceerde producten naar Appinio. Appinio bouwt "
-"daaruit de AI-zoekindex. Een grote catalogus duurt een paar minuten; u kunt "
-"verder terwijl het loopt."
+"De plugin verzendt je gepubliceerde producten naar Appinio. Appinio bouwt "
+"daaruit de index voor AI-zoeken. Een grote catalogus duurt een paar minuten; "
+"je kunt verder terwijl het wordt uitgevoerd."
 
 #. translators: 1: products sent, 2: published products.
 #: admin/src/components/Wizard.js:78
 msgid "%1$s of %2$s products sent"
-msgstr "%1$s van %2$s producten verstuurd"
+msgstr "%1$s van %2$s producten verzonden"
 
 #. translators: %s: products in the search index.
 #: admin/src/components/Wizard.js:86
@@ -1518,7 +1526,7 @@ msgstr "%s geïndexeerd"
 
 #: admin/src/components/Wizard.js:97
 msgid "Continue while it runs"
-msgstr "Verdergaan terwijl het loopt"
+msgstr "Verdergaan terwijl het wordt uitgevoerd"
 
 #: admin/src/components/Wizard.js:98
 msgid "Continue"
@@ -1526,7 +1534,7 @@ msgstr "Doorgaan"
 
 #: admin/src/components/Wizard.js:150
 msgid "Connect your store"
-msgstr "Uw winkel koppelen"
+msgstr "Je winkel koppelen"
 
 #: admin/src/components/Wizard.js:151
 msgid "First sync"
@@ -1538,8 +1546,7 @@ msgstr "Zoekwidget"
 
 #: admin/src/components/Wizard.js:214
 msgid "Your store is connected. Choose how the search looks, then finish."
-msgstr ""
-"Uw winkel is gekoppeld. Kies hoe de zoekfunctie eruitziet en rond daarna af."
+msgstr "Je winkel is verbonden. Kies hoe zoeken eruitziet en rond daarna af."
 
 #: admin/src/components/Wizard.js:222
 msgid "Finish"
@@ -1570,8 +1577,8 @@ msgid ""
 "Icon only: a small button with the icon. Visitors see the label when they "
 "point at it, and screen readers read it."
 msgstr ""
-"Alleen pictogram: een kleine knop met het pictogram. Bezoekers zien de tekst "
-"als ze ernaar wijzen, en schermlezers lezen hem voor."
+"Alleen icoon: een kleine knop met het icoon. Bezoekers zien de tekst als ze "
+"ernaar wijzen, en schermlezers lezen hem voor."
 
 #: blocks/search-button/index.js:107
 msgid ""
@@ -1588,12 +1595,12 @@ msgstr "Instellingen openen"
 #: blocks/search-button/block.json
 msgctxt "block title"
 msgid "AI search button"
-msgstr "AI-zoekknop"
+msgstr "Knop voor AI-zoeken"
 
 #: blocks/search-button/block.json
 msgctxt "block description"
 msgid "A button that opens the Appinio AI search."
-msgstr "Een knop die de AI-zoekfunctie van Appinio opent."
+msgstr "Een knop die Appinio AI-zoeken opent."
 
 #: blocks/search-button/block.json
 msgctxt "block keyword"
