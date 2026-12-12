@@ -15,6 +15,43 @@ final class SearchWidget
 {
     private const DEFAULT_CDN_URL = 'https://cdn.app-in.io/v1/search.js';
 
+    /** A style handle without a file; it carries the inline rule of the window colours. */
+    public const STYLE = 'appinio-search-window';
+
+    /**
+     * Tints of the accent, mixed into the surface: the background of the card under the
+     * pointer and of the loading placeholder, and the card border. They read the accent and
+     * the surface on the element, so an own background with the theme's accent gets them too.
+     * The two backgrounds come close to the widget's light defaults for the default blue.
+     */
+    private const ACCENT_TOKENS = [
+        '--appin-accent-soft' => 'color-mix(in srgb,var(--appin-primary) 10%,var(--appin-surface))',
+        '--appin-skeleton-accent' => 'color-mix(in srgb,var(--appin-primary) 14%,var(--appin-surface))',
+        '--appin-accent-border' => 'color-mix(in srgb,var(--appin-primary) 35%,transparent)',
+    ];
+
+    /**
+     * Neutral tokens, mixed from the text and the surface. They follow an own background or
+     * text colour, so lines, placeholders and secondary text stay visible on it.
+     */
+    private const NEUTRAL_TOKENS = [
+        '--appin-subtle' => 4,
+        '--appin-skeleton' => 8,
+        '--appin-border' => 14,
+        '--appin-empty-icon' => 30,
+        '--appin-muted' => 50,
+        '--appin-text-secondary' => 70,
+    ];
+
+    /**
+     * The error box, mixed from the widget's red and the surface, so the owner's text colour
+     * stays readable on it. On white they give the widget's light defaults.
+     */
+    private const ERROR_TOKENS = [
+        '--appin-error-bg' => 'color-mix(in srgb,#ef4444 8%,var(--appin-surface))',
+        '--appin-error-border' => 'color-mix(in srgb,#ef4444 30%,var(--appin-surface))',
+    ];
+
     public function __construct(
         private LanguageResolver $lang = new LanguageResolver,
     ) {}
@@ -35,6 +72,7 @@ final class SearchWidget
     public function register(): void
     {
         add_action('wp_enqueue_scripts', [$this, 'enqueueAssets']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueueStyle']);
         add_filter('script_loader_tag', [$this, 'addModuleType'], 10, 2);
         add_action('wp_footer', [$this, 'renderElement']);
     }
@@ -56,6 +94,63 @@ final class SearchWidget
             ['strategy' => 'defer', 'in_footer' => true]
         );
         // phpcs:enable WordPress.WP.EnqueuedResourceParameters.MissingVersion
+    }
+
+    /**
+     * Print the owner's window colours once, as the widget's custom properties on
+     * <semantic-search>. A page rule on the element wins over the widget's `:host` rules, so
+     * the colours apply to the light and the dark theme. The rule does not reach
+     * <semantic-search-button>; SearchButton colours that. Theme CSS can still override it.
+     */
+    public function enqueueStyle(): void
+    {
+        if (self::searchKey() === '') {
+            return;
+        }
+
+        $accent = $this->color(WidgetSettings::ACCENT_COLOR);
+        $background = $this->color(WidgetSettings::BACKGROUND_COLOR);
+        $text = $this->color(WidgetSettings::TEXT_COLOR);
+        $declarations = [];
+
+        if ($accent !== '') {
+            $declarations[] = '--appin-primary:' . $accent;
+        }
+
+        if ($background !== '') {
+            $declarations[] = '--appin-surface:' . $background;
+        }
+
+        if ($text !== '') {
+            $declarations[] = '--appin-text:' . $text;
+        }
+
+        // The theme's fixed tints were made for its own surface; on an own background they
+        // would light up (or darken) the card under the pointer.
+        if ($accent !== '' || $background !== '') {
+            foreach (self::ACCENT_TOKENS as $property => $value) {
+                $declarations[] = $property . ':' . $value;
+            }
+        }
+
+        if ($background !== '' || $text !== '') {
+            foreach (self::NEUTRAL_TOKENS as $property => $percent) {
+                $declarations[] = \sprintf('%s:color-mix(in srgb,var(--appin-text) %d%%,var(--appin-surface))', $property, $percent);
+            }
+
+            foreach (self::ERROR_TOKENS as $property => $value) {
+                $declarations[] = $property . ':' . $value;
+            }
+        }
+
+        if ($declarations === []) {
+            return;
+        }
+
+        // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+        wp_register_style(self::STYLE, false);
+        wp_enqueue_style(self::STYLE);
+        wp_add_inline_style(self::STYLE, 'semantic-search{' . implode(';', $declarations) . '}');
     }
 
     public function renderElement(): void
@@ -181,6 +276,15 @@ final class SearchWidget
         }
 
         return str_replace('<script ', '<script type="module" ', $tag);
+    }
+
+    /**
+     * A window colour, validated again on output: the option is only sanitized when it is
+     * saved through the settings.
+     */
+    private function color(string $option): string
+    {
+        return WidgetSettings::sanitizeColor(get_option($option, ''));
     }
 
     /**

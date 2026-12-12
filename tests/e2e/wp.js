@@ -24,7 +24,8 @@ function wp( ...args ) {
 
 /** Every option the admin app reads or writes. */
 const OPTIONS = `[ 'appinio_api_key', 'appinio_public_key', 'appinio_onboarding_pending', 'appinio_search_selector',
-	'appinio_widget_theme', 'appinio_results_page', 'appinio_button_label', 'appinio_button_color',
+	'appinio_widget_theme', 'appinio_widget_accent_color',
+	'appinio_widget_background_color', 'appinio_widget_text_color', 'appinio_results_page', 'appinio_button_label', 'appinio_button_color',
 	'appinio_button_text_color', 'appinio_button_icon', 'appinio_auto_sync', 'appinio_last_cleanup',
 	'appinio_field_opens', 'appinio_show_all' ]`;
 

@@ -53,6 +53,9 @@ class SettingsControllerTest extends TestCase
             'appinio_field_opens' => true,
             'appinio_show_all' => 'ai',
             'appinio_widget_theme' => 'auto',
+            'appinio_widget_accent_color' => '',
+            'appinio_widget_background_color' => '',
+            'appinio_widget_text_color' => '',
             'appinio_button_label' => '',
             'appinio_button_color' => '#112233',
             'appinio_button_text_color' => '',
@@ -85,6 +88,9 @@ class SettingsControllerTest extends TestCase
             'appinio_button_color' => 'red',
             'appinio_button_text_color' => '#fff',
             'appinio_button_icon' => 7,
+            'appinio_widget_accent_color' => '#1a2b4c',
+            'appinio_widget_background_color' => 'navy;}body{display:none',
+            'appinio_widget_text_color' => '#FFF',
             'appinio_api_key' => 'sk_live_injected',
         ]));
 
@@ -99,6 +105,9 @@ class SettingsControllerTest extends TestCase
         self::assertSame('', $this->options['appinio_button_color']);
         self::assertSame('#fff', $this->options['appinio_button_text_color']);
         self::assertSame(0, $this->options['appinio_button_icon'], 'not an image');
+        self::assertSame('#1a2b4c', $this->options['appinio_widget_accent_color']);
+        self::assertSame('', $this->options['appinio_widget_background_color'], 'not a hex colour');
+        self::assertSame('#FFF', $this->options['appinio_widget_text_color']);
         self::assertArrayNotHasKey('appinio_api_key', $this->options);
         self::assertSame('light', $response->get_data()['appinio_widget_theme']);
     }

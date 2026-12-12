@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Appinio Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
-"POT-Creation-Date: 2026-12-10T10:57:39+00:00\n"
+"POT-Creation-Date: 2026-12-12T14:40:16+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: Українська\n"
 "Language: uk\n"
@@ -1074,43 +1074,43 @@ msgstr ""
 msgid "The counts start again on %s."
 msgstr "Лічильники почнуться знову %s."
 
-#: admin/src/components/WidgetPanel.js:83
+#: admin/src/components/WidgetPanel.js:90
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: admin/src/components/WidgetPanel.js:84
+#: admin/src/components/WidgetPanel.js:91
 msgid "Copy"
 msgstr "Копіювати"
 
-#: admin/src/components/WidgetPanel.js:97
+#: admin/src/components/WidgetPanel.js:104
 msgid "A click in the search field opens the AI search."
 msgstr "Натискання в полі пошуку відкриває ШІ-пошук."
 
-#: admin/src/components/WidgetPanel.js:101
+#: admin/src/components/WidgetPanel.js:108
 msgid ""
 "The search field keeps your standard search. It does not open the AI search."
 msgstr "Поле пошуку залишає ваш стандартний пошук. Воно не відкриває ШІ-пошук."
 
-#: admin/src/components/WidgetPanel.js:105
+#: admin/src/components/WidgetPanel.js:112
 msgid "The AI search button opens the AI search wherever you add it."
 msgstr "Кнопка ШІ-пошуку відкриває ШІ-пошук усюди, куди ви її додали."
 
-#: admin/src/components/WidgetPanel.js:109
+#: admin/src/components/WidgetPanel.js:116
 msgid "A search from the search field (Enter) shows AI results."
 msgstr "Пошук із поля пошуку (Enter) показує ШІ-результати."
 
-#: admin/src/components/WidgetPanel.js:113
+#: admin/src/components/WidgetPanel.js:120
 msgid ""
 "A search from the search field (Enter) shows the standard results of your "
 "store."
 msgstr ""
 "Пошук із поля пошуку (Enter) показує стандартні результати вашого магазину."
 
-#: admin/src/components/WidgetPanel.js:117
+#: admin/src/components/WidgetPanel.js:124
 msgid "\"Show all results\" in the AI search window shows AI results."
 msgstr "«Показати всі результати» у вікні ШІ-пошуку показує ШІ-результати."
 
-#: admin/src/components/WidgetPanel.js:121
+#: admin/src/components/WidgetPanel.js:128
 msgid ""
 "\"Show all results\" in the AI search window shows the standard results of "
 "your store."
@@ -1118,84 +1118,88 @@ msgstr ""
 "«Показати всі результати» у вікні ШІ-пошуку показує стандартні результати "
 "вашого магазину."
 
-#: admin/src/components/WidgetPanel.js:154
-#: admin/src/components/WidgetPanel.js:828
+#: admin/src/components/WidgetPanel.js:161
+#: admin/src/components/WidgetPanel.js:914
 msgid "Button icon"
 msgstr "Іконка кнопки"
 
-#: admin/src/components/WidgetPanel.js:155
+#: admin/src/components/WidgetPanel.js:162
 msgid "Use this icon"
 msgstr "Використати цю іконку"
 
-#: admin/src/components/WidgetPanel.js:199
+#: admin/src/components/WidgetPanel.js:210
 msgid "warm winter jacket"
 msgstr "тепла зимова куртка"
 
-#: admin/src/components/WidgetPanel.js:238 blocks/search-button/index.js:59
+#: admin/src/components/WidgetPanel.js:228
+msgid "Show all results"
+msgstr "Показати всі результати"
+
+#: admin/src/components/WidgetPanel.js:257 blocks/search-button/index.js:59
 msgid "AI search"
 msgstr "ШІ-пошук"
 
-#: admin/src/components/WidgetPanel.js:256
-#: admin/src/components/WidgetPanel.js:705
+#: admin/src/components/WidgetPanel.js:275
+#: admin/src/components/WidgetPanel.js:753
 msgid "Search window"
 msgstr "Вікно пошуку"
 
-#: admin/src/components/WidgetPanel.js:270
+#: admin/src/components/WidgetPanel.js:290
 msgid "Opens only from the AI search button."
 msgstr "Відкривається лише з кнопки ШІ-пошуку."
 
-#: admin/src/components/WidgetPanel.js:274
+#: admin/src/components/WidgetPanel.js:294
 msgid "Opens from the search field and from the AI search button."
 msgstr "Відкривається з поля пошуку та з кнопки ШІ-пошуку."
 
-#: admin/src/components/WidgetPanel.js:279
+#: admin/src/components/WidgetPanel.js:299
 msgid "Light on a light store, dark on a dark store."
 msgstr "Світле у світлому магазині, темне в темному."
 
-#: admin/src/components/WidgetPanel.js:288
-#: admin/src/components/WidgetPanel.js:741
+#: admin/src/components/WidgetPanel.js:308
+#: admin/src/components/WidgetPanel.js:827
 msgid "AI search button"
 msgstr "Кнопка ШІ-пошуку"
 
-#: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
+#: admin/src/components/WidgetPanel.js:314 blocks/search-button/index.js:93
 msgid "Icon and text"
 msgstr "Іконка й текст"
 
-#: admin/src/components/WidgetPanel.js:300 blocks/search-button/index.js:94
+#: admin/src/components/WidgetPanel.js:320 blocks/search-button/index.js:94
 msgid "Icon only"
 msgstr "Лише іконка"
 
-#: admin/src/components/WidgetPanel.js:305
+#: admin/src/components/WidgetPanel.js:325
 msgid "Shows only where you add it. A click opens the same search window."
 msgstr ""
 "Показується лише там, куди ви її додали. Натискання відкриває те саме вікно "
 "пошуку."
 
-#: admin/src/components/WidgetPanel.js:328
+#: admin/src/components/WidgetPanel.js:348
 msgid "How the search works now"
 msgstr "Як зараз працює пошук"
 
-#: admin/src/components/WidgetPanel.js:404
+#: admin/src/components/WidgetPanel.js:452
 msgid "AI results"
 msgstr "ШІ-результати"
 
-#: admin/src/components/WidgetPanel.js:405
+#: admin/src/components/WidgetPanel.js:453
 msgid "Standard results"
 msgstr "Стандартні результати"
 
-#: admin/src/components/WidgetPanel.js:412
+#: admin/src/components/WidgetPanel.js:460
 msgid "How visitors open the AI search"
 msgstr "Як відвідувачі відкривають ШІ-пошук"
 
-#: admin/src/components/WidgetPanel.js:416
+#: admin/src/components/WidgetPanel.js:464
 msgid "Choose how visitors open the AI search window"
 msgstr "Оберіть, як відвідувачі відкривають вікно ШІ-пошуку"
 
-#: admin/src/components/WidgetPanel.js:425
+#: admin/src/components/WidgetPanel.js:473
 msgid "Search field and AI search button"
 msgstr "Поле пошуку й кнопка ШІ-пошуку"
 
-#: admin/src/components/WidgetPanel.js:429
+#: admin/src/components/WidgetPanel.js:477
 msgid ""
 "A click in the search field of your store opens the AI search. The plugin "
 "finds the search field of most themes by itself. The AI search button also "
@@ -1205,11 +1209,11 @@ msgstr ""
 "знаходить поле пошуку більшості тем. Кнопка ШІ-пошуку теж відкриває його, "
 "усюди, куди ви її додали."
 
-#: admin/src/components/WidgetPanel.js:436
+#: admin/src/components/WidgetPanel.js:484
 msgid "Only the AI search button"
 msgstr "Лише кнопка ШІ-пошуку"
 
-#: admin/src/components/WidgetPanel.js:440
+#: admin/src/components/WidgetPanel.js:488
 msgid ""
 "The search field of your store keeps your standard search, as before. "
 "Visitors open the AI search with the AI search button."
@@ -1217,7 +1221,7 @@ msgstr ""
 "Поле пошуку вашого магазину залишає ваш стандартний пошук, як раніше. "
 "Відвідувачі відкривають ШІ-пошук кнопкою ШІ-пошуку."
 
-#: admin/src/components/WidgetPanel.js:453
+#: admin/src/components/WidgetPanel.js:501
 msgid ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
@@ -1225,7 +1229,7 @@ msgstr ""
 "Додайте кнопку ШІ-пошуку пізніше на вкладці «Віджет». Без неї відвідувачі не "
 "можуть відкрити ШІ-пошук."
 
-#: admin/src/components/WidgetPanel.js:458
+#: admin/src/components/WidgetPanel.js:506
 msgid ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
@@ -1233,35 +1237,35 @@ msgstr ""
 "Додайте кнопку ШІ-пошуку на свої сторінки. Без неї відвідувачі не можуть "
 "відкрити ШІ-пошук. <a>Як додати кнопку</a>"
 
-#: admin/src/components/WidgetPanel.js:468
+#: admin/src/components/WidgetPanel.js:516
 msgid ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 msgstr ""
 "Пізніше на вкладці «Віджет» ви також можете додати на свої сторінки кнопку "
 "ШІ-пошуку."
 
-#: admin/src/components/WidgetPanel.js:480
+#: admin/src/components/WidgetPanel.js:528
 msgid "The AI search does not open?"
 msgstr "ШІ-пошук не відкривається?"
 
-#: admin/src/components/WidgetPanel.js:486
+#: admin/src/components/WidgetPanel.js:534
 msgid ""
 "Some themes hide their search field from the plugin. Then there are two "
 "fixes."
 msgstr "Деякі теми ховають своє поле пошуку від плагіна. Тоді є два рішення."
 
-#: admin/src/components/WidgetPanel.js:494
+#: admin/src/components/WidgetPanel.js:542
 msgid ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 msgstr ""
 "Найпростіше: додайте кнопку ШІ-пошуку. Це можна зробити пізніше на вкладці "
 "«Віджет»."
 
-#: admin/src/components/WidgetPanel.js:499
+#: admin/src/components/WidgetPanel.js:547
 msgid "The easiest: add the AI search button. <a>How to add the button</a>"
 msgstr "Найпростіше: додайте кнопку ШІ-пошуку. <a>Як додати кнопку</a>"
 
-#: admin/src/components/WidgetPanel.js:507
+#: admin/src/components/WidgetPanel.js:555
 msgid ""
 "Or enter the CSS selector of your search field below. Ask your web developer "
 "for it."
@@ -1269,31 +1273,31 @@ msgstr ""
 "Або введіть нижче CSS-селектор свого поля пошуку. Запитайте його у свого "
 "веброзробника."
 
-#: admin/src/components/WidgetPanel.js:515
+#: admin/src/components/WidgetPanel.js:563
 msgid "How the plugin finds the field"
 msgstr "Як плагін знаходить поле"
 
-#: admin/src/components/WidgetPanel.js:523
+#: admin/src/components/WidgetPanel.js:571
 msgid "Find it automatically"
 msgstr "Знаходити автоматично"
 
-#: admin/src/components/WidgetPanel.js:530
+#: admin/src/components/WidgetPanel.js:578
 msgid "Custom CSS selector"
 msgstr "Власний CSS-селектор"
 
-#: admin/src/components/WidgetPanel.js:542
+#: admin/src/components/WidgetPanel.js:590
 msgid "CSS selector"
 msgstr "CSS-селектор"
 
-#: admin/src/components/WidgetPanel.js:546
+#: admin/src/components/WidgetPanel.js:594
 msgid "For example: #search-input or .header .search-field"
 msgstr "Наприклад: #search-input або .header .search-field"
 
-#: admin/src/components/WidgetPanel.js:566
+#: admin/src/components/WidgetPanel.js:614
 msgid "Search results"
 msgstr "Результати пошуку"
 
-#: admin/src/components/WidgetPanel.js:569
+#: admin/src/components/WidgetPanel.js:617
 msgid ""
 "Choose which results visitors see on the search results page. AI results: "
 "products from the AI search, and pages and posts from your standard search. "
@@ -1304,11 +1308,11 @@ msgstr ""
 "стандартного пошуку. Стандартні результати: сторінка, яку ваш магазин "
 "показує без цього плагіна."
 
-#: admin/src/components/WidgetPanel.js:576
+#: admin/src/components/WidgetPanel.js:624
 msgid "After a search from the search field (Enter)"
 msgstr "Після пошуку з поля пошуку (Enter)"
 
-#: admin/src/components/WidgetPanel.js:580
+#: admin/src/components/WidgetPanel.js:628
 msgid ""
 "Choose standard results when another plugin builds this page, or when you "
 "keep your standard search."
@@ -1316,19 +1320,19 @@ msgstr ""
 "Оберіть стандартні результати, коли цю сторінку будує інший плагін або коли "
 "ви залишаєте свій стандартний пошук."
 
-#: admin/src/components/WidgetPanel.js:598
+#: admin/src/components/WidgetPanel.js:646
 msgid "After \"Show all results\" in the AI search window"
 msgstr "Після «Показати всі результати» у вікні ШІ-пошуку"
 
-#: admin/src/components/WidgetPanel.js:602
+#: admin/src/components/WidgetPanel.js:650
 msgid "AI results show the same products as the AI search window."
 msgstr "ШІ-результати показують ті самі товари, що й вікно ШІ-пошуку."
 
-#: admin/src/components/WidgetPanel.js:625
+#: admin/src/components/WidgetPanel.js:673
 msgid "Add the AI search button"
 msgstr "Додайте кнопку ШІ-пошуку"
 
-#: admin/src/components/WidgetPanel.js:628
+#: admin/src/components/WidgetPanel.js:676
 msgid ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
@@ -1336,7 +1340,7 @@ msgstr ""
 "Кнопка, що відкриває ШІ-пошук. Вона показується лише там, куди ви її додали. "
 "Додайте її одним із цих способів:"
 
-#: admin/src/components/WidgetPanel.js:635
+#: admin/src/components/WidgetPanel.js:683
 msgid ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
@@ -1344,7 +1348,7 @@ msgstr ""
 "Сторінки та записи в блоковому редакторі: натисніть +, знайдіть «Кнопка ШІ-"
 "пошуку» і додайте блок."
 
-#: admin/src/components/WidgetPanel.js:641
+#: admin/src/components/WidgetPanel.js:689
 msgid ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
@@ -1352,7 +1356,7 @@ msgstr ""
 "Шапка блокової теми: перейдіть у Зовнішній вигляд → Редактор, відкрийте "
 "шапку й додайте блок «Кнопка ШІ-пошуку»."
 
-#: admin/src/components/WidgetPanel.js:647
+#: admin/src/components/WidgetPanel.js:695
 msgid ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
@@ -1360,15 +1364,15 @@ msgstr ""
 "Класичний редактор, області віджетів і конструктори сторінок: вставте цей "
 "короткий код туди, де має бути кнопка."
 
-#: admin/src/components/WidgetPanel.js:656
+#: admin/src/components/WidgetPanel.js:704
 msgid "Button styles and shortcode options"
 msgstr "Стилі кнопки й параметри короткого коду"
 
-#: admin/src/components/WidgetPanel.js:663
+#: admin/src/components/WidgetPanel.js:711
 msgid "Icon and text: the icon and the label. This is the default."
 msgstr "Іконка й текст: іконка й текст кнопки. Це типовий стиль."
 
-#: admin/src/components/WidgetPanel.js:669
+#: admin/src/components/WidgetPanel.js:717
 msgid ""
 "Icon only: a small button with the icon. Visitors see the label when they "
 "point at the button, and screen readers read it."
@@ -1376,7 +1380,7 @@ msgstr ""
 "Лише іконка: маленька кнопка з іконкою. Відвідувачі бачать текст, коли "
 "наводять на кнопку, а програми зчитування з екрана його читають."
 
-#: admin/src/components/WidgetPanel.js:676
+#: admin/src/components/WidgetPanel.js:724
 msgid ""
 "Choose the style of each button in the block settings (Style). With the "
 "shortcode, add variant=\"icon\":"
@@ -1384,7 +1388,7 @@ msgstr ""
 "Оберіть стиль кожної кнопки в налаштуваннях блоку (Стиль). У короткому коді "
 "додайте variant=\"icon\":"
 
-#: admin/src/components/WidgetPanel.js:686
+#: admin/src/components/WidgetPanel.js:734
 msgid ""
 "One button with its own label: set Label in the block settings, or add it to "
 "the shortcode:"
@@ -1392,82 +1396,115 @@ msgstr ""
 "Одна кнопка з власним текстом: задайте Текст у налаштуваннях блоку або "
 "додайте його до короткого коду:"
 
-#: admin/src/components/WidgetPanel.js:701
+#: admin/src/components/WidgetPanel.js:749
 msgid "Look"
 msgstr "Вигляд"
 
-#: admin/src/components/WidgetPanel.js:711
+#: admin/src/components/WidgetPanel.js:759
 msgid "Widget theme"
 msgstr "Тема віджета"
 
-#: admin/src/components/WidgetPanel.js:712
+#: admin/src/components/WidgetPanel.js:760
 msgid ""
-"Colours of the search window. They apply to both ways: the search field and "
-"the button. \"Auto\" follows the background of your store."
-msgstr ""
-"Кольори вікна пошуку. Вони діють для обох способів: поля пошуку й кнопки. "
-"«Авто» підлаштовується під фон вашого магазину."
+"Light or dark search window, for both ways: the search field and the button. "
+"\"Auto\" follows the background of your store. Your own colours below change "
+"the colours of the theme."
+msgstr "Світле або темне вікно пошуку, для обох способів: поля пошуку й кнопки. «Авто» підлаштовується під фон вашого магазину. Ваші власні кольори нижче змінюють кольори теми."
 
-#: admin/src/components/WidgetPanel.js:720
+#: admin/src/components/WidgetPanel.js:768
 msgid "Light"
 msgstr "Світла"
 
-#: admin/src/components/WidgetPanel.js:724
+#: admin/src/components/WidgetPanel.js:772
 msgid "Dark"
 msgstr "Темна"
 
-#: admin/src/components/WidgetPanel.js:728
+#: admin/src/components/WidgetPanel.js:776
 msgid "Auto (match store background)"
 msgstr "Авто (за фоном магазину)"
 
-#: admin/src/components/WidgetPanel.js:749
+#: admin/src/components/WidgetPanel.js:792
+msgid "Accent colour"
+msgstr "Колір акценту"
+
+#: admin/src/components/WidgetPanel.js:793
+msgid "Prices, links and the product under the pointer. The default is blue."
+msgstr "Ціни, посилання й товар під вказівником. Типово синій."
+
+#: admin/src/components/WidgetPanel.js:801
+msgid "Background colour"
+msgstr "Колір фону"
+
+#: admin/src/components/WidgetPanel.js:805
+msgid "The background of the search window. The default follows the theme."
+msgstr "Фон вікна пошуку. Типово залежить від теми."
+
+#: admin/src/components/WidgetPanel.js:813
+msgid "Text colour"
+msgstr "Колір тексту"
+
+#: admin/src/components/WidgetPanel.js:814
+msgid "The text of the search window. The default follows the theme."
+msgstr "Текст вікна пошуку. Типово залежить від теми."
+
+#: admin/src/components/WidgetPanel.js:821
+msgid ""
+"These colours apply to the light and the dark theme. Clear a colour to go "
+"back to the default. Make sure that the text and the accent are easy to read "
+"on the background. The preview shows the result."
+msgstr ""
+"Ці кольори діють для світлої і темної теми. Очистьте колір, щоб повернутися "
+"до типового. Переконайтеся, що текст і акцент добре читаються на фоні. "
+"Попередній перегляд показує результат."
+
+#: admin/src/components/WidgetPanel.js:835
 msgid "Button label"
 msgstr "Текст кнопки"
 
-#: admin/src/components/WidgetPanel.js:753
+#: admin/src/components/WidgetPanel.js:839
 msgid "Leave empty to show \"AI search\" in the language of the visitor."
 msgstr "Залиште порожнім, щоб показувати «ШІ-пошук» мовою відвідувача."
 
-#: admin/src/components/WidgetPanel.js:765
+#: admin/src/components/WidgetPanel.js:851
 msgid "Button colour"
 msgstr "Колір кнопки"
 
-#: admin/src/components/WidgetPanel.js:788
+#: admin/src/components/WidgetPanel.js:874
 msgid "The default is blue. Clear the colour to go back to it."
 msgstr "Типово кнопка синя. Очистьте колір, щоб повернутися до нього."
 
-#: admin/src/components/WidgetPanel.js:796
+#: admin/src/components/WidgetPanel.js:882
 msgid "Button text colour"
 msgstr "Колір тексту кнопки"
 
-#: admin/src/components/WidgetPanel.js:819
+#: admin/src/components/WidgetPanel.js:905
 msgid "The default is white. Clear the colour to go back to it."
 msgstr "Типово текст кнопки білий. Очистьте колір, щоб повернутися до нього."
 
-#: admin/src/components/WidgetPanel.js:846
+#: admin/src/components/WidgetPanel.js:932
 msgid "Choose icon"
 msgstr "Вибрати іконку"
 
-#: admin/src/components/WidgetPanel.js:863
+#: admin/src/components/WidgetPanel.js:949
 msgid "Remove"
 msgstr "Видалити"
 
-#: admin/src/components/WidgetPanel.js:871
+#: admin/src/components/WidgetPanel.js:957
 msgid ""
 "Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
 msgstr ""
 "Замінює іконку-іскру. Невелике квадратне зображення, показується розміром 16 "
 "× 16 пікселів."
 
-#: admin/src/components/WidgetPanel.js:898
+#: admin/src/components/WidgetPanel.js:984
 msgid "You have unsaved changes."
 msgstr "У вас є незбережені зміни."
 
-#: admin/src/components/WidgetPanel.js:911
+#: admin/src/components/WidgetPanel.js:997
 msgid "Preview"
 msgstr "Попередній перегляд"
 
-#: admin/src/components/WidgetPanel.js:917
+#: admin/src/components/WidgetPanel.js:1003
 msgid "Simplified pictures. Open your store to try the real search."
 msgstr ""
 "Спрощені зображення. Відкрийте свій магазин, щоб спробувати справжній пошук."

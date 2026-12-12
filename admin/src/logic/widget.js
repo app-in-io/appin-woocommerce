@@ -76,3 +76,50 @@ export function hasChanges( patch, saved ) {
 		( key ) => ( patch[ key ] ?? '' ) !== ( saved[ key ] ?? '' )
 	);
 }
+
+/**
+ * Neutral colours of the window sample, mixed from the text and the background colour like
+ * the plugin does for the real window (Frontend\\SearchWidget::NEUTRAL_TOKENS).
+ */
+const SAMPLE_NEUTRALS = {
+	'--w-subtle': 4,
+	'--w-skeleton': 8,
+	'--w-border': 14,
+	'--w-muted': 50,
+};
+
+/**
+ * The CSS custom properties that give the window sample of the preview the owner's colours.
+ * Only the colours the owner set; the sample's theme gives the others.
+ *
+ * @param {Object} values The values on the tab.
+ * @return {Object<string, string>} Custom property => value, for a `style` attribute.
+ */
+export function windowStyle( values ) {
+	const style = {};
+	const background = values.appinio_widget_background_color;
+	const text = values.appinio_widget_text_color;
+
+	if ( values.appinio_widget_accent_color ) {
+		style[ '--w-accent' ] = values.appinio_widget_accent_color;
+	}
+
+	if ( background ) {
+		style[ '--w-surface' ] = background;
+	}
+
+	if ( text ) {
+		style[ '--w-text' ] = text;
+	}
+
+	if ( background || text ) {
+		Object.entries( SAMPLE_NEUTRALS ).forEach(
+			( [ property, percent ] ) => {
+				style[ property ] =
+					`color-mix(in srgb, var(--w-text) ${ percent }%, var(--w-surface))`;
+			}
+		);
+	}
+
+	return style;
+}

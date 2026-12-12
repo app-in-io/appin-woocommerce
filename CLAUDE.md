@@ -51,7 +51,7 @@ src/
   Rest/                         ← appinio/v1 routes for the app: Connect, Disconnect, Sync, Account, Billing, Settings, Llm
   Settings/WidgetSettings.php   ← The widget + button options: defaults, sanitizers, save
   Edition/                      ← Edition (interface), WpOrgEdition, WooMarketplaceEdition, Editions::resolve()
-  Frontend/SearchWidget.php     ← Enqueues search.js from CDN, renders <semantic-search>
+  Frontend/SearchWidget.php     ← Enqueues search.js from CDN, renders <semantic-search>, prints the owner's window colours (inline rule on semantic-search)
   Frontend/SearchButton.php     ← <semantic-search-button>: shortcode + dynamic block, admin colours as inline CSS
   Frontend/SearchResults.php    ← Powers /?s= results page with AI (pre_get_posts + post__in merge)
 admin/src/                      ← React admin app (@wordpress/components); logic/ = pure functions + Vitest tests

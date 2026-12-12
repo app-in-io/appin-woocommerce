@@ -40,6 +40,16 @@ final class WidgetSettings
     public const THEMES = ['light', 'dark', 'auto'];
 
     /**
+     * Colours of the AI search window (Frontend\SearchWidget::enqueueStyle()). Each one
+     * applies to the light and the dark theme; '' keeps the widget's own colour.
+     */
+    public const ACCENT_COLOR = 'appinio_widget_accent_color';
+
+    public const BACKGROUND_COLOR = 'appinio_widget_background_color';
+
+    public const TEXT_COLOR = 'appinio_widget_text_color';
+
+    /**
      * Option name => default. The defaults match the ones the readers pass to get_option().
      *
      * @var array<string, bool|int|string>
@@ -51,6 +61,9 @@ final class WidgetSettings
         self::FIELD_OPENS => true,
         self::SHOW_ALL => self::SHOW_ALL_AI,
         self::THEME => 'light',
+        self::ACCENT_COLOR => '',
+        self::BACKGROUND_COLOR => '',
+        self::TEXT_COLOR => '',
         SearchButton::OPTION_LABEL => '',
         SearchButton::OPTION_COLOR => '',
         SearchButton::OPTION_TEXT_COLOR => '',
@@ -110,6 +123,7 @@ final class WidgetSettings
             self::AUTO_SYNC, self::RESULTS_PAGE, self::FIELD_OPENS => self::sanitizeBool($value),
             self::SHOW_ALL => self::sanitizeShowAll($value),
             self::THEME => self::sanitizeTheme($value),
+            self::ACCENT_COLOR, self::BACKGROUND_COLOR, self::TEXT_COLOR,
             SearchButton::OPTION_COLOR, SearchButton::OPTION_TEXT_COLOR => self::sanitizeColor($value),
             SearchButton::OPTION_ICON => self::sanitizeIcon($value),
             default => \is_scalar($value) ? sanitize_text_field((string) $value) : '',

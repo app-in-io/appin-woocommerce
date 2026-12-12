@@ -6,6 +6,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **Colours of the AI search window.** The Widget tab (card "Look") has three new colour fields:
+  accent, background and text (`appinio_widget_accent_color`, `appinio_widget_background_color`,
+  `appinio_widget_text_color`). The store owner matches the search window to the brand without
+  CSS. `Frontend\SearchWidget::enqueueStyle()` prints one inline rule on `semantic-search`. An
+  own accent or background also gives the soft background and the border of the product under
+  the pointer; an own background or text colour also gives the lines, placeholders, secondary
+  text and the error box (`color-mix()` with the current surface, so the light and the dark
+  theme both work). The colours apply to both themes: a picked colour is stored even when it
+  equals the default of the current theme, only "Clear" goes back to the default. The admin
+  preview shows them live. Translated in all locales.
+
 ### Fixed
 
 - **The AI results page no longer shows "0 results" for a slow search.** The results page
