@@ -20,6 +20,9 @@ class BulkSync
 
     private const BATCH_SIZE = 20;
 
+    /** Product types a full sync sends. `bundle` is added when Product Bundles is active. */
+    private const SYNCED_TYPES = ['simple', 'variable', 'external', 'grouped'];
+
     /**
      * Statuses of a product that must not be in the search. A product the plugin sent
      * earlier can have one of these when auto-sync was off as it changed.
@@ -138,7 +141,7 @@ class BulkSync
                 'limit' => self::BATCH_SIZE,
                 'page' => $page,
                 'return' => 'objects',
-                'type' => ['simple', 'variable', 'external', 'grouped'],
+                'type' => $this->syncedTypes(),
                 ...$this->lang->allLanguagesQueryArgs(),
             ]);
         } finally {
@@ -325,6 +328,23 @@ class BulkSync
         } else {
             $this->finishDelete();
         }
+    }
+
+    /**
+     * The product types of a full sync. The Product Bundles extension registers the type
+     * `bundle`; without the extension a bundle query would match nothing, so it is left out.
+     *
+     * @return list<string>
+     */
+    private function syncedTypes(): array
+    {
+        $types = self::SYNCED_TYPES;
+
+        if (\array_key_exists('bundle', wc_get_product_types())) {
+            $types[] = 'bundle';
+        }
+
+        return $types;
     }
 
     private function finishSync(): void

@@ -250,6 +250,92 @@ class ProductMapperTest extends TestCase
         self::assertSame('201', $data['children'][0]['id']);
     }
 
+    public function test_bundle_priced_by_its_items_exposes_min_and_max_price(): void
+    {
+        // Base price 0: the bundle costs what its items cost (Product Bundles "priced individually").
+        $product = $this->makeBundle(['get_price' => '0'], min: 30.0, max: 55.0);
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame(30.0, $data['price']);
+        self::assertSame(30.0, $data['price_min']);
+        self::assertSame(55.0, $data['price_max']);
+    }
+
+    public function test_bundle_with_unlimited_max_quantity_has_no_max_price(): void
+    {
+        // Product Bundles returns '' for the max price when an item has no max quantity.
+        $product = $this->makeBundle(min: 30.0, max: '');
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame(30.0, $data['price']);
+        self::assertSame(30.0, $data['price_min']);
+        self::assertArrayNotHasKey('price_max', $data);
+    }
+
+    public function test_bundle_without_a_bundle_price_falls_back_to_its_own_price(): void
+    {
+        $product = $this->makeBundle(['get_price' => '49.00'], min: '', max: '');
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame(49.0, $data['price']);
+        self::assertArrayNotHasKey('price_min', $data);
+        self::assertArrayNotHasKey('price_max', $data);
+    }
+
+    public function test_bundle_on_sale_compares_with_its_regular_min_price(): void
+    {
+        $product = $this->makeBundle(['is_on_sale' => true, 'get_regular_price' => '0'], min: 30.0, max: 55.0, regularMin: 40.0);
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame(40.0, $data['compare_at_price']);
+    }
+
+    public function test_bundle_lists_its_visible_published_items_as_children(): void
+    {
+        $product = $this->makeBundle(bundledItems: [
+            $this->mockBundledItem($this->mockChild(401, 'publish')),
+            $this->mockBundledItem($this->mockChild(402, 'publish'), visible: false),
+            $this->mockBundledItem($this->mockChild(403, 'draft')),
+            $this->mockBundledItem($this->mockChild(404, 'publish')),
+        ]);
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame(['401', '404'], array_column($data['children'], 'id'));
+        self::assertSame('Child 401', $data['children'][0]['title']);
+        self::assertSame(9.99, $data['children'][0]['price']);
+        self::assertStringEndsWith("\n\nBundle contents: Child 401, Child 404", $data['content']);
+    }
+
+    public function test_bundle_lists_a_product_bundled_twice_once(): void
+    {
+        $socks = $this->mockChild(501, 'publish');
+        $product = $this->makeBundle(bundledItems: [
+            $this->mockBundledItem($socks),
+            $this->mockBundledItem($this->mockChild(502, 'publish')),
+            $this->mockBundledItem($socks),
+        ]);
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame(['501', '502'], array_column($data['children'], 'id'));
+        self::assertStringEndsWith('Bundle contents: Child 501, Child 502', $data['content']);
+    }
+
+    public function test_bundle_without_items_has_no_children_and_plain_content(): void
+    {
+        $product = $this->makeBundle();
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertArrayNotHasKey('children', $data);
+        self::assertSame("Short desc\n\nFull desc", $data['content']);
+    }
+
     public function test_brand_from_taxonomy_takes_priority(): void
     {
         $product = $this->makeWcProduct();
@@ -451,6 +537,42 @@ class ProductMapperTest extends TestCase
         $data = (new ProductMapper)->toApiData($product);
 
         self::assertSame('Warm & light', $data['content']);
+    }
+
+    /**
+     * A Product Bundles product. `min` / `max` / `regularMin` are what get_bundle_price() /
+     * get_bundle_regular_price() return: a float, or '' when Product Bundles has no value.
+     *
+     * @param  array<string, mixed>  $overrides
+     * @param  list<object>  $bundledItems
+     */
+    private function makeBundle(
+        array $overrides = [],
+        float|string $min = 30.0,
+        float|string $max = 55.0,
+        float|string $regularMin = 30.0,
+        array $bundledItems = [],
+    ): \WC_Product {
+        $product = Mockery::mock('WC_Product_Bundle');
+        $this->applyWcProductStubs($product, ['get_id' => 3, 'get_type' => 'bundle', ...$overrides]);
+        $product->allows('get_bundle_price')->with('min')->andReturn($min);
+        $product->allows('get_bundle_price')->with('max')->andReturn($max);
+        $product->allows('get_bundle_regular_price')->with('min')->andReturn($regularMin);
+        $product->allows('get_bundled_items')->andReturn($bundledItems);
+
+        Functions\when('get_the_terms')->justReturn(false);
+
+        return $product;
+    }
+
+    /** A Product Bundles bundled item; `visible` is its visibility on the bundle's product page. */
+    private function mockBundledItem(\WC_Product $child, bool $visible = true): object
+    {
+        $item = Mockery::mock('WC_Bundled_Item');
+        $item->allows('is_visible')->with('product')->andReturn($visible);
+        $item->allows('get_product')->andReturn($child);
+
+        return $item;
     }
 
     private function mockChild(int $id, string $status): \WC_Product

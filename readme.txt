@@ -45,6 +45,7 @@ The AI, indexing and ranking run on the Appinio cloud service. The plugin connec
 * Sync all products — sends your whole catalog in background batches with a live progress bar, and removes unpublished products from the search.
 * Rich field mapping — title, description, price, sale/compare-at price, currency, image, stock, SKU, categories, tags, rating, review count, brand and product attributes.
 * Variable and grouped products — the parent is indexed with min/max variation price and aggregated attributes; grouped products include their children.
+* Product Bundles — bundles are indexed with the bundle price range and the products they contain.
 * AI search window — opens from your store's search field. The plugin finds the search field of most themes by itself.
 * AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If Appinio does not answer, the page shows your standard results.
 * Keep your standard search — choose "Only the AI search button", and your search field works as before.
@@ -130,7 +131,7 @@ No. Syncing happens in the background via Action Scheduler. The search widget lo
 
 = Does it handle variable and grouped products? =
 
-Yes. Variable products are indexed as the parent with min/max variation prices and aggregated attributes. Grouped products include their children.
+Yes. Variable products are indexed as the parent with min/max variation prices and aggregated attributes. Grouped products include their children. Bundles from the Product Bundles extension are indexed with the bundle price range and the products they contain.
 
 = How does real-time sync avoid duplicate API calls? =
 

@@ -24,6 +24,11 @@ if (! interface_exists('WC_Product_Variable')) {
     interface WC_Product_Variable extends WC_Product {}
 }
 
+// Product Bundles extension (WooCommerce.com) — the mapper's `instanceof WC_Product_Bundle` branch.
+if (! interface_exists('WC_Product_Bundle')) {
+    interface WC_Product_Bundle extends WC_Product {}
+}
+
 // Minimal WP_Query so Mockery mocks satisfy the SearchResults `\WP_Query` type-hint.
 if (! class_exists('WP_Query')) {
     class WP_Query

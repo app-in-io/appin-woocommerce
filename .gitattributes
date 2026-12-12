@@ -20,6 +20,7 @@
 /CHANGELOG.md     export-ignore
 /README.md        export-ignore
 /CLAUDE.md        export-ignore
+/docs             export-ignore
 /.distignore-woo  export-ignore
 /phpcs.xml.dist   export-ignore
 # Admin app sources and toolchain: the zip ships only admin/build, which is not in git
