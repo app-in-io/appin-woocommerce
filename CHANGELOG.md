@@ -8,16 +8,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
-- **Colours of the AI search window.** The Widget tab (card "Look") has three new colour fields:
-  accent, background and text (`appinio_widget_accent_color`, `appinio_widget_background_color`,
-  `appinio_widget_text_color`). The store owner matches the search window to the brand without
-  CSS. `Frontend\SearchWidget::enqueueStyle()` prints one inline rule on `semantic-search`. An
-  own accent or background also gives the soft background and the border of the product under
-  the pointer; an own background or text colour also gives the lines, placeholders, secondary
-  text and the error box (`color-mix()` with the current surface, so the light and the dark
-  theme both work). The colours apply to both themes: a picked colour is stored even when it
-  equals the default of the current theme, only "Clear" goes back to the default. The admin
-  preview shows them live. Translated in all locales.
+- **Colours of the AI search window.** The Widget tab (card "Search window look") has three new
+  colour fields: accent, background and text (`appinio_widget_accent_color`,
+  `appinio_widget_background_color`, `appinio_widget_text_color`). The store owner matches the
+  search window to the brand without CSS. `Frontend\SearchWidget::enqueueStyle()` prints one
+  inline rule on `semantic-search`. An own accent or background also gives the soft background and
+  the border of the product under the pointer; an own background or text colour also gives the
+  lines, placeholders, secondary text and the error box (`color-mix()` with the current surface,
+  so the light and the dark theme both work). The colours apply to both themes: a picked colour is
+  stored even when it equals the default of the current theme, only "Clear" goes back to the
+  default. The admin preview shows them live. Translated in all locales.
 - **Product Bundles support.** Stores with the WooCommerce.com extension Product Bundles get
   their bundles in the AI search with the right price and stock:
   - "Sync all products" sends products of type `bundle` when the extension is active.
@@ -31,8 +31,27 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
     inside it is saved, moved to the trash or deleted. A sync of a bundle does not queue
     the same bundle again.
 
+### Changed
+
+- **The look settings on the Widget tab are two cards.** The card "Look" was one long list of
+  colours: a store owner could not see where the search window settings end and the button
+  settings start. Now the card "Search window look" holds the theme and the window colours, and
+  the card "AI search button look" holds the label, colours and icon of the button. The order
+  follows the preview. The help text of "Widget theme" now says that the theme changes only the
+  search window, not the AI search button. No option key changed; saved values stay. Translated
+  in all locales.
+
 ### Fixed
 
+- **A colour field with no stored colour no longer reads "Custom".** The five colour fields on the
+  Widget tab (accent, background and text of the search window, colour and text colour of the
+  button) passed the default colour to the colour picker when no colour was stored. The field
+  then read "Custom #37B7FF" after "Clear", and a store owner thought that a colour was set. Now
+  an empty field gets no value: the colour picker shows its own empty state ("No color
+  selected") and "Clear" is off. A line below the field names the default that applies ("No
+  colour set. The default applies: #1E293B."; with the theme "Auto", "The theme colour
+  applies." when the light and the dark default differ). Storage did not change. Translated in
+  all locales.
 - **The AI results page no longer shows "0 results" for a slow search.** The results page
   waited 5 s for the AI search. A search for 100 products took 10–17 s, so the page fell back
   to the native WordPress search, which found nothing. The page now waits up to 20 s (one

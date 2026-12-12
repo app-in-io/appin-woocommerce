@@ -17,7 +17,7 @@ import {
 	SelectControl,
 	TextControl,
 } from '@wordpress/components';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	hasChanges,
 	needsButton,
@@ -142,6 +142,38 @@ function summaryTexts() {
  */
 function ownColour( value, fallback ) {
 	return ! value || value.toLowerCase() === fallback ? '' : value;
+}
+
+/**
+ * The line below a colour field with no stored colour: the default applies. The field
+ * itself reads "No color selected" (ColorPalette without a value).
+ *
+ * @param {{value: string, fallback: ?string}} props The stored colour ('' when none) and
+ *                                                   the default; null when it depends on
+ *                                                   the store ("Auto").
+ */
+function DefaultHint( { value, fallback } ) {
+	if ( value ) {
+		return null;
+	}
+
+	return (
+		<p className="description">
+			{ fallback
+				? sprintf(
+						/* translators: %s: a colour code, e.g. #1E293B. */
+						__(
+							'No colour set. The default applies: %s.',
+							'appinio-search'
+						),
+						fallback.toUpperCase()
+					)
+				: __(
+						'No colour set. The theme colour applies.',
+						'appinio-search'
+					) }
+		</p>
+	);
 }
 
 /**
@@ -426,24 +458,38 @@ export default function WidgetPanel( {
 		];
 
 	/**
+	 * The default of a search window colour under the current theme. Null with "Auto" when
+	 * the light and the dark default differ: then the store decides.
+	 *
+	 * @param {string} key accent, background or text.
+	 * @return {?string} Colour or null.
+	 */
+	const windowDefault = ( key ) =>
+		values.appinio_widget_theme === 'auto' &&
+		WINDOW_DEFAULTS.light[ key ] !== WINDOW_DEFAULTS.dark[ key ]
+			? null
+			: windowDefaults[ key ];
+
+	/**
 	 * A colour field of the search window. Only "Clear" stores '' (the default). A picked
 	 * colour is stored even when it equals the default of the current theme: it applies to
 	 * the light and the dark theme, so white stays white on a dark store too.
 	 *
-	 * @param {string} option   The option name.
-	 * @param {string} fallback The default colour of the current theme, shown while empty.
-	 * @param {string} legend   The field label.
-	 * @param {string} help     The text below the field.
+	 * @param {string}  option   The option name.
+	 * @param {?string} fallback The default colour of the current theme, named while empty.
+	 * @param {string}  legend   The field label.
+	 * @param {string}  help     The text below the field.
 	 */
 	const windowColour = ( option, fallback, legend, help ) => (
 		<fieldset className="appinio-color">
 			<legend>{ legend }</legend>
 			<ColorPalette
 				colors={ [] }
-				value={ values[ option ] || fallback }
+				value={ values[ option ] || undefined }
 				onChange={ ( value ) => set( { [ option ]: value || '' } ) }
 				clearable
 			/>
+			<DefaultHint value={ values[ option ] } fallback={ fallback } />
 			<p className="description">{ help }</p>
 		</fieldset>
 	);
@@ -746,19 +792,14 @@ export default function WidgetPanel( {
 					) }
 
 				{ card(
-					__( 'Look', 'appinio-search' ),
+					__( 'Search window look', 'appinio-search' ),
 					<Fragment>
-						{ ! compact && (
-							<h3 className="appinio-subtitle">
-								{ __( 'Search window', 'appinio-search' ) }
-							</h3>
-						) }
 						<SelectControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							label={ __( 'Widget theme', 'appinio-search' ) }
 							help={ __(
-								'Light or dark search window, for both ways: the search field and the button. "Auto" follows the background of your store. Your own colours below change the colours of the theme.',
+								'The light or dark look of the search window. "Auto" follows the background of your store. The theme does not change the AI search button.',
 								'appinio-search'
 							) }
 							value={ values.appinio_widget_theme }
@@ -788,7 +829,7 @@ export default function WidgetPanel( {
 								<div className="appinio-colors">
 									{ windowColour(
 										'appinio_widget_accent_color',
-										windowDefaults.accent,
+										windowDefault( 'accent' ),
 										__( 'Accent colour', 'appinio-search' ),
 										__(
 											'Prices, links and the product under the pointer. The default is blue.',
@@ -797,7 +838,7 @@ export default function WidgetPanel( {
 									) }
 									{ windowColour(
 										'appinio_widget_background_color',
-										windowDefaults.background,
+										windowDefault( 'background' ),
 										__(
 											'Background colour',
 											'appinio-search'
@@ -809,7 +850,7 @@ export default function WidgetPanel( {
 									) }
 									{ windowColour(
 										'appinio_widget_text_color',
-										windowDefaults.text,
+										windowDefault( 'text' ),
 										__( 'Text colour', 'appinio-search' ),
 										__(
 											'The text of the search window. The default follows the theme.',
@@ -823,147 +864,148 @@ export default function WidgetPanel( {
 										'appinio-search'
 									) }
 								</p>
-								<h3 className="appinio-subtitle">
-									{ __(
-										'AI search button',
-										'appinio-search'
-									) }
-								</h3>
-								<TextControl
-									__next40pxDefaultSize
-									__nextHasNoMarginBottom
-									label={ __(
-										'Button label',
-										'appinio-search'
-									) }
-									help={ __(
-										'Leave empty to show "AI search" in the language of the visitor.',
-										'appinio-search'
-									) }
-									value={ values.appinio_button_label }
-									onChange={ ( value ) =>
-										set( { appinio_button_label: value } )
-									}
-								/>
-								<div className="appinio-colors">
-									<fieldset className="appinio-color">
-										<legend>
-											{ __(
-												'Button colour',
-												'appinio-search'
-											) }
-										</legend>
-										<ColorPalette
-											colors={ [] }
-											value={
-												values.appinio_button_color ||
-												DEFAULT_BACKGROUND
-											}
-											onChange={ ( value ) =>
-												set( {
-													appinio_button_color:
-														ownColour(
-															value,
-															DEFAULT_BACKGROUND
-														),
-												} )
-											}
-											clearable
-										/>
-										<p className="description">
-											{ __(
-												'The default is blue. Clear the colour to go back to it.',
-												'appinio-search'
-											) }
-										</p>
-									</fieldset>
-									<fieldset className="appinio-color">
-										<legend>
-											{ __(
-												'Button text colour',
-												'appinio-search'
-											) }
-										</legend>
-										<ColorPalette
-											colors={ [] }
-											value={
-												values.appinio_button_text_color ||
-												DEFAULT_TEXT
-											}
-											onChange={ ( value ) =>
-												set( {
-													appinio_button_text_color:
-														ownColour(
-															value,
-															DEFAULT_TEXT
-														),
-												} )
-											}
-											clearable
-										/>
-										<p className="description">
-											{ __(
-												'The default is white. Clear the colour to go back to it.',
-												'appinio-search'
-											) }
-										</p>
-									</fieldset>
-								</div>
-								<fieldset className="appinio-icon">
-									<legend>
-										{ __(
-											'Button icon',
-											'appinio-search'
-										) }
-									</legend>
-									<div className="appinio-actions">
-										<Button
-											__next40pxDefaultSize
-											variant="secondary"
-											onClick={ () =>
-												chooseIcon( ( { id, url } ) =>
-													set( {
-														appinio_button_icon: id,
-														icon_url: url,
-													} )
-												)
-											}
-										>
-											{ __(
-												'Choose icon',
-												'appinio-search'
-											) }
-										</Button>
-										{ values.appinio_button_icon > 0 && (
-											<Button
-												__next40pxDefaultSize
-												variant="link"
-												isDestructive
-												onClick={ () =>
-													set( {
-														appinio_button_icon: 0,
-														icon_url: '',
-													} )
-												}
-											>
-												{ __(
-													'Remove',
-													'appinio-search'
-												) }
-											</Button>
-										) }
-									</div>
-									<p className="description">
-										{ __(
-											'Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels.',
-											'appinio-search'
-										) }
-									</p>
-								</fieldset>
 							</Fragment>
 						) }
 					</Fragment>
 				) }
+
+				{ ! compact &&
+					card(
+						__( 'AI search button look', 'appinio-search' ),
+						<Fragment>
+							<TextControl
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+								label={ __( 'Button label', 'appinio-search' ) }
+								help={ __(
+									'Leave empty to show "AI search" in the language of the visitor.',
+									'appinio-search'
+								) }
+								value={ values.appinio_button_label }
+								onChange={ ( value ) =>
+									set( { appinio_button_label: value } )
+								}
+							/>
+							<div className="appinio-colors">
+								<fieldset className="appinio-color">
+									<legend>
+										{ __(
+											'Button colour',
+											'appinio-search'
+										) }
+									</legend>
+									<ColorPalette
+										colors={ [] }
+										value={
+											values.appinio_button_color ||
+											undefined
+										}
+										onChange={ ( value ) =>
+											set( {
+												appinio_button_color: ownColour(
+													value,
+													DEFAULT_BACKGROUND
+												),
+											} )
+										}
+										clearable
+									/>
+									<DefaultHint
+										value={ values.appinio_button_color }
+										fallback={ DEFAULT_BACKGROUND }
+									/>
+									<p className="description">
+										{ __(
+											'The default is blue. Clear the colour to go back to it.',
+											'appinio-search'
+										) }
+									</p>
+								</fieldset>
+								<fieldset className="appinio-color">
+									<legend>
+										{ __(
+											'Button text colour',
+											'appinio-search'
+										) }
+									</legend>
+									<ColorPalette
+										colors={ [] }
+										value={
+											values.appinio_button_text_color ||
+											undefined
+										}
+										onChange={ ( value ) =>
+											set( {
+												appinio_button_text_color:
+													ownColour(
+														value,
+														DEFAULT_TEXT
+													),
+											} )
+										}
+										clearable
+									/>
+									<DefaultHint
+										value={
+											values.appinio_button_text_color
+										}
+										fallback={ DEFAULT_TEXT }
+									/>
+									<p className="description">
+										{ __(
+											'The default is white. Clear the colour to go back to it.',
+											'appinio-search'
+										) }
+									</p>
+								</fieldset>
+							</div>
+							<fieldset className="appinio-icon">
+								<legend>
+									{ __( 'Button icon', 'appinio-search' ) }
+								</legend>
+								<div className="appinio-actions">
+									<Button
+										__next40pxDefaultSize
+										variant="secondary"
+										onClick={ () =>
+											chooseIcon( ( { id, url } ) =>
+												set( {
+													appinio_button_icon: id,
+													icon_url: url,
+												} )
+											)
+										}
+									>
+										{ __(
+											'Choose icon',
+											'appinio-search'
+										) }
+									</Button>
+									{ values.appinio_button_icon > 0 && (
+										<Button
+											__next40pxDefaultSize
+											variant="link"
+											isDestructive
+											onClick={ () =>
+												set( {
+													appinio_button_icon: 0,
+													icon_url: '',
+												} )
+											}
+										>
+											{ __( 'Remove', 'appinio-search' ) }
+										</Button>
+									) }
+								</div>
+								<p className="description">
+									{ __(
+										'Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels.',
+										'appinio-search'
+									) }
+								</p>
+							</fieldset>
+						</Fragment>
+					) }
 
 				<div
 					className={ `appinio-actions${

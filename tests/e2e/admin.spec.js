@@ -279,6 +279,30 @@ test.describe( 'connected: the tabs', () => {
 		expect( option( 'appinio_search_selector' ) ).toBe( '#site-search' );
 	} );
 
+	test( 'a colour field without a stored colour reads as the default', async ( { page } ) => {
+		wp( 'eval', `update_option( 'appinio_widget_theme', 'dark' ); update_option( 'appinio_widget_accent_color', '#ff0000' );` );
+		await page.goto( `${ PAGE }&tab=widget` );
+
+		const field = ( legend ) => page.locator( '.appinio-color' ).filter( { hasText: legend } );
+
+		await expect( field( 'Background colour' ) ).toContainText( 'No color selected' );
+		await expect( field( 'Background colour' ) ).toContainText( 'No colour set. The default applies: #1E293B.' );
+		await expect( field( 'Button colour' ) ).toContainText( 'No colour set. The default applies: #37B7FF.' );
+		await expect( field( 'Accent colour' ) ).toContainText( 'Custom' );
+		await expect( field( 'Accent colour' ) ).not.toContainText( 'No colour set' );
+
+		await field( 'Accent colour' ).getByRole( 'button', { name: 'Clear' } ).click();
+		await expect( field( 'Accent colour' ) ).toContainText( 'No color selected' );
+		await expect( field( 'Accent colour' ) ).toContainText( 'No colour set. The default applies: #37B7FF.' );
+
+		await page.getByLabel( 'Widget theme' ).selectOption( 'auto' );
+		await expect( field( 'Background colour' ) ).toContainText( 'No colour set. The theme colour applies.' );
+
+		await page.getByRole( 'button', { name: 'Save changes' } ).click();
+		await expect( notice( page, 'Settings saved.' ) ).toBeVisible();
+		expect( option( 'appinio_widget_accent_color' ) ).toBe( '' );
+	} );
+
 	test( 'puts the decisions first and the look last', async ( { page } ) => {
 		await page.goto( `${ PAGE }&tab=widget` );
 
@@ -286,7 +310,8 @@ test.describe( 'connected: the tabs', () => {
 			'How visitors open the AI search',
 			'Search results',
 			'Add the AI search button',
-			'Look',
+			'Search window look',
+			'AI search button look',
 		] );
 		await expect( page.getByRole( 'radio', { name: 'Search field and AI search button' } ) ).toBeChecked();
 		await expect( page.locator( '.appinio-summary' ) ).toContainText( 'A click in the search field opens the AI search.' );
