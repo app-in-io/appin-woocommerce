@@ -1,0 +1,1630 @@
+# Appinio Search translation.
+# Copyright (C) 2026 appinio
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Appinio Search 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
+"POT-Creation-Date: 2026-12-10T10:57:39+00:00\n"
+"Last-Translator: Appinio <hello@app-in.io>\n"
+"Language-Team: Deutsch\n"
+"Language: de_DE_formal\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: appinio-search\n"
+
+#. Plugin Name of the plugin
+#: appinio-search.php
+msgid ""
+"Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
+msgstr ""
+"Appinio Search – KI-gestützte semantische und mehrsprachige Produktsuche für "
+"WooCommerce"
+
+#. Plugin URI of the plugin
+#: appinio-search.php
+msgid "https://app-in.io/woocommerce"
+msgstr "https://app-in.io/woocommerce"
+
+#. Description of the plugin
+#: appinio-search.php
+msgid ""
+"Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk "
+"sync."
+msgstr ""
+"Synchronisiere WooCommerce-Produkte mit der Appinio-KI-Suche. Echtzeit-Hooks "
+"+ Massensynchronisierung."
+
+#. Author of the plugin
+#: appinio-search.php
+msgid "appinio"
+msgstr "appinio"
+
+#: inio-search.php:49
+msgid "Appinio Search requires WooCommerce to be installed and active."
+msgstr ""
+"Appinio Search erfordert, dass WooCommerce installiert und aktiviert ist."
+
+#: src/Admin/QuotaNotice.php:44
+msgid ""
+"Appinio Search: your store has used its whole monthly allowance. Search can "
+"stop until the allowance resets. Upgrade the plan to keep it running."
+msgstr ""
+"Appinio Search: Ihr Shop hat sein gesamtes monatliches Kontingent "
+"verbraucht. Die Suche kann aussetzen, bis das Kontingent zurückgesetzt wird. "
+"Upgraden Sie den Tarif, damit sie weiterläuft."
+
+#: src/Admin/QuotaNotice.php:45
+msgid ""
+"Appinio Search: your store has used more than 80% of its monthly allowance."
+msgstr ""
+"Appinio Search: Ihr Shop hat mehr als 80% seines monatlichen Kontingents "
+"verbraucht."
+
+#: src/Admin/QuotaNotice.php:52
+msgid "See your plan"
+msgstr "Ihren Tarif ansehen"
+
+#: src/Admin/SettingsPage.php:58
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Admin/SettingsPage.php:70 src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:83
+msgid "Appinio Search"
+msgstr "Appinio Search"
+
+#: src/Admin/SettingsPage.php:138
+msgid "The admin app of Appinio Search is missing. Reinstall the plugin."
+msgstr ""
+"Die Admin-App von Appinio Search fehlt. Installieren Sie das Plugin neu."
+
+#: src/Rest/BillingController.php:41
+msgid "Could not load your plan. Please try again in a moment."
+msgstr ""
+"Ihr Tarif konnte nicht geladen werden. Bitte versuchen Sie es gleich noch "
+"einmal."
+
+#: src/Rest/BillingController.php:78
+msgid ""
+"A Pro subscription is already active, or a purchase is in progress. Reload "
+"this page in a minute."
+msgstr ""
+"Ein Pro-Abonnement ist bereits aktiv, oder ein Kauf läuft gerade. Laden Sie "
+"diese Seite in einer Minute neu."
+
+#: src/Rest/BillingController.php:79
+msgid ""
+"Your Appinio account already pays through another billing method. Please "
+"contact Appinio support."
+msgstr ""
+"Ihr Appinio-Konto zahlt bereits über eine andere Zahlungsart. Bitte wenden "
+"Sie sich an den Appinio-Support."
+
+#: src/Rest/BillingController.php:80
+msgid ""
+"This store's address does not match your Appinio account. Please contact "
+"Appinio support."
+msgstr ""
+"Die Adresse dieses Shops passt nicht zu Ihrem Appinio-Konto. Bitte wenden "
+"Sie sich an den Appinio-Support."
+
+#: src/Rest/BillingController.php:81
+msgid ""
+"Confirm your account email first: open the link in the email from Appinio."
+msgstr ""
+"Bestätigen Sie zuerst die E-Mail-Adresse Ihres Kontos: Öffnen Sie den Link "
+"in der E-Mail von Appinio."
+
+#: src/Rest/BillingController.php:82
+msgid "This build manages payment on WooCommerce.com."
+msgstr "In dieser Version wird die Zahlung über WooCommerce.com abgewickelt."
+
+#: src/Rest/BillingController.php:83 admin/src/components/BillingSection.js:47
+msgid "Could not reach the payment page. Please try again in a few minutes."
+msgstr ""
+"Die Zahlungsseite ist nicht erreichbar. Bitte versuchen Sie es in einigen "
+"Minuten noch einmal."
+
+#: src/Rest/BillingController.php:84
+msgid ""
+"Payment is not available for this store right now. Please contact Appinio "
+"support."
+msgstr ""
+"Die Zahlung ist für diesen Shop derzeit nicht verfügbar. Bitte wenden Sie "
+"sich an den Appinio-Support."
+
+#: src/Rest/ConnectController.php:54
+msgid ""
+"Please agree to the Terms of Service, Privacy Policy, Data Processing "
+"Agreement and WooCommerce Service Terms to continue."
+msgstr ""
+"Bitte stimmen Sie den Nutzungsbedingungen, der Datenschutzerklärung, dem "
+"Auftragsverarbeitungsvertrag und den WooCommerce-Servicebedingungen zu, um "
+"fortzufahren."
+
+#: src/Rest/ConnectController.php:61
+msgid "Please enter a valid email address."
+msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+
+#: src/Rest/ConnectController.php:84
+msgid "That email or store address looks invalid. Please check and try again."
+msgstr ""
+"Diese E-Mail- oder Shop-Adresse scheint ungültig zu sein. Bitte prüfen Sie "
+"sie und versuchen Sie es erneut."
+
+#: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
+msgid "Could not reach Appinio. Please try again in a moment."
+msgstr ""
+"Appinio ist nicht erreichbar. Bitte versuchen Sie es gleich noch einmal."
+
+#: src/Rest/ConnectController.php:96
+msgid "Your code has expired. Please start again."
+msgstr "Ihr Code ist abgelaufen. Bitte beginnen Sie von vorn."
+
+#: src/Rest/ConnectController.php:102
+msgid "Enter the 6-digit code from the email."
+msgstr "Geben Sie den 6-stelligen Code aus der E-Mail ein."
+
+#: src/Rest/ConnectController.php:122
+msgid "That code is invalid or expired. Check the email or request a new code."
+msgstr ""
+"Dieser Code ist ungültig oder abgelaufen. Prüfen Sie die E-Mail oder fordern "
+"Sie einen neuen Code an."
+
+#: src/Rest/ConnectController.php:123
+msgid ""
+"Your Appinio account already has a store. Each subscription covers one "
+"store. Write to support@app-in.io to add more."
+msgstr ""
+"Ihr Appinio-Konto hat bereits einen Shop. Jedes Abonnement gilt für einen "
+"Shop. Schreiben Sie an support@app-in.io, um weitere hinzuzufügen."
+
+#: src/Rest/ConnectController.php:126
+msgid ""
+"Could not reach Appinio to verify the code. Please try again in a moment."
+msgstr ""
+"Appinio ist zur Prüfung des Codes nicht erreichbar. Bitte versuchen Sie es "
+"gleich noch einmal."
+
+#: src/Rest/ConnectController.php:146
+msgid "This is the public key. Paste the secret key: it starts with \"sk_\"."
+msgstr ""
+"Dies ist der öffentliche Schlüssel. Fügen Sie den geheimen Schlüssel ein: Er "
+"beginnt mit „sk_“."
+
+#: src/Rest/ConnectController.php:150
+msgid "Paste the secret key: it starts with \"sk_\"."
+msgstr "Fügen Sie den geheimen Schlüssel ein: Er beginnt mit „sk_“."
+
+#: src/Rest/ConnectController.php:156
+msgid ""
+"Appinio did not accept this key. Check that you copied the whole secret key."
+msgstr ""
+"Appinio hat diesen Schlüssel nicht akzeptiert. Prüfen Sie, ob Sie den "
+"gesamten geheimen Schlüssel kopiert haben."
+
+#: src/Rest/ConnectController.php:190
+msgid ""
+"Another Appinio integration manages this store (for example the Shopify "
+"app). Write to support@app-in.io."
+msgstr ""
+"Eine andere Appinio-Integration verwaltet diesen Shop (zum Beispiel die "
+"Shopify-App). Schreiben Sie an support@app-in.io."
+
+#: src/Rest/RestController.php:73
+msgid ""
+"Appinio did not accept the saved key. Disconnect and connect the store again."
+msgstr ""
+"Appinio hat den gespeicherten Schlüssel nicht akzeptiert. Trennen Sie den "
+"Shop und verbinden Sie ihn erneut."
+
+#: src/Rest/RestController.php:77
+msgid ""
+"Your Appinio account or this store is paused. Write to support@app-in.io."
+msgstr ""
+"Ihr Appinio-Konto oder dieser Shop ist pausiert. Schreiben Sie an "
+"support@app-in.io."
+
+#: src/Rest/RestController.php:81
+msgid "Appinio did not accept these values. Check the fields and try again."
+msgstr ""
+"Appinio hat diese Werte nicht akzeptiert. Prüfen Sie die Felder und "
+"versuchen Sie es erneut."
+
+#: src/Rest/RestController.php:90
+msgid ""
+"Appinio refused the request. Please try again or write to support@app-in.io."
+msgstr ""
+"Appinio hat die Anfrage abgelehnt. Bitte versuchen Sie es erneut oder "
+"schreiben Sie an support@app-in.io."
+
+#: src/Rest/SyncController.php:49
+msgid "Connect the store first."
+msgstr "Verbinden Sie zuerst den Shop."
+
+#: src/Rest/SyncController.php:53
+msgid "A bulk operation is already running. Please wait for it to finish."
+msgstr ""
+"Ein Massenvorgang läuft bereits. Bitte warten Sie, bis er abgeschlossen ist."
+
+#: admin/src/App.js:60
+msgid "Could not load the settings."
+msgstr "Die Einstellungen konnten nicht geladen werden."
+
+#: admin/src/App.js:90 admin/src/components/Wizard.js:143
+msgid "Could not save the settings."
+msgstr "Die Einstellungen konnten nicht gespeichert werden."
+
+#: admin/src/App.js:106
+msgid ""
+"The store is disconnected. To connect it again, use the email address of the "
+"Appinio account: you get new keys, and your index and plan stay."
+msgstr ""
+"Der Shop ist getrennt. Um ihn erneut zu verbinden, verwenden Sie die E-Mail-"
+"Adresse des Appinio-Kontos: Sie erhalten neue Schlüssel, und Ihr Index und "
+"Ihr Tarif bleiben erhalten."
+
+#: admin/src/App.js:134
+msgid "Sync"
+msgstr "Synchronisierung"
+
+#: admin/src/App.js:135
+msgid "Plan & account"
+msgstr "Tarif & Konto"
+
+#: admin/src/App.js:136
+msgid "Widget"
+msgstr "Widget"
+
+#: admin/src/App.js:147
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: admin/src/App.js:197
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+#: admin/src/App.js:207
+msgid "Product sync"
+msgstr "Produktsynchronisierung"
+
+#. translators: 1: plan name, 2: monthly price.
+#: admin/src/components/BillingSection.js:87
+msgid ""
+"%1$s: more searches and AI answers, %2$s a month. Stripe takes the payment "
+"and asks for your billing address and VAT number."
+msgstr ""
+"%1$s: mehr Suchanfragen und KI-Antworten, %2$s pro Monat. Stripe wickelt die "
+"Zahlung ab und fragt nach Ihrer Rechnungsadresse und USt-IdNr."
+
+#. translators: %s: plan name.
+#: admin/src/components/BillingSection.js:96
+msgid ""
+"%s: more searches and AI answers. Stripe takes the payment and asks for your "
+"billing address and VAT number."
+msgstr ""
+"%s: mehr Suchanfragen und KI-Antworten. Stripe wickelt die Zahlung ab und "
+"fragt nach Ihrer Rechnungsadresse und USt-IdNr."
+
+#. translators: %s: plan name.
+#: admin/src/components/BillingSection.js:123
+msgid "Upgrade to %s"
+msgstr "Auf %s upgraden"
+
+#: admin/src/components/BillingSection.js:126
+msgid "Upgrade"
+msgstr "Upgraden"
+
+#: admin/src/components/BillingSection.js:144
+msgid "Manage payment and invoices"
+msgstr "Zahlung und Rechnungen verwalten"
+
+#: admin/src/components/BillingSection.js:166
+#: admin/src/components/BillingSection.js:357
+#: admin/src/components/BillingSection.js:391
+msgid "Cancel subscription"
+msgstr "Abonnement kündigen"
+
+#. translators: %s: support email address.
+#: admin/src/components/BillingSection.js:174
+msgid ""
+"Stripe opens in this tab. Your card, invoices and cancellation are there. A "
+"cancelled plan stays active until the end of the paid month. To change the "
+"billing address or VAT number, write to %s."
+msgstr ""
+"Stripe öffnet sich in diesem Tab. Dort finden Sie Ihre Karte, Ihre "
+"Rechnungen und die Kündigung. Ein gekündigter Tarif bleibt bis zum Ende des "
+"bezahlten Monats aktiv. Um die Rechnungsadresse oder die USt-IdNr. zu "
+"ändern, schreiben Sie an %s."
+
+#. translators: %s: support email address.
+#: admin/src/components/BillingSection.js:188
+msgid "Your plan is managed by Appinio support. Write to %s to change it."
+msgstr ""
+"Ihr Tarif wird vom Appinio-Support verwaltet. Schreiben Sie an %s, um ihn zu "
+"ändern."
+
+#: admin/src/components/BillingSection.js:220
+msgid "Could not load your plan. Please reload the page in a moment."
+msgstr ""
+"Ihr Tarif konnte nicht geladen werden. Bitte laden Sie die Seite gleich neu."
+
+#: admin/src/components/BillingSection.js:249
+msgid ""
+"Your subscription is canceled. Pro stays active until the end of the paid "
+"month."
+msgstr ""
+"Ihr Abonnement ist gekündigt. Pro bleibt bis zum Ende des bezahlten Monats "
+"aktiv."
+
+#: admin/src/components/BillingSection.js:271
+msgid ""
+"Payment pending: WooCommerce.com is confirming your purchase. Reload this "
+"page in a minute."
+msgstr ""
+"Zahlung ausstehend: WooCommerce.com bestätigt Ihren Kauf. Laden Sie diese "
+"Seite in einer Minute neu."
+
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:281
+#: admin/src/components/SubscriptionTab.js:287
+msgid "Trial ends %s."
+msgstr "Die Testphase endet am %s."
+
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:290
+msgid "Billed by WooCommerce.com. Next payment: %s."
+msgstr "Abgerechnet über WooCommerce.com. Nächste Zahlung: %s."
+
+#: admin/src/components/BillingSection.js:300
+msgid ""
+"WooCommerce.com could not take the last payment and will try again. Check "
+"your payment method on WooCommerce.com."
+msgstr ""
+"WooCommerce.com konnte die letzte Zahlung nicht einziehen und versucht es "
+"erneut. Prüfen Sie Ihre Zahlungsmethode auf WooCommerce.com."
+
+#. translators: %s: date.
+#: admin/src/components/BillingSection.js:310
+msgid "Canceled. Pro stays active until %s."
+msgstr "Gekündigt. Pro bleibt bis %s aktiv."
+
+#. translators: %s: monthly price in US dollars.
+#: admin/src/components/BillingSection.js:322
+msgid ""
+"Pro: more searches and up to 3 stores, %s a month, billed by WooCommerce.com."
+msgstr ""
+"Pro: mehr Suchanfragen und bis zu 3 Shops, %s pro Monat, abgerechnet über "
+"WooCommerce.com."
+
+#: admin/src/components/BillingSection.js:346
+msgid "Upgrade to Pro"
+msgstr "Auf Pro upgraden"
+
+#: admin/src/components/BillingSection.js:363
+msgid "Cancel your Pro subscription?"
+msgstr "Ihr Pro-Abonnement kündigen?"
+
+#: admin/src/components/BillingSection.js:370
+msgid ""
+"Pro stays active until the end of the paid month. After that the store moves "
+"to the Free plan."
+msgstr ""
+"Pro bleibt bis zum Ende des bezahlten Monats aktiv. Danach wechselt der Shop "
+"in den Free-Tarif."
+
+#: admin/src/components/BillingSection.js:398
+msgid "Keep Pro"
+msgstr "Pro behalten"
+
+#: admin/src/components/ConnectForm.js:71
+msgid "Something went wrong. Please try again."
+msgstr "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+
+#: admin/src/components/ConnectForm.js:125
+msgid ""
+"Appinio adds an AI search to your store. Shoppers describe what they need in "
+"their own words, and the search finds the right products."
+msgstr ""
+"Appinio fügt Ihrem Shop eine KI-Suche hinzu. Kunden beschreiben in eigenen "
+"Worten, was sie brauchen, und die Suche findet die passenden Produkte."
+
+#: admin/src/components/ConnectForm.js:133
+msgid ""
+"Enter the email address of the Appinio account that owns this store. We send "
+"it a code. The code gives this store a new key pair, and the old keys stop "
+"working."
+msgstr ""
+"Geben Sie die E-Mail-Adresse des Appinio-Kontos ein, dem dieser Shop gehört. "
+"Wir senden einen Code an diese Adresse. Mit dem Code erhält dieser Shop ein "
+"neues Schlüsselpaar, und die alten Schlüssel funktionieren nicht mehr."
+
+#: admin/src/components/ConnectForm.js:137
+msgid ""
+"To start, enter your email address. We send you a 6-digit code. A new store "
+"gets a free Appinio account."
+msgstr ""
+"Geben Sie zum Start Ihre E-Mail-Adresse ein. Wir senden Ihnen einen 6-"
+"stelligen Code. Ein neuer Shop erhält ein kostenloses Appinio-Konto."
+
+#: admin/src/components/ConnectForm.js:145
+msgid "Email"
+msgstr "E-Mail"
+
+#: admin/src/components/ConnectForm.js:155
+msgid "Store name"
+msgstr "Shop-Name"
+
+#: admin/src/components/ConnectForm.js:156
+msgid ""
+"The name of your shop. It helps you find this store in your Appinio account."
+msgstr ""
+"Der Name Ihres Shops. So finden Sie diesen Shop in Ihrem Appinio-Konto."
+
+#: admin/src/components/ConnectForm.js:169
+msgid ""
+"I agree to the <terms>Terms of Service</terms>, <privacy>Privacy Policy</"
+"privacy>, <dpa>Data Processing Agreement</dpa> and <woo>WooCommerce Service "
+"Terms</woo>."
+msgstr ""
+"Ich stimme den <terms>Nutzungsbedingungen</terms>, der "
+"<privacy>Datenschutzerklärung</privacy>, dem "
+"<dpa>Auftragsverarbeitungsvertrag</dpa> und den <woo>WooCommerce-"
+"Servicebedingungen</woo> zu."
+
+#: admin/src/components/ConnectForm.js:189
+msgid "Send code"
+msgstr "Code senden"
+
+#: admin/src/components/ConnectForm.js:198
+#: admin/src/components/SubscriptionTab.js:510
+#: admin/src/components/SyncPanel.js:295
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: admin/src/components/ConnectForm.js:204
+msgid "To send the code, agree to the terms above."
+msgstr "Um den Code zu senden, stimmen Sie oben den Bedingungen zu."
+
+#: admin/src/components/ConnectForm.js:212
+msgid "Did Appinio support give you a secret key?"
+msgstr "Hat Ihnen der Appinio-Support einen geheimen Schlüssel gegeben?"
+
+#: admin/src/components/ConnectForm.js:221
+msgid "Enter the key"
+msgstr "Schlüssel eingeben"
+
+#. translators: 1: email address, 2: support email address.
+#: admin/src/components/ConnectForm.js:233
+msgid ""
+"We sent a 6-digit code to %1$s. If this store was registered before, only "
+"the address it was registered with gets a code. No code after a few minutes? "
+"Check the spam folder, use the address you registered with, or write to %2$s."
+msgstr ""
+"Wir haben einen 6-stelligen Code an %1$s gesendet. Wenn dieser Shop schon "
+"einmal registriert war, erhält nur die Adresse, mit der er registriert "
+"wurde, einen Code. Nach einigen Minuten noch kein Code? Prüfen Sie den Spam-"
+"Ordner, verwenden Sie die Adresse, mit der Sie sich registriert haben, oder "
+"schreiben Sie an %2$s."
+
+#: admin/src/components/ConnectForm.js:244
+msgid "Verification code"
+msgstr "Bestätigungscode"
+
+#: admin/src/components/ConnectForm.js:259
+msgid "Verify & connect"
+msgstr "Bestätigen & verbinden"
+
+#. translators: %d: seconds until a new code can be requested.
+#: admin/src/components/ConnectForm.js:270
+msgid "Resend code (%d s)"
+msgstr "Code erneut senden (%d s)"
+
+#: admin/src/components/ConnectForm.js:276
+msgid "Resend code"
+msgstr "Code erneut senden"
+
+#: admin/src/components/ConnectForm.js:284
+msgid "Change email / start over"
+msgstr "E-Mail ändern / neu beginnen"
+
+#: admin/src/components/ConnectForm.js:292
+msgid "To resend the code, start over and agree to the terms again."
+msgstr ""
+"Um den Code erneut zu senden, beginnen Sie neu und stimmen Sie den "
+"Bedingungen erneut zu."
+
+#: admin/src/components/ConnectForm.js:304
+msgid ""
+"Paste the secret key that Appinio support gave you. It starts with \"sk_\". "
+"The public key is filled in for you."
+msgstr ""
+"Fügen Sie den geheimen Schlüssel ein, den Ihnen der Appinio-Support gegeben "
+"hat. Er beginnt mit „sk_“. Der öffentliche Schlüssel wird für Sie ausgefüllt."
+
+#: admin/src/components/ConnectForm.js:312
+#: admin/src/components/SubscriptionTab.js:396
+msgid "Secret key"
+msgstr "Geheimer Schlüssel"
+
+#: admin/src/components/ConnectForm.js:326
+msgid "Connect"
+msgstr "Verbinden"
+
+#: admin/src/components/ConnectForm.js:334
+msgid "Connect with an email code instead"
+msgstr "Stattdessen mit einem E-Mail-Code verbinden"
+
+#: admin/src/components/LlmSection.js:69
+msgid "Could not load the AI provider."
+msgstr "Der KI-Anbieter konnte nicht geladen werden."
+
+#: admin/src/components/LlmSection.js:108
+msgid "Could not save the AI provider."
+msgstr "Der KI-Anbieter konnte nicht gespeichert werden."
+
+#: admin/src/components/LlmSection.js:122
+msgid ""
+"The AI search uses Appinio AI, which your plan includes. Most stores keep "
+"it. To use your own AI account instead, choose its provider and enter its "
+"API key. Then your provider bills the AI costs, and the AI token limit no "
+"longer applies."
+msgstr ""
+"Die KI-Suche nutzt Appinio AI, die in Ihrem Tarif enthalten ist. Die meisten "
+"Shops behalten das bei. Um stattdessen Ihr eigenes KI-Konto zu nutzen, "
+"wählen Sie den Anbieter und geben Sie dessen API-Schlüssel ein. Dann rechnet "
+"Ihr Anbieter die KI-Kosten ab, und das Limit für KI-Tokens entfällt."
+
+#: admin/src/components/LlmSection.js:133
+msgid "AI provider saved."
+msgstr "KI-Anbieter gespeichert."
+
+#: admin/src/components/LlmSection.js:139
+#: admin/src/components/SubscriptionTab.js:329
+msgid "AI provider"
+msgstr "KI-Anbieter"
+
+#: admin/src/components/LlmSection.js:144
+msgid "Appinio AI (included in the plan)"
+msgstr "Appinio AI (im Tarif enthalten)"
+
+#: admin/src/components/LlmSection.js:167
+msgid "API key (required)"
+msgstr "API-Schlüssel (erforderlich)"
+
+#: admin/src/components/LlmSection.js:168
+msgid "API key"
+msgstr "API-Schlüssel"
+
+#. translators: %s: last four characters of the saved key.
+#: admin/src/components/LlmSection.js:179
+msgid ""
+"A key ending in …%s is saved. Leave empty to keep it. Appinio checks a new "
+"key before it saves it."
+msgstr ""
+"Ein Schlüssel mit der Endung …%s ist gespeichert. Leer lassen, um ihn zu "
+"behalten. Appinio prüft einen neuen Schlüssel, bevor es ihn speichert."
+
+#: admin/src/components/LlmSection.js:185
+msgid ""
+"Appinio checks the key with your provider before it saves it. The key is "
+"stored encrypted and is never shown again."
+msgstr ""
+"Appinio prüft den Schlüssel bei Ihrem Anbieter, bevor es ihn speichert. Der "
+"Schlüssel wird verschlüsselt gespeichert und nie wieder angezeigt."
+
+#: admin/src/components/LlmSection.js:194
+msgid "Model"
+msgstr "Modell"
+
+#. translators: %s: model name.
+#: admin/src/components/LlmSection.js:202
+msgid ""
+"Appinio recommends %s for this provider. Change it only when you need "
+"another model of your provider."
+msgstr ""
+"Appinio empfiehlt %s für diesen Anbieter. Ändern Sie es nur, wenn Sie ein "
+"anderes Modell Ihres Anbieters brauchen."
+
+#: admin/src/components/LlmSection.js:208
+msgid "Leave empty for the default model of the provider."
+msgstr "Leer lassen für das Standardmodell des Anbieters."
+
+#: admin/src/components/LlmSection.js:221
+msgid "Endpoint (required)"
+msgstr "Endpunkt (erforderlich)"
+
+#: admin/src/components/LlmSection.js:225
+msgid "Endpoint"
+msgstr "Endpunkt"
+
+#: admin/src/components/LlmSection.js:236
+msgid ""
+"An endpoint is saved. Leave empty to keep it. A new endpoint also needs the "
+"key again."
+msgstr ""
+"Ein Endpunkt ist gespeichert. Leer lassen, um ihn zu behalten. Ein neuer "
+"Endpunkt erfordert auch den Schlüssel erneut."
+
+#: admin/src/components/LlmSection.js:240
+msgid "The https address of your Azure OpenAI resource."
+msgstr "Die https-Adresse Ihrer Azure-OpenAI-Ressource."
+
+#: admin/src/components/LlmSection.js:249
+msgid "API version"
+msgstr "API-Version"
+
+#: admin/src/components/LlmSection.js:256
+msgid "Leave empty for the default version."
+msgstr "Leer lassen für die Standardversion."
+
+#: admin/src/components/LlmSection.js:275
+msgid "Save AI provider"
+msgstr "KI-Anbieter speichern"
+
+#: admin/src/components/StatusLine.js:24 admin/src/components/SyncPanel.js:213
+msgid "Sync all products"
+msgstr "Alle Produkte synchronisieren"
+
+#. translators: 1: products in the search, 2: published products.
+#: admin/src/components/StatusLine.js:34
+msgid ""
+"The AI search has %1$s products, but your store has %2$s published products."
+msgstr ""
+"Die KI-Suche enthält %1$s Produkte, Ihr Shop hat aber %2$s veröffentlichte "
+"Produkte."
+
+#: admin/src/components/StatusLine.js:42
+msgid "Write to support"
+msgstr "An den Support schreiben"
+
+#: admin/src/components/StatusLine.js:50
+msgid ""
+"The setting \"Sync products automatically\" is off, so products that you "
+"unpublished or deleted stayed in the search, and shoppers can still find "
+"them. Turn the setting on and sync all products: the sync also removes the "
+"products that are not published."
+msgstr ""
+"Die Einstellung „Produkte automatisch synchronisieren“ ist aus. Deshalb sind "
+"Produkte, die Sie depubliziert oder gelöscht haben, in der Suche geblieben, "
+"und Kunden finden sie noch. Schalten Sie die Einstellung ein und "
+"synchronisieren Sie alle Produkte: Die Synchronisierung entfernt auch die "
+"Produkte, die nicht veröffentlicht sind."
+
+#: admin/src/components/StatusLine.js:56
+msgid "Turn the setting on and sync all products"
+msgstr "Einstellung einschalten und alle Produkte synchronisieren"
+
+#: admin/src/components/StatusLine.js:77
+msgid ""
+"Shoppers can still find products that are no longer published. Sync all "
+"products: the sync also removes them from the search."
+msgstr ""
+"Kunden finden noch Produkte, die nicht mehr veröffentlicht sind. "
+"Synchronisieren Sie alle Produkte: Die Synchronisierung entfernt sie auch "
+"aus der Suche."
+
+#: admin/src/components/StatusLine.js:86
+msgid ""
+"The last full sync removed every product that is not published. The other "
+"old products were deleted from your store while the plugin or the setting "
+"\"Sync products automatically\" was off, so the plugin cannot find them any "
+"more. Appinio support can remove them."
+msgstr ""
+"Die letzte vollständige Synchronisierung hat alle nicht veröffentlichten "
+"Produkte entfernt. Die übrigen alten Produkte wurden aus Ihrem Shop "
+"gelöscht, als das Plugin oder die Einstellung „Produkte automatisch "
+"synchronisieren“ aus war. Deshalb kann das Plugin sie nicht mehr finden. Der "
+"Appinio-Support kann sie entfernen."
+
+#. translators: %s: number of published products.
+#: admin/src/components/StatusLine.js:100
+msgid ""
+"The AI search works. Shoppers can find all %s of your published products."
+msgstr ""
+"Die KI-Suche funktioniert. Kunden finden alle %s veröffentlichten Produkte."
+
+#: admin/src/components/StatusLine.js:109
+msgid "Open your store"
+msgstr "Shop öffnen"
+
+#: admin/src/components/StatusLine.js:117
+msgid ""
+"Your products are being synced with the AI search: published products are "
+"added, products that are not published are removed. This takes a few "
+"minutes. You can leave this page."
+msgstr ""
+"Ihre Produkte werden mit der KI-Suche synchronisiert: Veröffentlichte "
+"Produkte werden hinzugefügt, nicht veröffentlichte Produkte werden entfernt. "
+"Das dauert ein paar Minuten. Sie können diese Seite verlassen."
+
+#: admin/src/components/StatusLine.js:125
+msgid "Your products are being removed from the AI search."
+msgstr "Ihre Produkte werden aus der KI-Suche entfernt."
+
+#: admin/src/components/StatusLine.js:133
+msgid ""
+"Appinio did not answer, so this page cannot show if the AI search works. Try "
+"again in a few minutes."
+msgstr ""
+"Appinio hat nicht geantwortet, daher kann diese Seite nicht zeigen, ob die "
+"KI-Suche funktioniert. Versuchen Sie es in ein paar Minuten erneut."
+
+#: admin/src/components/StatusLine.js:139
+msgid "Check again"
+msgstr "Erneut prüfen"
+
+#: admin/src/components/StatusLine.js:146
+msgid ""
+"The last update of the AI search did not finish. Some products can be "
+"missing in the search."
+msgstr ""
+"Die letzte Aktualisierung der KI-Suche wurde nicht abgeschlossen. Einige "
+"Produkte können in der Suche fehlen."
+
+#. translators: 1: products in the search, 2: published products.
+#: admin/src/components/StatusLine.js:156
+msgid ""
+"Shoppers can find %1$s of your %2$s published products. The other products "
+"are not in the AI search yet."
+msgstr ""
+"Kunden finden %1$s von %2$s veröffentlichten Produkten. Die anderen Produkte "
+"sind noch nicht in der KI-Suche."
+
+#: admin/src/components/StatusLine.js:168
+msgid ""
+"Your store has no published products yet. Products come into the AI search "
+"when you publish them."
+msgstr ""
+"Ihr Shop hat noch keine veröffentlichten Produkte. Produkte kommen in die KI-"
+"Suche, sobald Sie sie veröffentlichen."
+
+#: admin/src/components/SubscriptionTab.js:45
+msgid "Trial"
+msgstr "Testphase"
+
+#: admin/src/components/SubscriptionTab.js:47
+msgid "Active"
+msgstr "Aktiv"
+
+#: admin/src/components/SubscriptionTab.js:49
+msgid "Payment failed"
+msgstr "Zahlung fehlgeschlagen"
+
+#: admin/src/components/SubscriptionTab.js:51
+msgid "Activating"
+msgstr "Wird aktiviert"
+
+#: admin/src/components/SubscriptionTab.js:53
+msgid "Canceled, active until the end of the period"
+msgstr "Gekündigt, aktiv bis zum Ende des Zeitraums"
+
+#: admin/src/components/SubscriptionTab.js:93
+msgid "Could not load your account. Please reload the page in a moment."
+msgstr ""
+"Ihr Konto konnte nicht geladen werden. Bitte laden Sie die Seite gleich neu."
+
+#: admin/src/components/SubscriptionTab.js:150
+msgid "Could not disconnect the store. Please try again."
+msgstr "Der Shop konnte nicht getrennt werden. Bitte versuchen Sie es erneut."
+
+#: admin/src/components/SubscriptionTab.js:195
+msgid "Your plan"
+msgstr "Ihr Tarif"
+
+#: admin/src/components/SubscriptionTab.js:216
+msgid "Checkout was cancelled. Nothing was charged."
+msgstr "Der Checkout wurde abgebrochen. Es wurde nichts berechnet."
+
+#: admin/src/components/SubscriptionTab.js:226
+msgid ""
+"Payment received. Your plan is being activated. This usually takes a few "
+"seconds."
+msgstr ""
+"Zahlung erhalten. Ihr Tarif wird aktiviert. Das dauert meist nur ein paar "
+"Sekunden."
+
+#. translators: %s: support email address.
+#: admin/src/components/SubscriptionTab.js:238
+msgid ""
+"The activation takes longer than usual. Reload this page later, or write to "
+"<a>%s</a>."
+msgstr ""
+"Die Aktivierung dauert länger als üblich. Laden Sie diese Seite später neu "
+"oder schreiben Sie an <a>%s</a>."
+
+#. translators: %s: plan name.
+#: admin/src/components/SubscriptionTab.js:255
+msgid "Payment done. Your %s plan is active."
+msgstr "Zahlung abgeschlossen. Ihr Tarif %s ist aktiv."
+
+#. translators: %s: number of searches.
+#: admin/src/components/SubscriptionTab.js:267
+msgid ""
+"Includes %s searches a month. When all are used, the AI search can stop "
+"until the counts start again."
+msgstr ""
+"Enthält %s Suchen pro Monat. Wenn alle verbraucht sind, kann die KI-Suche "
+"anhalten, bis die Zählung neu beginnt."
+
+#: admin/src/components/SubscriptionTab.js:277
+msgid "The last payment failed. Update your payment method to keep the plan."
+msgstr ""
+"Die letzte Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre "
+"Zahlungsmethode, um den Tarif zu behalten."
+
+#: admin/src/components/SubscriptionTab.js:303
+msgid "Usage this period"
+msgstr "Nutzung in diesem Zeitraum"
+
+#: admin/src/components/SubscriptionTab.js:314
+#: admin/src/components/SyncPanel.js:242
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: admin/src/components/SubscriptionTab.js:319
+msgid "Most stores never change these settings."
+msgstr "Die meisten Shops ändern diese Einstellungen nie."
+
+#: admin/src/components/SubscriptionTab.js:335
+msgid "Account & keys"
+msgstr "Konto & Schlüssel"
+
+#: admin/src/components/SubscriptionTab.js:342
+msgid "New keys are saved. The old keys no longer work."
+msgstr ""
+"Neue Schlüssel sind gespeichert. Die alten Schlüssel funktionieren nicht "
+"mehr."
+
+#: admin/src/components/SubscriptionTab.js:349
+msgid ""
+"The plugin already uses these keys. You do not need to copy or enter them "
+"anywhere."
+msgstr ""
+"Das Plugin nutzt diese Schlüssel bereits. Sie müssen sie nirgends kopieren "
+"oder eingeben."
+
+#: admin/src/components/SubscriptionTab.js:358
+msgid "Account email"
+msgstr "Konto-E-Mail"
+
+#: admin/src/components/SubscriptionTab.js:367
+msgid "Store domain"
+msgstr "Shop-Domain"
+
+#: admin/src/components/SubscriptionTab.js:376
+msgid "Connected since"
+msgstr "Verbunden seit"
+
+#: admin/src/components/SubscriptionTab.js:388
+msgid "Public key"
+msgstr "Öffentlicher Schlüssel"
+
+#: admin/src/components/SubscriptionTab.js:428
+msgid "Issue new keys"
+msgstr "Neue Schlüssel ausstellen"
+
+#: admin/src/components/SubscriptionTab.js:434
+msgid ""
+"Replaces both keys after a code to the account email. Use it when a key may "
+"have leaked."
+msgstr ""
+"Ersetzt beide Schlüssel nach einem Code an die Konto-E-Mail. Nutzen Sie es, "
+"wenn ein Schlüssel bekannt geworden sein könnte."
+
+#: admin/src/components/SubscriptionTab.js:449
+#: admin/src/components/SubscriptionTab.js:502
+msgid "Disconnect store"
+msgstr "Shop trennen"
+
+#: admin/src/components/SubscriptionTab.js:455
+msgid "Stops sync and search on this store. Your index and plan stay."
+msgstr ""
+"Beendet Synchronisierung und Suche in diesem Shop. Ihr Index und Ihr Tarif "
+"bleiben erhalten."
+
+#. translators: %s: support email address.
+#: admin/src/components/SubscriptionTab.js:470
+msgid "Questions? Write to <a>%s</a>."
+msgstr "Fragen? Schreiben Sie an <a>%s</a>."
+
+#: admin/src/components/SubscriptionTab.js:484
+msgid "Disconnect this store?"
+msgstr "Diesen Shop trennen?"
+
+#: admin/src/components/SubscriptionTab.js:488
+msgid ""
+"Appinio revokes the keys of this store. Products stop syncing and the search "
+"widget stops working. Your index, plan and settings stay. To connect again, "
+"use the email address of the account."
+msgstr ""
+"Appinio widerruft die Schlüssel dieses Shops. Die Produkte werden nicht mehr "
+"synchronisiert, und das Such-Widget funktioniert nicht mehr. Ihr Index, Ihr "
+"Tarif und Ihre Einstellungen bleiben erhalten. Um erneut zu verbinden, "
+"verwenden Sie die E-Mail-Adresse des Kontos."
+
+#: admin/src/components/SyncPanel.js:38
+msgid "Could not load the sync status."
+msgstr "Der Synchronisierungsstatus konnte nicht geladen werden."
+
+#: admin/src/components/SyncPanel.js:54
+msgid "Could not start the operation."
+msgstr "Der Vorgang konnte nicht gestartet werden."
+
+#: admin/src/components/SyncPanel.js:115
+msgid "Published products"
+msgstr "Veröffentlichte Produkte"
+
+#: admin/src/components/SyncPanel.js:119
+msgid "Sent by the plugin"
+msgstr "Vom Plugin gesendet"
+
+#: admin/src/components/SyncPanel.js:123
+msgid "In the AI search"
+msgstr "In der KI-Suche"
+
+#. translators: %s: number of products the search still takes in.
+#: admin/src/components/SyncPanel.js:132
+msgid "(%s still coming)"
+msgstr "(%s folgen noch)"
+
+#: admin/src/components/SyncPanel.js:138
+msgid "Last full sync"
+msgstr "Letzte vollständige Synchronisierung"
+
+#: admin/src/components/SyncPanel.js:140
+msgid "Never"
+msgstr "Nie"
+
+#: admin/src/components/SyncPanel.js:167
+msgid ""
+"The plugin sends your published products to Appinio, so shoppers can find "
+"them with the AI search. Draft, private and trashed products are never sent."
+msgstr ""
+"Das Plugin sendet Ihre veröffentlichten Produkte an Appinio, damit Kunden "
+"sie mit der KI-Suche finden. Entwürfe, private und gelöschte Produkte werden "
+"nie gesendet."
+
+#: admin/src/components/SyncPanel.js:176
+msgid "Removing products from the AI search…"
+msgstr "Produkte werden aus der KI-Suche entfernt…"
+
+#. translators: 1: products sent, 2: published products.
+#: admin/src/components/SyncPanel.js:182
+msgid ""
+"Sending products: %1$s of %2$s. Then the sync removes products that are not "
+"published."
+msgstr ""
+"Produkte werden gesendet: %1$s von %2$s. Danach entfernt die "
+"Synchronisierung Produkte, die nicht veröffentlicht sind."
+
+#. translators: %s: number of products.
+#: admin/src/components/SyncPanel.js:197
+msgid "%s products could not be removed from the AI search in the last run."
+msgstr ""
+"%s Produkte konnten beim letzten Lauf nicht aus der KI-Suche entfernt werden."
+
+#: admin/src/components/SyncPanel.js:216
+msgid ""
+"Sends all published products again. Use it after a large import, or when "
+"products are missing in the search."
+msgstr ""
+"Sendet alle veröffentlichten Produkte erneut. Nutzen Sie es nach einem "
+"großen Import oder wenn Produkte in der Suche fehlen."
+
+#: admin/src/components/SyncPanel.js:225
+msgid "Sync products automatically"
+msgstr "Produkte automatisch synchronisieren"
+
+#: admin/src/components/SyncPanel.js:226
+msgid ""
+"When on, a product is sent a few seconds after you create, change or delete "
+"it. Turn it off only while you run a large import, then run \"Sync all "
+"products\"."
+msgstr ""
+"Wenn aktiviert, wird ein Produkt wenige Sekunden nach dem Erstellen, Ändern "
+"oder Löschen gesendet. Deaktivieren Sie dies nur während eines großen "
+"Imports und führen Sie danach „Alle Produkte synchronisieren“ aus."
+
+#: admin/src/components/SyncPanel.js:237
+msgid "Details"
+msgstr "Details"
+
+#: admin/src/components/SyncPanel.js:252 admin/src/components/SyncPanel.js:288
+msgid "Remove all products"
+msgstr "Alle Produkte entfernen"
+
+#: admin/src/components/SyncPanel.js:255
+msgid ""
+"Removes your products from the AI search, for example before you remove the "
+"plugin. Your store does not change."
+msgstr ""
+"Entfernt Ihre Produkte aus der KI-Suche, zum Beispiel bevor Sie das Plugin "
+"entfernen. Ihr Shop ändert sich nicht."
+
+#: admin/src/components/SyncPanel.js:266
+msgid "Remove all products from the AI search?"
+msgstr "Alle Produkte aus der KI-Suche entfernen?"
+
+#: admin/src/components/SyncPanel.js:273
+msgid ""
+"The AI search finds no products until you sync again. Your store and its "
+"products do not change."
+msgstr ""
+"Die KI-Suche findet keine Produkte, bis Sie erneut synchronisieren. Ihr Shop "
+"und seine Produkte ändern sich nicht."
+
+#. translators: 1: amount used, 2: explanation, e.g. "unlimited (your own key)".
+#: admin/src/components/UsageBars.js:29
+msgid "%1$s used, %2$s"
+msgstr "%1$s verbraucht, %2$s"
+
+#. translators: 1: amount used, 2: monthly limit, 3: percent used.
+#: admin/src/components/UsageBars.js:35
+msgid "%1$s of %2$s (%3$s%%)"
+msgstr "%1$s von %2$s (%3$s%%)"
+
+#: admin/src/components/UsageBars.js:71
+msgid "Searches"
+msgstr "Suchen"
+
+#: admin/src/components/UsageBars.js:73 admin/src/components/UsageBars.js:89
+msgid "unlimited"
+msgstr "unbegrenzt"
+
+#: admin/src/components/UsageBars.js:76
+msgid ""
+"Each search a visitor runs counts as one. If you also use the Appinio chat, "
+"each chat message counts too. Syncing products does not count."
+msgstr ""
+"Jede Suche eines Besuchers zählt als eine. Wenn Sie auch den Appinio-Chat "
+"nutzen, zählt auch jede Chat-Nachricht. Die Synchronisierung von Produkten "
+"zählt nicht."
+
+#: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
+msgid "AI tokens"
+msgstr "KI-Tokens"
+
+#: admin/src/components/UsageBars.js:88
+msgid "unlimited (your own key)"
+msgstr "unbegrenzt (eigener Schlüssel)"
+
+#: admin/src/components/UsageBars.js:93
+msgid ""
+"The amount of text the AI reads and writes to understand searches and answer "
+"in chat. With your own AI key there is no token limit."
+msgstr ""
+"Die Textmenge, die die KI liest und schreibt, um Suchen zu verstehen und im "
+"Chat zu antworten. Mit Ihrem eigenen KI-Schlüssel gibt es kein Token-Limit."
+
+#. translators: %s: date.
+#: admin/src/components/UsageBars.js:103
+msgid "The counts start again on %s."
+msgstr "Die Zählung beginnt am %s neu."
+
+#: admin/src/components/WidgetPanel.js:83
+msgid "Copied"
+msgstr "Kopiert"
+
+#: admin/src/components/WidgetPanel.js:84
+msgid "Copy"
+msgstr "Kopieren"
+
+#: admin/src/components/WidgetPanel.js:97
+msgid "A click in the search field opens the AI search."
+msgstr "Ein Klick in das Suchfeld öffnet die KI-Suche."
+
+#: admin/src/components/WidgetPanel.js:101
+msgid ""
+"The search field keeps your standard search. It does not open the AI search."
+msgstr "Das Suchfeld behält Ihre Standardsuche. Es öffnet die KI-Suche nicht."
+
+#: admin/src/components/WidgetPanel.js:105
+msgid "The AI search button opens the AI search wherever you add it."
+msgstr "Der KI-Suchbutton öffnet die KI-Suche überall, wo Sie ihn einfügen."
+
+#: admin/src/components/WidgetPanel.js:109
+msgid "A search from the search field (Enter) shows AI results."
+msgstr "Eine Suche über das Suchfeld (Enter) zeigt KI-Ergebnisse."
+
+#: admin/src/components/WidgetPanel.js:113
+msgid ""
+"A search from the search field (Enter) shows the standard results of your "
+"store."
+msgstr ""
+"Eine Suche über das Suchfeld (Enter) zeigt die Standardergebnisse Ihres "
+"Shops."
+
+#: admin/src/components/WidgetPanel.js:117
+msgid "\"Show all results\" in the AI search window shows AI results."
+msgstr "„Alle Ergebnisse anzeigen“ im KI-Suchfenster zeigt KI-Ergebnisse."
+
+#: admin/src/components/WidgetPanel.js:121
+msgid ""
+"\"Show all results\" in the AI search window shows the standard results of "
+"your store."
+msgstr ""
+"„Alle Ergebnisse anzeigen“ im KI-Suchfenster zeigt die Standardergebnisse "
+"Ihres Shops."
+
+#: admin/src/components/WidgetPanel.js:154
+#: admin/src/components/WidgetPanel.js:828
+msgid "Button icon"
+msgstr "Button-Symbol"
+
+#: admin/src/components/WidgetPanel.js:155
+msgid "Use this icon"
+msgstr "Dieses Symbol verwenden"
+
+#: admin/src/components/WidgetPanel.js:199
+msgid "warm winter jacket"
+msgstr "warme Winterjacke"
+
+#: admin/src/components/WidgetPanel.js:238 blocks/search-button/index.js:59
+msgid "AI search"
+msgstr "KI-Suche"
+
+#: admin/src/components/WidgetPanel.js:256
+#: admin/src/components/WidgetPanel.js:705
+msgid "Search window"
+msgstr "Suchfenster"
+
+#: admin/src/components/WidgetPanel.js:270
+msgid "Opens only from the AI search button."
+msgstr "Öffnet sich nur über den KI-Suchbutton."
+
+#: admin/src/components/WidgetPanel.js:274
+msgid "Opens from the search field and from the AI search button."
+msgstr "Öffnet sich über das Suchfeld und über den KI-Suchbutton."
+
+#: admin/src/components/WidgetPanel.js:279
+msgid "Light on a light store, dark on a dark store."
+msgstr "Hell in einem hellen Shop, dunkel in einem dunklen Shop."
+
+#: admin/src/components/WidgetPanel.js:288
+#: admin/src/components/WidgetPanel.js:741
+msgid "AI search button"
+msgstr "KI-Suchbutton"
+
+#: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
+msgid "Icon and text"
+msgstr "Symbol und Text"
+
+#: admin/src/components/WidgetPanel.js:300 blocks/search-button/index.js:94
+msgid "Icon only"
+msgstr "Nur Symbol"
+
+#: admin/src/components/WidgetPanel.js:305
+msgid "Shows only where you add it. A click opens the same search window."
+msgstr ""
+"Erscheint nur dort, wo Sie ihn einfügen. Ein Klick öffnet dasselbe "
+"Suchfenster."
+
+#: admin/src/components/WidgetPanel.js:328
+msgid "How the search works now"
+msgstr "So funktioniert die Suche jetzt"
+
+#: admin/src/components/WidgetPanel.js:404
+msgid "AI results"
+msgstr "KI-Ergebnisse"
+
+#: admin/src/components/WidgetPanel.js:405
+msgid "Standard results"
+msgstr "Standardergebnisse"
+
+#: admin/src/components/WidgetPanel.js:412
+msgid "How visitors open the AI search"
+msgstr "So öffnen Besucher die KI-Suche"
+
+#: admin/src/components/WidgetPanel.js:416
+msgid "Choose how visitors open the AI search window"
+msgstr "Wählen Sie, wie Besucher das KI-Suchfenster öffnen"
+
+#: admin/src/components/WidgetPanel.js:425
+msgid "Search field and AI search button"
+msgstr "Suchfeld und KI-Suchbutton"
+
+#: admin/src/components/WidgetPanel.js:429
+msgid ""
+"A click in the search field of your store opens the AI search. The plugin "
+"finds the search field of most themes by itself. The AI search button also "
+"opens it, wherever you add it."
+msgstr ""
+"Ein Klick in das Suchfeld Ihres Shops öffnet die KI-Suche. Das Plugin findet "
+"das Suchfeld der meisten Themes selbst. Auch der KI-Suchbutton öffnet sie, "
+"überall, wo Sie ihn einfügen."
+
+#: admin/src/components/WidgetPanel.js:436
+msgid "Only the AI search button"
+msgstr "Nur der KI-Suchbutton"
+
+#: admin/src/components/WidgetPanel.js:440
+msgid ""
+"The search field of your store keeps your standard search, as before. "
+"Visitors open the AI search with the AI search button."
+msgstr ""
+"Das Suchfeld Ihres Shops behält Ihre Standardsuche, wie bisher. Besucher "
+"öffnen die KI-Suche mit dem KI-Suchbutton."
+
+#: admin/src/components/WidgetPanel.js:453
+msgid ""
+"Add the AI search button later on the Widget tab. Without it, visitors "
+"cannot open the AI search."
+msgstr ""
+"Fügen Sie den KI-Suchbutton später auf dem Tab „Widget“ ein. Ohne ihn können "
+"Besucher die KI-Suche nicht öffnen."
+
+#: admin/src/components/WidgetPanel.js:458
+msgid ""
+"Add the AI search button to your pages. Without it, visitors cannot open the "
+"AI search. <a>How to add the button</a>"
+msgstr ""
+"Fügen Sie den KI-Suchbutton in Ihre Seiten ein. Ohne ihn können Besucher die "
+"KI-Suche nicht öffnen. <a>So fügen Sie den Button ein</a>"
+
+#: admin/src/components/WidgetPanel.js:468
+msgid ""
+"Later, on the Widget tab, you can also add an AI search button to your pages."
+msgstr ""
+"Später können Sie auf dem Tab „Widget“ auch einen KI-Suchbutton in Ihre "
+"Seiten einfügen."
+
+#: admin/src/components/WidgetPanel.js:480
+msgid "The AI search does not open?"
+msgstr "Die KI-Suche öffnet sich nicht?"
+
+#: admin/src/components/WidgetPanel.js:486
+msgid ""
+"Some themes hide their search field from the plugin. Then there are two "
+"fixes."
+msgstr ""
+"Manche Themes verbergen ihr Suchfeld vor dem Plugin. Dann gibt es zwei "
+"Lösungen."
+
+#: admin/src/components/WidgetPanel.js:494
+msgid ""
+"The easiest: add the AI search button. You can do it later on the Widget tab."
+msgstr ""
+"Am einfachsten: Fügen Sie den KI-Suchbutton ein. Das können Sie später auf "
+"dem Tab „Widget“ tun."
+
+#: admin/src/components/WidgetPanel.js:499
+msgid "The easiest: add the AI search button. <a>How to add the button</a>"
+msgstr ""
+"Am einfachsten: Fügen Sie den KI-Suchbutton ein. <a>So fügen Sie den Button "
+"ein</a>"
+
+#: admin/src/components/WidgetPanel.js:507
+msgid ""
+"Or enter the CSS selector of your search field below. Ask your web developer "
+"for it."
+msgstr ""
+"Oder geben Sie unten den CSS-Selektor Ihres Suchfelds ein. Fragen Sie Ihren "
+"Webentwickler danach."
+
+#: admin/src/components/WidgetPanel.js:515
+msgid "How the plugin finds the field"
+msgstr "So findet das Plugin das Feld"
+
+#: admin/src/components/WidgetPanel.js:523
+msgid "Find it automatically"
+msgstr "Automatisch finden"
+
+#: admin/src/components/WidgetPanel.js:530
+msgid "Custom CSS selector"
+msgstr "Eigener CSS-Selektor"
+
+#: admin/src/components/WidgetPanel.js:542
+msgid "CSS selector"
+msgstr "CSS-Selektor"
+
+#: admin/src/components/WidgetPanel.js:546
+msgid "For example: #search-input or .header .search-field"
+msgstr "Zum Beispiel: #search-input oder .header .search-field"
+
+#: admin/src/components/WidgetPanel.js:566
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+#: admin/src/components/WidgetPanel.js:569
+msgid ""
+"Choose which results visitors see on the search results page. AI results: "
+"products from the AI search, and pages and posts from your standard search. "
+"Standard results: the page your store shows without this plugin."
+msgstr ""
+"Wählen Sie, welche Ergebnisse Besucher auf der Suchergebnisseite sehen. KI-"
+"Ergebnisse: Produkte aus der KI-Suche sowie Seiten und Beiträge aus Ihrer "
+"Standardsuche. Standardergebnisse: die Seite, die Ihr Shop ohne dieses "
+"Plugin zeigt."
+
+#: admin/src/components/WidgetPanel.js:576
+msgid "After a search from the search field (Enter)"
+msgstr "Nach einer Suche über das Suchfeld (Enter)"
+
+#: admin/src/components/WidgetPanel.js:580
+msgid ""
+"Choose standard results when another plugin builds this page, or when you "
+"keep your standard search."
+msgstr ""
+"Wählen Sie Standardergebnisse, wenn ein anderes Plugin diese Seite erstellt "
+"oder wenn Sie Ihre Standardsuche behalten."
+
+#: admin/src/components/WidgetPanel.js:598
+msgid "After \"Show all results\" in the AI search window"
+msgstr "Nach „Alle Ergebnisse anzeigen“ im KI-Suchfenster"
+
+#: admin/src/components/WidgetPanel.js:602
+msgid "AI results show the same products as the AI search window."
+msgstr "KI-Ergebnisse zeigen dieselben Produkte wie das KI-Suchfenster."
+
+#: admin/src/components/WidgetPanel.js:625
+msgid "Add the AI search button"
+msgstr "KI-Suchbutton einfügen"
+
+#: admin/src/components/WidgetPanel.js:628
+msgid ""
+"A button that opens the AI search. It shows only where you add it. Add it in "
+"one of these ways:"
+msgstr ""
+"Ein Button, der die KI-Suche öffnet. Er erscheint nur dort, wo Sie ihn "
+"einfügen. Fügen Sie ihn auf eine dieser Arten ein:"
+
+#: admin/src/components/WidgetPanel.js:635
+msgid ""
+"Pages and posts in the block editor: click +, search for \"AI search "
+"button\" and add the block."
+msgstr ""
+"Seiten und Beiträge im Blockeditor: Klicken Sie auf +, suchen Sie nach „KI-"
+"Suchbutton“ und fügen Sie den Block ein."
+
+#: admin/src/components/WidgetPanel.js:641
+msgid ""
+"The header of a block theme: go to Appearance → Editor, open the header and "
+"add the block \"AI search button\"."
+msgstr ""
+"Der Header eines Block-Themes: Gehen Sie zu Design → Editor, öffnen Sie den "
+"Header und fügen Sie den Block „KI-Suchbutton“ ein."
+
+#: admin/src/components/WidgetPanel.js:647
+msgid ""
+"Classic editor, widget areas and page builders: paste this shortcode where "
+"the button goes."
+msgstr ""
+"Klassischer Editor, Widget-Bereiche und Page-Builder: Fügen Sie diesen "
+"Shortcode dort ein, wo der Button erscheinen soll."
+
+#: admin/src/components/WidgetPanel.js:656
+msgid "Button styles and shortcode options"
+msgstr "Button-Stile und Shortcode-Optionen"
+
+#: admin/src/components/WidgetPanel.js:663
+msgid "Icon and text: the icon and the label. This is the default."
+msgstr ""
+"Symbol und Text: das Symbol und die Beschriftung. Das ist die "
+"Standardeinstellung."
+
+#: admin/src/components/WidgetPanel.js:669
+msgid ""
+"Icon only: a small button with the icon. Visitors see the label when they "
+"point at the button, and screen readers read it."
+msgstr ""
+"Nur Symbol: ein kleiner Button mit dem Symbol. Besucher sehen die "
+"Beschriftung, wenn sie auf den Button zeigen, und Screenreader lesen sie vor."
+
+#: admin/src/components/WidgetPanel.js:676
+msgid ""
+"Choose the style of each button in the block settings (Style). With the "
+"shortcode, add variant=\"icon\":"
+msgstr ""
+"Wählen Sie den Stil jedes Buttons in den Block-Einstellungen (Stil). Beim "
+"Shortcode fügen Sie variant=\"icon\" hinzu:"
+
+#: admin/src/components/WidgetPanel.js:686
+msgid ""
+"One button with its own label: set Label in the block settings, or add it to "
+"the shortcode:"
+msgstr ""
+"Ein Button mit eigener Beschriftung: Setzen Sie die Beschriftung in den "
+"Block-Einstellungen, oder fügen Sie sie dem Shortcode hinzu:"
+
+#: admin/src/components/WidgetPanel.js:701
+msgid "Look"
+msgstr "Aussehen"
+
+#: admin/src/components/WidgetPanel.js:711
+msgid "Widget theme"
+msgstr "Widget-Design"
+
+#: admin/src/components/WidgetPanel.js:712
+msgid ""
+"Colours of the search window. They apply to both ways: the search field and "
+"the button. \"Auto\" follows the background of your store."
+msgstr ""
+"Farben des Suchfensters. Sie gelten für beide Wege: das Suchfeld und den "
+"Button. „Auto“ folgt dem Hintergrund Ihres Shops."
+
+#: admin/src/components/WidgetPanel.js:720
+msgid "Light"
+msgstr "Hell"
+
+#: admin/src/components/WidgetPanel.js:724
+msgid "Dark"
+msgstr "Dunkel"
+
+#: admin/src/components/WidgetPanel.js:728
+msgid "Auto (match store background)"
+msgstr "Automatisch (passend zum Shop-Hintergrund)"
+
+#: admin/src/components/WidgetPanel.js:749
+msgid "Button label"
+msgstr "Button-Beschriftung"
+
+#: admin/src/components/WidgetPanel.js:753
+msgid "Leave empty to show \"AI search\" in the language of the visitor."
+msgstr "Leer lassen, um „KI-Suche“ in der Sprache des Besuchers anzuzeigen."
+
+#: admin/src/components/WidgetPanel.js:765
+msgid "Button colour"
+msgstr "Button-Farbe"
+
+#: admin/src/components/WidgetPanel.js:788
+msgid "The default is blue. Clear the colour to go back to it."
+msgstr "Standard ist Blau. Leeren Sie die Farbe, um dorthin zurückzukehren."
+
+#: admin/src/components/WidgetPanel.js:796
+msgid "Button text colour"
+msgstr "Textfarbe des Buttons"
+
+#: admin/src/components/WidgetPanel.js:819
+msgid "The default is white. Clear the colour to go back to it."
+msgstr "Standard ist Weiß. Leeren Sie die Farbe, um dorthin zurückzukehren."
+
+#: admin/src/components/WidgetPanel.js:846
+msgid "Choose icon"
+msgstr "Symbol wählen"
+
+#: admin/src/components/WidgetPanel.js:863
+msgid "Remove"
+msgstr "Entfernen"
+
+#: admin/src/components/WidgetPanel.js:871
+msgid ""
+"Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
+msgstr ""
+"Ersetzt das Funkel-Symbol. Ein kleines quadratisches Bild, angezeigt mit 16 "
+"× 16 Pixeln."
+
+#: admin/src/components/WidgetPanel.js:898
+msgid "You have unsaved changes."
+msgstr "Sie haben ungespeicherte Änderungen."
+
+#: admin/src/components/WidgetPanel.js:911
+msgid "Preview"
+msgstr "Vorschau"
+
+#: admin/src/components/WidgetPanel.js:917
+msgid "Simplified pictures. Open your store to try the real search."
+msgstr ""
+"Vereinfachte Bilder. Öffnen Sie Ihren Shop, um die echte Suche zu testen."
+
+#: admin/src/components/Wizard.js:44
+msgid "Could not start the sync."
+msgstr "Die Synchronisierung konnte nicht gestartet werden."
+
+#: admin/src/components/Wizard.js:69
+msgid ""
+"The plugin sends your published products to Appinio. Appinio builds the AI "
+"search index from them. A large catalogue takes a few minutes; you can go on "
+"while it runs."
+msgstr ""
+"Das Plugin sendet Ihre veröffentlichten Produkte an Appinio. Appinio "
+"erstellt daraus den KI-Suchindex. Ein großer Katalog dauert einige Minuten; "
+"Sie können währenddessen weiterarbeiten."
+
+#. translators: 1: products sent, 2: published products.
+#: admin/src/components/Wizard.js:78
+msgid "%1$s of %2$s products sent"
+msgstr "%1$s von %2$s Produkten gesendet"
+
+#. translators: %s: products in the search index.
+#: admin/src/components/Wizard.js:86
+msgid "%s indexed"
+msgstr "%s indexiert"
+
+#: admin/src/components/Wizard.js:97
+msgid "Continue while it runs"
+msgstr "Weiter, während es läuft"
+
+#: admin/src/components/Wizard.js:98
+msgid "Continue"
+msgstr "Weiter"
+
+#: admin/src/components/Wizard.js:150
+msgid "Connect your store"
+msgstr "Shop verbinden"
+
+#: admin/src/components/Wizard.js:151
+msgid "First sync"
+msgstr "Erste Synchronisierung"
+
+#: admin/src/components/Wizard.js:152
+msgid "Search widget"
+msgstr "Such-Widget"
+
+#: admin/src/components/Wizard.js:214
+msgid "Your store is connected. Choose how the search looks, then finish."
+msgstr ""
+"Ihr Shop ist verbunden. Wählen Sie das Aussehen der Suche und schließen Sie "
+"dann ab."
+
+#: admin/src/components/Wizard.js:222
+msgid "Finish"
+msgstr "Abschließen"
+
+#: blocks/search-button/index.js:69
+msgid "Button"
+msgstr "Button"
+
+#: blocks/search-button/index.js:73
+msgid "Label"
+msgstr "Beschriftung"
+
+#: blocks/search-button/index.js:74
+msgid ""
+"Leave empty to use the label from the Appinio Search settings, or \"AI "
+"search\" in the visitor's language."
+msgstr ""
+"Leer lassen, um die Beschriftung aus den Appinio-Search-Einstellungen zu "
+"verwenden, oder „KI-Suche“ in der Sprache des Besuchers."
+
+#: blocks/search-button/index.js:86
+msgid "Style"
+msgstr "Stil"
+
+#: blocks/search-button/index.js:87
+msgid ""
+"Icon only: a small button with the icon. Visitors see the label when they "
+"point at it, and screen readers read it."
+msgstr ""
+"Nur Symbol: ein kleiner Button mit dem Symbol. Besucher sehen die "
+"Beschriftung, wenn sie darauf zeigen, und Screenreader lesen sie vor."
+
+#: blocks/search-button/index.js:107
+msgid ""
+"Set the public search key in the Appinio Search settings. Until then, the "
+"button is not shown on the store."
+msgstr ""
+"Legen Sie den öffentlichen Suchschlüssel in den Appinio-Search-Einstellungen "
+"fest. Bis dahin wird der Button im Shop nicht angezeigt."
+
+#: blocks/search-button/index.js:112
+msgid "Open settings"
+msgstr "Einstellungen öffnen"
+
+#: blocks/search-button/block.json
+msgctxt "block title"
+msgid "AI search button"
+msgstr "KI-Suchbutton"
+
+#: blocks/search-button/block.json
+msgctxt "block description"
+msgid "A button that opens the Appinio AI search."
+msgstr "Ein Button, der die Appinio-KI-Suche öffnet."
+
+#: blocks/search-button/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr "Suche"
+
+#: blocks/search-button/block.json
+msgctxt "block keyword"
+msgid "ai"
+msgstr "ki"
+
+#: blocks/search-button/block.json
+msgctxt "block keyword"
+msgid "appinio"
+msgstr "appinio"

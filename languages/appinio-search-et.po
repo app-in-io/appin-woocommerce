@@ -53,7 +53,7 @@ msgid ""
 "stop until the allowance resets. Upgrade the plan to keep it running."
 msgstr ""
 "Appinio Search: sinu pood on kasutanud ära kogu kuise mahu. Otsing võib "
-"peatuda, kuni maht uueneb. Uuenda paketti, et otsing töötaks edasi."
+"peatuda, kuni maht lähtestatakse. Uuenda paketti, et otsing töötaks edasi."
 
 #: src/Admin/QuotaNotice.php:45
 msgid ""
@@ -139,7 +139,8 @@ msgstr "Sisesta kehtiv e-posti aadress."
 
 #: src/Rest/ConnectController.php:84
 msgid "That email or store address looks invalid. Please check and try again."
-msgstr "See e-posti või poe aadress tundub vigane. Kontrolli ja proovi uuesti."
+msgstr ""
+"See e-posti või poe aadress tundub kehtetu. Kontrolli ja proovi uuesti."
 
 #: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
 msgid "Could not reach Appinio. Please try again in a moment."
@@ -155,7 +156,7 @@ msgstr "Sisesta e-kirjas olev 6-kohaline kood."
 
 #: src/Rest/ConnectController.php:122
 msgid "That code is invalid or expired. Check the email or request a new code."
-msgstr "See kood on vigane või aegunud. Kontrolli e-kirja või küsi uus kood."
+msgstr "See kood on kehtetu või aegunud. Kontrolli e-kirja või küsi uus kood."
 
 #: src/Rest/ConnectController.php:123
 msgid ""
@@ -401,7 +402,7 @@ msgid ""
 "Appinio adds an AI search to your store. Shoppers describe what they need in "
 "their own words, and the search finds the right products."
 msgstr ""
-"Appinio lisab teie poodi tehisintellektil põhineva otsingu. Ostjad "
+"Appinio lisab sinu poodi tehisintellektil põhineva otsingu. Ostjad "
 "kirjeldavad oma sõnadega, mida nad vajavad, ja otsing leiab sobivad tooted."
 
 #: admin/src/components/ConnectForm.js:133
@@ -419,7 +420,7 @@ msgid ""
 "To start, enter your email address. We send you a 6-digit code. A new store "
 "gets a free Appinio account."
 msgstr ""
-"Alustamiseks sisestage oma e-posti aadress. Saadame teile 6-kohalise koodi. "
+"Alustamiseks sisesta oma e-posti aadress. Saadame sulle 6-kohalise koodi. "
 "Uus pood saab tasuta Appinio konto."
 
 #: admin/src/components/ConnectForm.js:145
@@ -433,7 +434,7 @@ msgstr "Poe nimi"
 #: admin/src/components/ConnectForm.js:156
 msgid ""
 "The name of your shop. It helps you find this store in your Appinio account."
-msgstr "Teie poe nimi. Selle järgi leiate selle poe oma Appinio kontolt."
+msgstr "Sinu poe nimi. Selle järgi leiad selle poe oma Appinio kontolt."
 
 #: admin/src/components/ConnectForm.js:169
 msgid ""
@@ -461,7 +462,7 @@ msgstr "Koodi saatmiseks nõustu ülal olevate tingimustega."
 
 #: admin/src/components/ConnectForm.js:212
 msgid "Did Appinio support give you a secret key?"
-msgstr "Kas Appinio tugi andis teile salajase võtme?"
+msgstr "Kas Appinio tugi andis sulle salajase võtme?"
 
 #: admin/src/components/ConnectForm.js:221
 msgid "Enter the key"
@@ -505,8 +506,12 @@ msgid "To resend the code, start over and agree to the terms again."
 msgstr "Koodi uuesti saatmiseks alusta uuesti ja nõustu uuesti tingimustega."
 
 #: admin/src/components/ConnectForm.js:304
-msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
-msgstr "Kleebi salajane võti, mille Appinio tugi sulle andis. See algab „sk_“. Avalik võti täidetakse sinu eest."
+msgid ""
+"Paste the secret key that Appinio support gave you. It starts with \"sk_\". "
+"The public key is filled in for you."
+msgstr ""
+"Kleebi salajane võti, mille Appinio tugi sulle andis. See algab „sk_“. "
+"Avalik võti täidetakse sinu eest."
 
 #: admin/src/components/ConnectForm.js:312
 #: admin/src/components/SubscriptionTab.js:396
@@ -536,10 +541,10 @@ msgid ""
 "API key. Then your provider bills the AI costs, and the AI token limit no "
 "longer applies."
 msgstr ""
-"AI-otsing kasutab Appinio AI-d, mis on teie paketis. Enamik poode jätab "
-"selle nii. Oma AI-konto kasutamiseks valige selle teenusepakkuja ja "
-"sisestage selle API-võti. Siis arveldab AI kulud teie teenusepakkuja ja AI-"
-"tokenite piirang ei kehti."
+"AI-otsing kasutab Appinio AI-d, mis on sinu paketis. Enamik poode jätab "
+"selle nii. Oma AI-konto kasutamiseks vali selle teenusepakkuja ja sisesta "
+"selle API-võti. Siis arveldab AI kulud sinu teenusepakkuja ja AI-tokenite "
+"piirang ei kehti."
 
 #: admin/src/components/LlmSection.js:133
 msgid "AI provider saved."
@@ -589,8 +594,8 @@ msgid ""
 "Appinio recommends %s for this provider. Change it only when you need "
 "another model of your provider."
 msgstr ""
-"Appinio soovitab selle teenusepakkuja jaoks mudelit %s. Muutke seda ainult "
-"siis, kui vajate oma teenusepakkuja teist mudelit."
+"Appinio soovitab selle teenusepakkuja jaoks mudelit %s. Muuda seda ainult "
+"siis, kui vajad oma teenusepakkuja teist mudelit."
 
 #: admin/src/components/LlmSection.js:208
 msgid "Leave empty for the default model of the provider."
@@ -636,7 +641,7 @@ msgstr "Sünkrooni kõik tooted"
 #: admin/src/components/StatusLine.js:34
 msgid ""
 "The AI search has %1$s products, but your store has %2$s published products."
-msgstr "AI-otsingus on %1$s toodet, kuid teie poes on %2$s avaldatud toodet."
+msgstr "AI-otsingus on %1$s toodet, kuid sinu poes on %2$s avaldatud toodet."
 
 #: admin/src/components/StatusLine.js:42
 msgid "Write to support"
@@ -650,9 +655,9 @@ msgid ""
 "products that are not published."
 msgstr ""
 "Seade „Sünkrooni tooted automaatselt“ on välja lülitatud. Seetõttu jäid "
-"tooted, mille avaldamise lõpetasite või mille kustutasite, otsingusse ja "
-"ostjad leiavad neid endiselt. Lülitage seade sisse ja sünkroonige kõik "
-"tooted: sünkroonimine eemaldab ka avaldamata tooted."
+"tooted, mille avaldamise lõpetasid või mille kustutasid, otsingusse ja "
+"ostjad leiavad neid endiselt. Lülita seade sisse ja sünkrooni kõik tooted: "
+"sünkroonimine eemaldab ka avaldamata tooted."
 
 #: admin/src/components/StatusLine.js:56
 msgid "Turn the setting on and sync all products"
@@ -663,7 +668,7 @@ msgid ""
 "Shoppers can still find products that are no longer published. Sync all "
 "products: the sync also removes them from the search."
 msgstr ""
-"Ostjad leiavad endiselt tooteid, mis pole enam avaldatud. Sünkroonige kõik "
+"Ostjad leiavad endiselt tooteid, mis pole enam avaldatud. Sünkrooni kõik "
 "tooted: sünkroonimine eemaldab need ka otsingust."
 
 #: admin/src/components/StatusLine.js:86
@@ -674,7 +679,7 @@ msgid ""
 "more. Appinio support can remove them."
 msgstr ""
 "Viimane täielik sünkroonimine eemaldas kõik avaldamata tooted. Ülejäänud "
-"vanad tooted kustutati teie poest ajal, kui plugin või seade „Sünkrooni "
+"vanad tooted kustutati sinu poest ajal, kui plugin või seade „Sünkrooni "
 "tooted automaatselt“ oli välja lülitatud, seega ei leia plugin neid enam. "
 "Appinio tugi saab need eemaldada."
 
@@ -682,7 +687,7 @@ msgstr ""
 #: admin/src/components/StatusLine.js:100
 msgid ""
 "The AI search works. Shoppers can find all %s of your published products."
-msgstr "AI-otsing töötab. Ostjad leiavad kõik %s teie avaldatud toodet."
+msgstr "AI-otsing töötab. Ostjad leiavad kõik %s sinu avaldatud toodet."
 
 #: admin/src/components/StatusLine.js:109
 msgid "Open your store"
@@ -694,13 +699,13 @@ msgid ""
 "added, products that are not published are removed. This takes a few "
 "minutes. You can leave this page."
 msgstr ""
-"Teie tooteid sünkroonitakse AI-otsinguga: avaldatud tooted lisatakse, "
-"avaldamata tooted eemaldatakse. See võtab mõne minuti. Võite sellelt lehelt "
+"Sinu tooteid sünkroonitakse AI-otsinguga: avaldatud tooted lisatakse, "
+"avaldamata tooted eemaldatakse. See võtab mõne minuti. Võid sellelt lehelt "
 "lahkuda."
 
 #: admin/src/components/StatusLine.js:125
 msgid "Your products are being removed from the AI search."
-msgstr "Teie tooteid eemaldatakse AI-otsingust."
+msgstr "Sinu tooteid eemaldatakse AI-otsingust."
 
 #: admin/src/components/StatusLine.js:133
 msgid ""
@@ -708,7 +713,7 @@ msgid ""
 "again in a few minutes."
 msgstr ""
 "Appinio ei vastanud, seega ei saa see leht näidata, kas AI-otsing töötab. "
-"Proovige mõne minuti pärast uuesti."
+"Proovi mõne minuti pärast uuesti."
 
 #: admin/src/components/StatusLine.js:139
 msgid "Check again"
@@ -728,7 +733,7 @@ msgid ""
 "Shoppers can find %1$s of your %2$s published products. The other products "
 "are not in the AI search yet."
 msgstr ""
-"Ostjad leiavad %1$s teie %2$s avaldatud tootest. Teised tooted pole veel AI-"
+"Ostjad leiavad %1$s sinu %2$s avaldatud tootest. Teised tooted pole veel AI-"
 "otsingus."
 
 #: admin/src/components/StatusLine.js:168
@@ -736,8 +741,8 @@ msgid ""
 "Your store has no published products yet. Products come into the AI search "
 "when you publish them."
 msgstr ""
-"Teie poes pole veel avaldatud tooteid. Tooted jõuavad AI-otsingusse, kui te "
-"need avaldate."
+"Sinu poes pole veel avaldatud tooteid. Tooted jõuavad AI-otsingusse, kui "
+"need avaldad."
 
 #: admin/src/components/SubscriptionTab.js:45
 msgid "Trial"
@@ -780,7 +785,7 @@ msgid ""
 "Payment received. Your plan is being activated. This usually takes a few "
 "seconds."
 msgstr ""
-"Makse on kätte saadud. Teie paketti aktiveeritakse. Tavaliselt võtab see "
+"Makse on kätte saadud. Sinu paketti aktiveeritakse. Tavaliselt võtab see "
 "mõne sekundi."
 
 #. translators: %s: support email address.
@@ -789,13 +794,13 @@ msgid ""
 "The activation takes longer than usual. Reload this page later, or write to "
 "<a>%s</a>."
 msgstr ""
-"Aktiveerimine võtab tavalisest kauem. Laadige see leht hiljem uuesti või "
-"kirjutage aadressile <a>%s</a>."
+"Aktiveerimine võtab tavalisest kauem. Laadi see leht hiljem uuesti või "
+"kirjuta aadressile <a>%s</a>."
 
 #. translators: %s: plan name.
 #: admin/src/components/SubscriptionTab.js:255
 msgid "Payment done. Your %s plan is active."
-msgstr "Makse on tehtud. Teie pakett %s on aktiivne."
+msgstr "Makse on tehtud. Sinu pakett %s on aktiivne."
 
 #. translators: %s: number of searches.
 #: admin/src/components/SubscriptionTab.js:267
@@ -882,7 +887,7 @@ msgstr ""
 #. translators: %s: support email address.
 #: admin/src/components/SubscriptionTab.js:470
 msgid "Questions? Write to <a>%s</a>."
-msgstr "Küsimusi? Kirjutage aadressile <a>%s</a>."
+msgstr "Küsimusi? Kirjuta aadressile <a>%s</a>."
 
 #: admin/src/components/SubscriptionTab.js:484
 msgid "Disconnect this store?"
@@ -936,7 +941,7 @@ msgid ""
 "The plugin sends your published products to Appinio, so shoppers can find "
 "them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
-"Plugin saadab teie avaldatud tooted Appiniole, et ostjad leiaksid need AI-"
+"Plugin saadab sinu avaldatud tooted Appiniole, et ostjad leiaksid need AI-"
 "otsinguga. Mustandeid, privaatseid ja prügikasti viidud tooteid ei saadeta "
 "kunagi."
 
@@ -963,7 +968,7 @@ msgid ""
 "Sends all published products again. Use it after a large import, or when "
 "products are missing in the search."
 msgstr ""
-"Saadab kõik avaldatud tooted uuesti. Kasutage seda pärast suurt importi või "
+"Saadab kõik avaldatud tooted uuesti. Kasuta seda pärast suurt importi või "
 "kui otsingust puuduvad tooted."
 
 #: admin/src/components/SyncPanel.js:225
@@ -993,7 +998,7 @@ msgid ""
 "Removes your products from the AI search, for example before you remove the "
 "plugin. Your store does not change."
 msgstr ""
-"Eemaldab teie tooted AI-otsingust, näiteks enne plugina eemaldamist. Teie "
+"Eemaldab sinu tooted AI-otsingust, näiteks enne plugina eemaldamist. Sinu "
 "pood ei muutu."
 
 #: admin/src/components/SyncPanel.js:266
@@ -1031,7 +1036,7 @@ msgid ""
 "Each search a visitor runs counts as one. If you also use the Appinio chat, "
 "each chat message counts too. Syncing products does not count."
 msgstr ""
-"Iga külastaja tehtud otsing loeb ühena. Kui kasutate ka Appinio vestlust, "
+"Iga külastaja tehtud otsing loeb ühena. Kui kasutad ka Appinio vestlust, "
 "loeb ka iga vestlussõnum. Toodete sünkroonimine ei loe."
 
 #: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
@@ -1065,16 +1070,16 @@ msgstr "Kopeeri"
 
 #: admin/src/components/WidgetPanel.js:97
 msgid "A click in the search field opens the AI search."
-msgstr "Klõps otsinguväljal avab AI-otsingu."
+msgstr "Klikk otsinguväljal avab AI-otsingu."
 
 #: admin/src/components/WidgetPanel.js:101
 msgid ""
 "The search field keeps your standard search. It does not open the AI search."
-msgstr "Otsinguväli jääb teie tavaotsinguks. See ei ava AI-otsingut."
+msgstr "Otsinguväli jääb sinu tavaotsinguks. See ei ava AI-otsingut."
 
 #: admin/src/components/WidgetPanel.js:105
 msgid "The AI search button opens the AI search wherever you add it."
-msgstr "AI-otsingu nupp avab AI-otsingu kõikjal, kuhu selle lisate."
+msgstr "AI-otsingu nupp avab AI-otsingu kõikjal, kuhu selle lisad."
 
 #: admin/src/components/WidgetPanel.js:109
 msgid "A search from the search field (Enter) shows AI results."
@@ -1084,7 +1089,7 @@ msgstr "Otsing otsinguväljalt (Enter) näitab AI-tulemusi."
 msgid ""
 "A search from the search field (Enter) shows the standard results of your "
 "store."
-msgstr "Otsing otsinguväljalt (Enter) näitab teie poe tavatulemusi."
+msgstr "Otsing otsinguväljalt (Enter) näitab sinu poe tavatulemusi."
 
 #: admin/src/components/WidgetPanel.js:117
 msgid "\"Show all results\" in the AI search window shows AI results."
@@ -1094,7 +1099,7 @@ msgstr "„Näita kõiki tulemusi“ AI-otsingu aknas näitab AI-tulemusi."
 msgid ""
 "\"Show all results\" in the AI search window shows the standard results of "
 "your store."
-msgstr "„Näita kõiki tulemusi“ AI-otsingu aknas näitab teie poe tavatulemusi."
+msgstr "„Näita kõiki tulemusi“ AI-otsingu aknas näitab sinu poe tavatulemusi."
 
 #: admin/src/components/WidgetPanel.js:154
 #: admin/src/components/WidgetPanel.js:828
@@ -1145,8 +1150,7 @@ msgstr "Ainult ikoon"
 
 #: admin/src/components/WidgetPanel.js:305
 msgid "Shows only where you add it. A click opens the same search window."
-msgstr ""
-"Näidatakse ainult seal, kuhu selle lisate. Klõps avab sama otsinguakna."
+msgstr "Näidatakse ainult seal, kuhu selle lisad. Klikk avab sama otsinguakna."
 
 #: admin/src/components/WidgetPanel.js:328
 msgid "How the search works now"
@@ -1166,7 +1170,7 @@ msgstr "Kuidas külastajad AI-otsingu avavad"
 
 #: admin/src/components/WidgetPanel.js:416
 msgid "Choose how visitors open the AI search window"
-msgstr "Valige, kuidas külastajad AI-otsingu akna avavad"
+msgstr "Vali, kuidas külastajad AI-otsingu akna avavad"
 
 #: admin/src/components/WidgetPanel.js:425
 msgid "Search field and AI search button"
@@ -1178,8 +1182,8 @@ msgid ""
 "finds the search field of most themes by itself. The AI search button also "
 "opens it, wherever you add it."
 msgstr ""
-"Klõps teie poe otsinguväljal avab AI-otsingu. Plugin leiab enamiku teemade "
-"otsinguvälja ise. Ka AI-otsingu nupp avab selle, kõikjal, kuhu selle lisate."
+"Klikk sinu poe otsinguväljal avab AI-otsingu. Plugin leiab enamiku teemade "
+"otsinguvälja ise. Ka AI-otsingu nupp avab selle, kõikjal, kuhu selle lisad."
 
 #: admin/src/components/WidgetPanel.js:436
 msgid "Only the AI search button"
@@ -1190,7 +1194,7 @@ msgid ""
 "The search field of your store keeps your standard search, as before. "
 "Visitors open the AI search with the AI search button."
 msgstr ""
-"Teie poe otsinguväli jääb teie tavaotsinguks, nagu varem. Külastajad avavad "
+"Sinu poe otsinguväli jääb sinu tavaotsinguks, nagu varem. Külastajad avavad "
 "AI-otsingu AI-otsingu nupuga."
 
 #: admin/src/components/WidgetPanel.js:453
@@ -1198,7 +1202,7 @@ msgid ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
 msgstr ""
-"Lisage AI-otsingu nupp hiljem vahekaardil „Vidin“. Ilma selleta ei saa "
+"Lisa AI-otsingu nupp hiljem vahekaardil „Vidin“. Ilma selleta ei saa "
 "külastajad AI-otsingut avada."
 
 #: admin/src/components/WidgetPanel.js:458
@@ -1206,14 +1210,14 @@ msgid ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
 msgstr ""
-"Lisage AI-otsingu nupp oma lehtedele. Ilma selleta ei saa külastajad AI-"
+"Lisa AI-otsingu nupp oma lehtedele. Ilma selleta ei saa külastajad AI-"
 "otsingut avada. <a>Kuidas nuppu lisada</a>"
 
 #: admin/src/components/WidgetPanel.js:468
 msgid ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 msgstr ""
-"Hiljem saate vahekaardil „Vidin“ lisada oma lehtedele ka AI-otsingu nupu."
+"Hiljem saad vahekaardil „Vidin“ lisada oma lehtedele ka AI-otsingu nupu."
 
 #: admin/src/components/WidgetPanel.js:480
 msgid "The AI search does not open?"
@@ -1230,19 +1234,19 @@ msgstr ""
 msgid ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 msgstr ""
-"Kõige lihtsam: lisage AI-otsingu nupp. Saate seda teha hiljem vahekaardil "
+"Kõige lihtsam: lisa AI-otsingu nupp. Saad seda teha hiljem vahekaardil "
 "„Vidin“."
 
 #: admin/src/components/WidgetPanel.js:499
 msgid "The easiest: add the AI search button. <a>How to add the button</a>"
-msgstr "Kõige lihtsam: lisage AI-otsingu nupp. <a>Kuidas nuppu lisada</a>"
+msgstr "Kõige lihtsam: lisa AI-otsingu nupp. <a>Kuidas nuppu lisada</a>"
 
 #: admin/src/components/WidgetPanel.js:507
 msgid ""
 "Or enter the CSS selector of your search field below. Ask your web developer "
 "for it."
 msgstr ""
-"Või sisestage allpool oma otsinguvälja CSS-selektor. Küsige seda oma "
+"Või sisesta allpool oma otsinguvälja CSS-selektor. Küsi seda oma "
 "veebiarendajalt."
 
 #: admin/src/components/WidgetPanel.js:515
@@ -1275,9 +1279,9 @@ msgid ""
 "products from the AI search, and pages and posts from your standard search. "
 "Standard results: the page your store shows without this plugin."
 msgstr ""
-"Valige, milliseid tulemusi külastajad otsingutulemuste lehel näevad. AI-"
-"tulemused: tooted AI-otsingust ning lehed ja postitused teie tavaotsingust. "
-"Tavatulemused: leht, mida teie pood ilma selle pluginata näitab."
+"Vali, milliseid tulemusi külastajad otsingutulemuste lehel näevad. AI-"
+"tulemused: tooted AI-otsingust ning lehed ja postitused sinu tavaotsingust. "
+"Tavatulemused: leht, mida sinu pood ilma selle pluginata näitab."
 
 #: admin/src/components/WidgetPanel.js:576
 msgid "After a search from the search field (Enter)"
@@ -1288,8 +1292,8 @@ msgid ""
 "Choose standard results when another plugin builds this page, or when you "
 "keep your standard search."
 msgstr ""
-"Valige tavatulemused, kui seda lehte loob mõni teine plugin või kui "
-"säilitate oma tavaotsingu."
+"Vali tavatulemused, kui seda lehte loob mõni teine plugin või kui säilitad "
+"oma tavaotsingu."
 
 #: admin/src/components/WidgetPanel.js:598
 msgid "After \"Show all results\" in the AI search window"
@@ -1308,31 +1312,31 @@ msgid ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
 msgstr ""
-"Nupp, mis avab AI-otsingu. See on näha ainult seal, kuhu selle lisate. "
-"Lisage see ühel neist viisidest:"
+"Nupp, mis avab AI-otsingu. See on näha ainult seal, kuhu selle lisad. Lisa "
+"see ühel neist viisidest:"
 
 #: admin/src/components/WidgetPanel.js:635
 msgid ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
 msgstr ""
-"Lehed ja postitused plokiredaktoris: klõpsake +, otsige „AI-otsingu nupp“ ja "
-"lisage plokk."
+"Lehed ja postitused plokiredaktoris: klikka +, otsi „AI-otsingu nupp“ ja "
+"lisa plokk."
 
 #: admin/src/components/WidgetPanel.js:641
 msgid ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
 msgstr ""
-"Plokiteema päis: avage Välimus → Redaktor, avage päis ja lisage plokk „AI-"
-"otsingu nupp“."
+"Plokiteema päis: ava Välimus → Redaktor, ava päis ja lisa plokk „AI-otsingu "
+"nupp“."
 
 #: admin/src/components/WidgetPanel.js:647
 msgid ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
 msgstr ""
-"Klassikaline redaktor, vidinaalad ja lehekoostajad: kleepige see lühikood "
+"Klassikaline redaktor, vidinaalad ja lehekoostajad: kleebi see lühikood "
 "sinna, kus nupp peab olema."
 
 #: admin/src/components/WidgetPanel.js:656
@@ -1356,7 +1360,7 @@ msgid ""
 "Choose the style of each button in the block settings (Style). With the "
 "shortcode, add variant=\"icon\":"
 msgstr ""
-"Valige iga nupu stiil ploki seadetes (Stiil). Lühikoodi puhul lisage "
+"Vali iga nupu stiil ploki seadetes (Stiil). Lühikoodi puhul lisa "
 "variant=\"icon\":"
 
 #: admin/src/components/WidgetPanel.js:686
@@ -1364,7 +1368,7 @@ msgid ""
 "One button with its own label: set Label in the block settings, or add it to "
 "the shortcode:"
 msgstr ""
-"Üks nupp oma tekstiga: määrake Tekst ploki seadetes või lisage see lühikoodi:"
+"Üks nupp oma tekstiga: määra Tekst ploki seadetes või lisa see lühikoodi:"
 
 #: admin/src/components/WidgetPanel.js:701
 msgid "Look"
@@ -1380,7 +1384,7 @@ msgid ""
 "the button. \"Auto\" follows the background of your store."
 msgstr ""
 "Otsinguakna värvid. Need kehtivad mõlemale võimalusele: otsinguväljale ja "
-"nupule. „Automaatne“ järgib teie poe tausta."
+"nupule. „Automaatne“ järgib sinu poe tausta."
 
 #: admin/src/components/WidgetPanel.js:720
 msgid "Light"
@@ -1408,7 +1412,7 @@ msgstr "Nupu värv"
 
 #: admin/src/components/WidgetPanel.js:788
 msgid "The default is blue. Clear the colour to go back to it."
-msgstr "Vaikimisi on sinine. Tühjendage värv, et selle juurde naasta."
+msgstr "Vaikimisi on sinine. Tühjenda värv, et selle juurde naasta."
 
 #: admin/src/components/WidgetPanel.js:796
 msgid "Button text colour"
@@ -1416,7 +1420,7 @@ msgstr "Nupu teksti värv"
 
 #: admin/src/components/WidgetPanel.js:819
 msgid "The default is white. Clear the colour to go back to it."
-msgstr "Vaikimisi on valge. Tühjendage värv, et selle juurde naasta."
+msgstr "Vaikimisi on valge. Tühjenda värv, et selle juurde naasta."
 
 #: admin/src/components/WidgetPanel.js:846
 msgid "Choose icon"
@@ -1443,7 +1447,7 @@ msgstr "Eelvaade"
 
 #: admin/src/components/WidgetPanel.js:917
 msgid "Simplified pictures. Open your store to try the real search."
-msgstr "Lihtsustatud pildid. Päris otsingu proovimiseks avage oma pood."
+msgstr "Lihtsustatud pildid. Päris otsingu proovimiseks ava oma pood."
 
 #: admin/src/components/Wizard.js:44
 msgid "Could not start the sync."

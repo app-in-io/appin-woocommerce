@@ -21,7 +21,7 @@ msgstr ""
 msgid ""
 "Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
 msgstr ""
-"Appinio Search – семантичний і багатомовний AI-пошук товарів для WooCommerce"
+"Appinio Search – семантичний і багатомовний ШІ-пошук товарів для WooCommerce"
 
 #. Plugin URI of the plugin
 #: appinio-search.php
@@ -145,7 +145,7 @@ msgstr "Введіть дійсну електронну адресу."
 #: src/Rest/ConnectController.php:84
 msgid "That email or store address looks invalid. Please check and try again."
 msgstr ""
-"Ця електронна адреса або адреса магазину виглядає недійсною. Перевірте її та "
+"Ця електронна адреса або адреса магазину виглядає невірною. Перевірте її та "
 "спробуйте ще раз."
 
 #: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
@@ -163,7 +163,7 @@ msgstr "Введіть 6-значний код із листа."
 #: src/Rest/ConnectController.php:122
 msgid "That code is invalid or expired. Check the email or request a new code."
 msgstr ""
-"Код недійсний або його термін дії минув. Перевірте лист або запросіть новий "
+"Код невірний або його термін дії минув. Перевірте лист або запросіть новий "
 "код."
 
 #: src/Rest/ConnectController.php:123
@@ -259,7 +259,7 @@ msgstr "Синхронізація"
 
 #: admin/src/App.js:135
 msgid "Plan & account"
-msgstr "Тариф і акаунт"
+msgstr "Тариф і обліковий запис"
 
 #: admin/src/App.js:136
 msgid "Widget"
@@ -283,7 +283,7 @@ msgid ""
 "%1$s: more searches and AI answers, %2$s a month. Stripe takes the payment "
 "and asks for your billing address and VAT number."
 msgstr ""
-"%1$s: більше пошукових запитів і AI-відповідей, %2$s на місяць. Оплату "
+"%1$s: більше пошукових запитів і ШІ-відповідей, %2$s на місяць. Оплату "
 "приймає Stripe, він попросить вашу платіжну адресу та номер платника ПДВ."
 
 #. translators: %s: plan name.
@@ -292,7 +292,7 @@ msgid ""
 "%s: more searches and AI answers. Stripe takes the payment and asks for your "
 "billing address and VAT number."
 msgstr ""
-"%s: більше пошукових запитів і AI-відповідей. Оплату приймає Stripe, він "
+"%s: більше пошукових запитів і ШІ-відповідей. Оплату приймає Stripe, він "
 "попросить вашу платіжну адресу та номер платника ПДВ."
 
 #. translators: %s: plan name.
@@ -410,7 +410,7 @@ msgid ""
 "Appinio adds an AI search to your store. Shoppers describe what they need in "
 "their own words, and the search finds the right products."
 msgstr ""
-"Appinio додає до вашого магазину AI-пошук. Покупці описують своїми словами, "
+"Appinio додає до вашого магазину ШІ-пошук. Покупці описують своїми словами, "
 "що їм потрібно, і пошук знаходить потрібні товари."
 
 #: admin/src/components/ConnectForm.js:133
@@ -429,7 +429,7 @@ msgid ""
 "gets a free Appinio account."
 msgstr ""
 "Щоб почати, введіть свою адресу електронної пошти. Ми надішлемо вам 6-"
-"значний код. Новий магазин отримує безкоштовний акаунт Appinio."
+"значний код. Новий магазин отримує безкоштовний обліковий запис Appinio."
 
 #: admin/src/components/ConnectForm.js:145
 msgid "Email"
@@ -443,8 +443,8 @@ msgstr "Назва магазину"
 msgid ""
 "The name of your shop. It helps you find this store in your Appinio account."
 msgstr ""
-"Назва вашого магазину. За нею ви знайдете цей магазин у своєму акаунті "
-"Appinio."
+"Назва вашого магазину. За нею ви знайдете цей магазин у своєму обліковому "
+"записі Appinio."
 
 #: admin/src/components/ConnectForm.js:169
 msgid ""
@@ -517,8 +517,12 @@ msgstr ""
 "Щоб надіслати код ще раз, почніть спочатку й знову погодьтеся з умовами."
 
 #: admin/src/components/ConnectForm.js:304
-msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
-msgstr "Вставте секретний ключ, який вам дала підтримка Appinio. Він починається з «sk_». Публічний ключ заповнюється автоматично."
+msgid ""
+"Paste the secret key that Appinio support gave you. It starts with \"sk_\". "
+"The public key is filled in for you."
+msgstr ""
+"Вставте секретний ключ, який вам дала підтримка Appinio. Він починається з "
+"«sk_». Публічний ключ заповнюється автоматично."
 
 #: admin/src/components/ConnectForm.js:312
 #: admin/src/components/SubscriptionTab.js:396
@@ -535,11 +539,11 @@ msgstr "Під'єднати за кодом з електронної пошти
 
 #: admin/src/components/LlmSection.js:69
 msgid "Could not load the AI provider."
-msgstr "Не вдалося завантажити AI-провайдера."
+msgstr "Не вдалося завантажити ШІ-провайдера."
 
 #: admin/src/components/LlmSection.js:108
 msgid "Could not save the AI provider."
-msgstr "Не вдалося зберегти AI-провайдера."
+msgstr "Не вдалося зберегти ШІ-провайдера."
 
 #: admin/src/components/LlmSection.js:122
 msgid ""
@@ -548,19 +552,19 @@ msgid ""
 "API key. Then your provider bills the AI costs, and the AI token limit no "
 "longer applies."
 msgstr ""
-"AI-пошук використовує Appinio AI, що входить у ваш тариф. Більшість "
-"магазинів так і залишає. Щоб натомість використовувати власний AI-акаунт, "
-"виберіть його провайдера та введіть його API-ключ. Тоді витрати на AI "
-"оплачуєте у свого провайдера, а ліміт AI-токенів більше не діє."
+"ШІ-пошук використовує Appinio AI, що входить у ваш тариф. Більшість "
+"магазинів так і залишає. Щоб натомість використовувати власний обліковий "
+"запис ШІ, виберіть його провайдера та введіть його API-ключ. Тоді витрати на "
+"ШІ оплачуєте у свого провайдера, а ліміт ШІ-токенів більше не діє."
 
 #: admin/src/components/LlmSection.js:133
 msgid "AI provider saved."
-msgstr "AI-провайдера збережено."
+msgstr "ШІ-провайдера збережено."
 
 #: admin/src/components/LlmSection.js:139
 #: admin/src/components/SubscriptionTab.js:329
 msgid "AI provider"
-msgstr "AI-провайдер"
+msgstr "ШІ-провайдер"
 
 #: admin/src/components/LlmSection.js:144
 msgid "Appinio AI (included in the plan)"
@@ -638,7 +642,7 @@ msgstr "Залиште порожнім для стандартної версі
 
 #: admin/src/components/LlmSection.js:275
 msgid "Save AI provider"
-msgstr "Зберегти AI-провайдера"
+msgstr "Зберегти ШІ-провайдера"
 
 #: admin/src/components/StatusLine.js:24 admin/src/components/SyncPanel.js:213
 msgid "Sync all products"
@@ -649,7 +653,7 @@ msgstr "Синхронізувати всі товари"
 msgid ""
 "The AI search has %1$s products, but your store has %2$s published products."
 msgstr ""
-"В AI-пошуку %1$s товарів, а у вашому магазині %2$s опублікованих товарів."
+"У ШІ-пошуку %1$s товарів, а у вашому магазині %2$s опублікованих товарів."
 
 #: admin/src/components/StatusLine.js:42
 msgid "Write to support"
@@ -695,7 +699,7 @@ msgstr ""
 #: admin/src/components/StatusLine.js:100
 msgid ""
 "The AI search works. Shoppers can find all %s of your published products."
-msgstr "AI-пошук працює. Покупці знаходять усі %s ваших опублікованих товарів."
+msgstr "ШІ-пошук працює. Покупці знаходять усі %s ваших опублікованих товарів."
 
 #: admin/src/components/StatusLine.js:109
 msgid "Open your store"
@@ -707,20 +711,20 @@ msgid ""
 "added, products that are not published are removed. This takes a few "
 "minutes. You can leave this page."
 msgstr ""
-"Ваші товари синхронізуються з AI-пошуком: опубліковані товари додаються, "
+"Ваші товари синхронізуються із ШІ-пошуком: опубліковані товари додаються, "
 "неопубліковані видаляються. Це займає кілька хвилин. Можете залишити цю "
 "сторінку."
 
 #: admin/src/components/StatusLine.js:125
 msgid "Your products are being removed from the AI search."
-msgstr "Ваші товари видаляються з AI-пошуку."
+msgstr "Ваші товари видаляються із ШІ-пошуку."
 
 #: admin/src/components/StatusLine.js:133
 msgid ""
 "Appinio did not answer, so this page cannot show if the AI search works. Try "
 "again in a few minutes."
 msgstr ""
-"Appinio не відповів, тому ця сторінка не може показати, чи працює AI-пошук. "
+"Appinio не відповів, тому ця сторінка не може показати, чи працює ШІ-пошук. "
 "Спробуйте ще раз за кілька хвилин."
 
 #: admin/src/components/StatusLine.js:139
@@ -732,7 +736,7 @@ msgid ""
 "The last update of the AI search did not finish. Some products can be "
 "missing in the search."
 msgstr ""
-"Останнє оновлення AI-пошуку не завершилося. Деяких товарів може не бути в "
+"Останнє оновлення ШІ-пошуку не завершилося. Деяких товарів може не бути в "
 "пошуку."
 
 #. translators: 1: products in the search, 2: published products.
@@ -742,14 +746,14 @@ msgid ""
 "are not in the AI search yet."
 msgstr ""
 "Покупці знаходять %1$s з ваших %2$s опублікованих товарів. Інших товарів ще "
-"немає в AI-пошуку."
+"немає у ШІ-пошуку."
 
 #: admin/src/components/StatusLine.js:168
 msgid ""
 "Your store has no published products yet. Products come into the AI search "
 "when you publish them."
 msgstr ""
-"У вашому магазині ще немає опублікованих товарів. Товари потрапляють в AI-"
+"У вашому магазині ще немає опублікованих товарів. Товари потрапляють у ШІ-"
 "пошук, коли ви їх публікуєте."
 
 #: admin/src/components/SubscriptionTab.js:45
@@ -817,7 +821,7 @@ msgid ""
 "Includes %s searches a month. When all are used, the AI search can stop "
 "until the counts start again."
 msgstr ""
-"Включає %s пошуків на місяць. Коли всі використано, AI-пошук може "
+"Включає %s пошуків на місяць. Коли всі використано, ШІ-пошук може "
 "зупинитися, доки лічильник не почнеться знову."
 
 #: admin/src/components/SubscriptionTab.js:277
@@ -930,7 +934,7 @@ msgstr "Надіслано плагіном"
 
 #: admin/src/components/SyncPanel.js:123
 msgid "In the AI search"
-msgstr "В AI-пошуку"
+msgstr "У ШІ-пошуку"
 
 #. translators: %s: number of products the search still takes in.
 #: admin/src/components/SyncPanel.js:132
@@ -951,11 +955,11 @@ msgid ""
 "them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
 "Плагін надсилає ваші опубліковані товари в Appinio, щоб покупці знаходили їх "
-"через AI-пошук. Чернетки, приватні та видалені товари ніколи не надсилаються."
+"через ШІ-пошук. Чернетки, приватні та видалені товари ніколи не надсилаються."
 
 #: admin/src/components/SyncPanel.js:176
 msgid "Removing products from the AI search…"
-msgstr "Видалення товарів з AI-пошуку…"
+msgstr "Видалення товарів із ШІ-пошуку…"
 
 #. translators: 1: products sent, 2: published products.
 #: admin/src/components/SyncPanel.js:182
@@ -969,7 +973,8 @@ msgstr ""
 #. translators: %s: number of products.
 #: admin/src/components/SyncPanel.js:197
 msgid "%s products could not be removed from the AI search in the last run."
-msgstr "Під час останнього запуску не вдалося видалити з AI-пошуку %s товарів."
+msgstr ""
+"Під час останнього запуску не вдалося видалити із ШІ-пошуку %s товарів."
 
 #: admin/src/components/SyncPanel.js:216
 msgid ""
@@ -1006,19 +1011,19 @@ msgid ""
 "Removes your products from the AI search, for example before you remove the "
 "plugin. Your store does not change."
 msgstr ""
-"Видаляє ваші товари з AI-пошуку, наприклад перед видаленням плагіна. Ваш "
+"Видаляє ваші товари із ШІ-пошуку, наприклад перед видаленням плагіна. Ваш "
 "магазин не змінюється."
 
 #: admin/src/components/SyncPanel.js:266
 msgid "Remove all products from the AI search?"
-msgstr "Видалити всі товари з AI-пошуку?"
+msgstr "Видалити всі товари із ШІ-пошуку?"
 
 #: admin/src/components/SyncPanel.js:273
 msgid ""
 "The AI search finds no products until you sync again. Your store and its "
 "products do not change."
 msgstr ""
-"AI-пошук не знаходитиме товарів, доки ви не синхронізуєте їх знову. Ваш "
+"ШІ-пошук не знаходитиме товарів, доки ви не синхронізуєте їх знову. Ваш "
 "магазин і його товари не змінюються."
 
 #. translators: 1: amount used, 2: explanation, e.g. "unlimited (your own key)".
@@ -1050,7 +1055,7 @@ msgstr ""
 
 #: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
 msgid "AI tokens"
-msgstr "AI-токени"
+msgstr "ШІ-токени"
 
 #: admin/src/components/UsageBars.js:88
 msgid "unlimited (your own key)"
@@ -1061,8 +1066,8 @@ msgid ""
 "The amount of text the AI reads and writes to understand searches and answer "
 "in chat. With your own AI key there is no token limit."
 msgstr ""
-"Обсяг тексту, який AI читає й пише, щоб розуміти пошукові запити та "
-"відповідати в чаті. З власним ключем AI ліміту токенів немає."
+"Обсяг тексту, який ШІ читає й пише, щоб розуміти пошукові запити та "
+"відповідати в чаті. З власним ключем ШІ ліміту токенів немає."
 
 #. translators: %s: date.
 #: admin/src/components/UsageBars.js:103
@@ -1079,20 +1084,20 @@ msgstr "Копіювати"
 
 #: admin/src/components/WidgetPanel.js:97
 msgid "A click in the search field opens the AI search."
-msgstr "Клацання в полі пошуку відкриває AI-пошук."
+msgstr "Натискання в полі пошуку відкриває ШІ-пошук."
 
 #: admin/src/components/WidgetPanel.js:101
 msgid ""
 "The search field keeps your standard search. It does not open the AI search."
-msgstr "Поле пошуку залишає ваш стандартний пошук. Воно не відкриває AI-пошук."
+msgstr "Поле пошуку залишає ваш стандартний пошук. Воно не відкриває ШІ-пошук."
 
 #: admin/src/components/WidgetPanel.js:105
 msgid "The AI search button opens the AI search wherever you add it."
-msgstr "Кнопка AI-пошуку відкриває AI-пошук усюди, куди ви її додали."
+msgstr "Кнопка ШІ-пошуку відкриває ШІ-пошук усюди, куди ви її додали."
 
 #: admin/src/components/WidgetPanel.js:109
 msgid "A search from the search field (Enter) shows AI results."
-msgstr "Пошук із поля пошуку (Enter) показує AI-результати."
+msgstr "Пошук із поля пошуку (Enter) показує ШІ-результати."
 
 #: admin/src/components/WidgetPanel.js:113
 msgid ""
@@ -1103,14 +1108,14 @@ msgstr ""
 
 #: admin/src/components/WidgetPanel.js:117
 msgid "\"Show all results\" in the AI search window shows AI results."
-msgstr "«Показати всі результати» у вікні AI-пошуку показує AI-результати."
+msgstr "«Показати всі результати» у вікні ШІ-пошуку показує ШІ-результати."
 
 #: admin/src/components/WidgetPanel.js:121
 msgid ""
 "\"Show all results\" in the AI search window shows the standard results of "
 "your store."
 msgstr ""
-"«Показати всі результати» у вікні AI-пошуку показує стандартні результати "
+"«Показати всі результати» у вікні ШІ-пошуку показує стандартні результати "
 "вашого магазину."
 
 #: admin/src/components/WidgetPanel.js:154
@@ -1128,7 +1133,7 @@ msgstr "тепла зимова куртка"
 
 #: admin/src/components/WidgetPanel.js:238 blocks/search-button/index.js:59
 msgid "AI search"
-msgstr "AI-пошук"
+msgstr "ШІ-пошук"
 
 #: admin/src/components/WidgetPanel.js:256
 #: admin/src/components/WidgetPanel.js:705
@@ -1137,11 +1142,11 @@ msgstr "Вікно пошуку"
 
 #: admin/src/components/WidgetPanel.js:270
 msgid "Opens only from the AI search button."
-msgstr "Відкривається лише з кнопки AI-пошуку."
+msgstr "Відкривається лише з кнопки ШІ-пошуку."
 
 #: admin/src/components/WidgetPanel.js:274
 msgid "Opens from the search field and from the AI search button."
-msgstr "Відкривається з поля пошуку та з кнопки AI-пошуку."
+msgstr "Відкривається з поля пошуку та з кнопки ШІ-пошуку."
 
 #: admin/src/components/WidgetPanel.js:279
 msgid "Light on a light store, dark on a dark store."
@@ -1150,7 +1155,7 @@ msgstr "Світле у світлому магазині, темне в тем�
 #: admin/src/components/WidgetPanel.js:288
 #: admin/src/components/WidgetPanel.js:741
 msgid "AI search button"
-msgstr "Кнопка AI-пошуку"
+msgstr "Кнопка ШІ-пошуку"
 
 #: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
 msgid "Icon and text"
@@ -1163,7 +1168,7 @@ msgstr "Лише іконка"
 #: admin/src/components/WidgetPanel.js:305
 msgid "Shows only where you add it. A click opens the same search window."
 msgstr ""
-"Показується лише там, куди ви її додали. Клацання відкриває те саме вікно "
+"Показується лише там, куди ви її додали. Натискання відкриває те саме вікно "
 "пошуку."
 
 #: admin/src/components/WidgetPanel.js:328
@@ -1172,7 +1177,7 @@ msgstr "Як зараз працює пошук"
 
 #: admin/src/components/WidgetPanel.js:404
 msgid "AI results"
-msgstr "AI-результати"
+msgstr "ШІ-результати"
 
 #: admin/src/components/WidgetPanel.js:405
 msgid "Standard results"
@@ -1180,15 +1185,15 @@ msgstr "Стандартні результати"
 
 #: admin/src/components/WidgetPanel.js:412
 msgid "How visitors open the AI search"
-msgstr "Як відвідувачі відкривають AI-пошук"
+msgstr "Як відвідувачі відкривають ШІ-пошук"
 
 #: admin/src/components/WidgetPanel.js:416
 msgid "Choose how visitors open the AI search window"
-msgstr "Оберіть, як відвідувачі відкривають вікно AI-пошуку"
+msgstr "Оберіть, як відвідувачі відкривають вікно ШІ-пошуку"
 
 #: admin/src/components/WidgetPanel.js:425
 msgid "Search field and AI search button"
-msgstr "Поле пошуку й кнопка AI-пошуку"
+msgstr "Поле пошуку й кнопка ШІ-пошуку"
 
 #: admin/src/components/WidgetPanel.js:429
 msgid ""
@@ -1196,13 +1201,13 @@ msgid ""
 "finds the search field of most themes by itself. The AI search button also "
 "opens it, wherever you add it."
 msgstr ""
-"Клацання в полі пошуку вашого магазину відкриває AI-пошук. Плагін сам "
-"знаходить поле пошуку більшості тем. Кнопка AI-пошуку теж відкриває його, "
+"Натискання в полі пошуку вашого магазину відкриває ШІ-пошук. Плагін сам "
+"знаходить поле пошуку більшості тем. Кнопка ШІ-пошуку теж відкриває його, "
 "усюди, куди ви її додали."
 
 #: admin/src/components/WidgetPanel.js:436
 msgid "Only the AI search button"
-msgstr "Лише кнопка AI-пошуку"
+msgstr "Лише кнопка ШІ-пошуку"
 
 #: admin/src/components/WidgetPanel.js:440
 msgid ""
@@ -1210,34 +1215,34 @@ msgid ""
 "Visitors open the AI search with the AI search button."
 msgstr ""
 "Поле пошуку вашого магазину залишає ваш стандартний пошук, як раніше. "
-"Відвідувачі відкривають AI-пошук кнопкою AI-пошуку."
+"Відвідувачі відкривають ШІ-пошук кнопкою ШІ-пошуку."
 
 #: admin/src/components/WidgetPanel.js:453
 msgid ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
 msgstr ""
-"Додайте кнопку AI-пошуку пізніше на вкладці «Віджет». Без неї відвідувачі не "
-"можуть відкрити AI-пошук."
+"Додайте кнопку ШІ-пошуку пізніше на вкладці «Віджет». Без неї відвідувачі не "
+"можуть відкрити ШІ-пошук."
 
 #: admin/src/components/WidgetPanel.js:458
 msgid ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
 msgstr ""
-"Додайте кнопку AI-пошуку на свої сторінки. Без неї відвідувачі не можуть "
-"відкрити AI-пошук. <a>Як додати кнопку</a>"
+"Додайте кнопку ШІ-пошуку на свої сторінки. Без неї відвідувачі не можуть "
+"відкрити ШІ-пошук. <a>Як додати кнопку</a>"
 
 #: admin/src/components/WidgetPanel.js:468
 msgid ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 msgstr ""
 "Пізніше на вкладці «Віджет» ви також можете додати на свої сторінки кнопку "
-"AI-пошуку."
+"ШІ-пошуку."
 
 #: admin/src/components/WidgetPanel.js:480
 msgid "The AI search does not open?"
-msgstr "AI-пошук не відкривається?"
+msgstr "ШІ-пошук не відкривається?"
 
 #: admin/src/components/WidgetPanel.js:486
 msgid ""
@@ -1249,12 +1254,12 @@ msgstr "Деякі теми ховають своє поле пошуку від
 msgid ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 msgstr ""
-"Найпростіше: додайте кнопку AI-пошуку. Це можна зробити пізніше на вкладці "
+"Найпростіше: додайте кнопку ШІ-пошуку. Це можна зробити пізніше на вкладці "
 "«Віджет»."
 
 #: admin/src/components/WidgetPanel.js:499
 msgid "The easiest: add the AI search button. <a>How to add the button</a>"
-msgstr "Найпростіше: додайте кнопку AI-пошуку. <a>Як додати кнопку</a>"
+msgstr "Найпростіше: додайте кнопку ШІ-пошуку. <a>Як додати кнопку</a>"
 
 #: admin/src/components/WidgetPanel.js:507
 msgid ""
@@ -1295,7 +1300,7 @@ msgid ""
 "Standard results: the page your store shows without this plugin."
 msgstr ""
 "Оберіть, які результати відвідувачі бачать на сторінці результатів пошуку. "
-"AI-результати: товари з AI-пошуку, а сторінки й записи — з вашого "
+"ШІ-результати: товари із ШІ-пошуку, а сторінки й записи з вашого "
 "стандартного пошуку. Стандартні результати: сторінка, яку ваш магазин "
 "показує без цього плагіна."
 
@@ -1313,22 +1318,22 @@ msgstr ""
 
 #: admin/src/components/WidgetPanel.js:598
 msgid "After \"Show all results\" in the AI search window"
-msgstr "Після «Показати всі результати» у вікні AI-пошуку"
+msgstr "Після «Показати всі результати» у вікні ШІ-пошуку"
 
 #: admin/src/components/WidgetPanel.js:602
 msgid "AI results show the same products as the AI search window."
-msgstr "AI-результати показують ті самі товари, що й вікно AI-пошуку."
+msgstr "ШІ-результати показують ті самі товари, що й вікно ШІ-пошуку."
 
 #: admin/src/components/WidgetPanel.js:625
 msgid "Add the AI search button"
-msgstr "Додайте кнопку AI-пошуку"
+msgstr "Додайте кнопку ШІ-пошуку"
 
 #: admin/src/components/WidgetPanel.js:628
 msgid ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
 msgstr ""
-"Кнопка, що відкриває AI-пошук. Вона показується лише там, куди ви її додали. "
+"Кнопка, що відкриває ШІ-пошук. Вона показується лише там, куди ви її додали. "
 "Додайте її одним із цих способів:"
 
 #: admin/src/components/WidgetPanel.js:635
@@ -1336,7 +1341,7 @@ msgid ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
 msgstr ""
-"Сторінки та записи в блоковому редакторі: натисніть +, знайдіть «Кнопка AI-"
+"Сторінки та записи в блоковому редакторі: натисніть +, знайдіть «Кнопка ШІ-"
 "пошуку» і додайте блок."
 
 #: admin/src/components/WidgetPanel.js:641
@@ -1345,7 +1350,7 @@ msgid ""
 "add the block \"AI search button\"."
 msgstr ""
 "Шапка блокової теми: перейдіть у Зовнішній вигляд → Редактор, відкрийте "
-"шапку й додайте блок «Кнопка AI-пошуку»."
+"шапку й додайте блок «Кнопка ШІ-пошуку»."
 
 #: admin/src/components/WidgetPanel.js:647
 msgid ""
@@ -1353,11 +1358,11 @@ msgid ""
 "the button goes."
 msgstr ""
 "Класичний редактор, області віджетів і конструктори сторінок: вставте цей "
-"шорткод туди, де має бути кнопка."
+"короткий код туди, де має бути кнопка."
 
 #: admin/src/components/WidgetPanel.js:656
 msgid "Button styles and shortcode options"
-msgstr "Стилі кнопки й параметри шорткоду"
+msgstr "Стилі кнопки й параметри короткого коду"
 
 #: admin/src/components/WidgetPanel.js:663
 msgid "Icon and text: the icon and the label. This is the default."
@@ -1376,7 +1381,7 @@ msgid ""
 "Choose the style of each button in the block settings (Style). With the "
 "shortcode, add variant=\"icon\":"
 msgstr ""
-"Оберіть стиль кожної кнопки в налаштуваннях блоку (Стиль). У шорткоді "
+"Оберіть стиль кожної кнопки в налаштуваннях блоку (Стиль). У короткому коді "
 "додайте variant=\"icon\":"
 
 #: admin/src/components/WidgetPanel.js:686
@@ -1385,7 +1390,7 @@ msgid ""
 "the shortcode:"
 msgstr ""
 "Одна кнопка з власним текстом: задайте Текст у налаштуваннях блоку або "
-"додайте його до шорткоду:"
+"додайте його до короткого коду:"
 
 #: admin/src/components/WidgetPanel.js:701
 msgid "Look"
@@ -1421,7 +1426,7 @@ msgstr "Текст кнопки"
 
 #: admin/src/components/WidgetPanel.js:753
 msgid "Leave empty to show \"AI search\" in the language of the visitor."
-msgstr "Залиште порожнім, щоб показувати «AI search» мовою відвідувача."
+msgstr "Залиште порожнім, щоб показувати «ШІ-пошук» мовою відвідувача."
 
 #: admin/src/components/WidgetPanel.js:765
 msgid "Button colour"
@@ -1429,7 +1434,7 @@ msgstr "Колір кнопки"
 
 #: admin/src/components/WidgetPanel.js:788
 msgid "The default is blue. Clear the colour to go back to it."
-msgstr "Типовий колір — синій. Очистьте колір, щоб повернутися до нього."
+msgstr "Типово кнопка синя. Очистьте колір, щоб повернутися до нього."
 
 #: admin/src/components/WidgetPanel.js:796
 msgid "Button text colour"
@@ -1437,7 +1442,7 @@ msgstr "Колір тексту кнопки"
 
 #: admin/src/components/WidgetPanel.js:819
 msgid "The default is white. Clear the colour to go back to it."
-msgstr "Типовий колір — білий. Очистьте колір, щоб повернутися до нього."
+msgstr "Типово текст кнопки білий. Очистьте колір, щоб повернутися до нього."
 
 #: admin/src/components/WidgetPanel.js:846
 msgid "Choose icon"
@@ -1478,7 +1483,7 @@ msgid ""
 "while it runs."
 msgstr ""
 "Плагін надсилає ваші опубліковані товари в Appinio. Appinio будує з них "
-"індекс AI-пошуку. Великий каталог займає кілька хвилин; ви можете "
+"індекс ШІ-пошуку. Великий каталог займає кілька хвилин; ви можете "
 "продовжувати, поки це триває."
 
 #. translators: 1: products sent, 2: published products.
@@ -1533,7 +1538,7 @@ msgid ""
 "search\" in the visitor's language."
 msgstr ""
 "Залиште порожнім, щоб використати текст із налаштувань Appinio Search або "
-"«AI-пошук» мовою відвідувача."
+"«ШІ-пошук» мовою відвідувача."
 
 #: blocks/search-button/index.js:86
 msgid "Style"
@@ -1562,12 +1567,12 @@ msgstr "Відкрити налаштування"
 #: blocks/search-button/block.json
 msgctxt "block title"
 msgid "AI search button"
-msgstr "Кнопка AI-пошуку"
+msgstr "Кнопка ШІ-пошуку"
 
 #: blocks/search-button/block.json
 msgctxt "block description"
 msgid "A button that opens the Appinio AI search."
-msgstr "Кнопка, яка відкриває AI-пошук Appinio."
+msgstr "Кнопка, яка відкриває ШІ-пошук Appinio."
 
 #: blocks/search-button/block.json
 msgctxt "block keyword"
