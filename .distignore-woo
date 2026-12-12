@@ -28,6 +28,7 @@
 /CHANGELOG.md
 /README.md
 /CLAUDE.md
+/docs
 /set-secrets.sh
 # Admin app sources and toolchain: the zip ships only admin/build, built at release
 # (.github/scripts/build-admin.sh). readme.txt links to the sources.

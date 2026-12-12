@@ -18,6 +18,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
   theme both work). The colours apply to both themes: a picked colour is stored even when it
   equals the default of the current theme, only "Clear" goes back to the default. The admin
   preview shows them live. Translated in all locales.
+- **Product Bundles support.** Stores with the WooCommerce.com extension Product Bundles get
+  their bundles in the AI search with the right price and stock:
+  - "Sync all products" sends products of type `bundle` when the extension is active.
+  - A bundle sends the bundle price, not only its base price (often 0): `price` and
+    `price_min` are the cheapest configuration, `price_max` the dearest
+    (`get_bundle_price()`). An item without a max quantity leaves `price_max` out.
+  - A bundle sends its products as `children` (only items visible on the bundle page, each
+    product once) and names them in the indexed text ("Bundle contents: …"), so a search
+    finds a bundle by what it holds.
+  - A bundle is synced again when the extension changes its stock, and when a product
+    inside it is saved, moved to the trash or deleted. A sync of a bundle does not queue
+    the same bundle again.
 
 ### Fixed
 

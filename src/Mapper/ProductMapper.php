@@ -6,6 +6,7 @@ namespace Appinio\Mapper;
 
 use Appinio\I18n\LanguageResolver;
 use WC_Product;
+use WC_Product_Bundle;
 use WC_Product_Variable;
 
 if (! defined('ABSPATH')) {
@@ -25,11 +26,13 @@ final class ProductMapper
      */
     public function toApiData(WC_Product $product): array
     {
+        $bundledProducts = $product instanceof WC_Product_Bundle ? $this->resolveBundledProducts($product) : [];
+
         $data = [
             'id' => (string) $product->get_id(),
             'url' => get_permalink($product->get_id()),
             'title' => $this->decode($product->get_name()),
-            'content' => $this->buildContent($product),
+            'content' => $this->buildContent($product, $bundledProducts),
             'lang' => $this->lang->postLanguage((int) $product->get_id()),
             'price' => $this->resolvePrice($product),
             'currency' => get_woocommerce_currency(),
@@ -54,6 +57,10 @@ final class ProductMapper
             }
         }
 
+        if ($product instanceof WC_Product_Bundle) {
+            $data = [...$data, ...$this->resolveBundlePrices($product)];
+        }
+
         $compareAtPrice = $this->resolveCompareAtPrice($product);
         if ($compareAtPrice !== null) {
             $data['compare_at_price'] = $compareAtPrice;
@@ -64,7 +71,7 @@ final class ProductMapper
             $data['brand'] = $brand;
         }
 
-        $children = $this->resolveChildren($product);
+        $children = $this->resolveChildren($product, $bundledProducts);
         if ($children !== []) {
             $data['children'] = $children;
         }
@@ -74,14 +81,25 @@ final class ProductMapper
         return array_filter($data, fn ($v) => $v !== null && $v !== '' && $v !== []);
     }
 
-    private function buildContent(WC_Product $product): string
+    /**
+     * @param  list<WC_Product>  $bundledProducts  The products of a bundle (empty for other types).
+     */
+    private function buildContent(WC_Product $product, array $bundledProducts = []): string
     {
         $parts = array_filter([
             $this->cleanText($product->get_short_description()),
             $this->cleanText($product->get_description()),
         ]);
 
-        return implode("\n\n", $parts) ?: $this->decode($product->get_name());
+        $content = implode("\n\n", $parts) ?: $this->decode($product->get_name());
+
+        // A bundle is found by what it contains: name its products in the indexed text.
+        if ($bundledProducts !== []) {
+            $names = array_map(fn (WC_Product $item): string => $this->decode($item->get_name()), $bundledProducts);
+            $content .= "\n\nBundle contents: " . implode(', ', $names);
+        }
+
+        return $content;
     }
 
     /**
@@ -131,9 +149,37 @@ final class ProductMapper
             return null;
         }
 
-        $regular = $product->get_regular_price();
+        $regular = $product instanceof WC_Product_Bundle
+            ? $product->get_bundle_regular_price('min')
+            : $product->get_regular_price();
 
         return $regular !== '' ? (float) $regular : null;
+    }
+
+    /**
+     * Price range of a Product Bundles bundle. Its own get_price() is only the base price,
+     * often 0 when the items are priced individually. get_bundle_price() adds the items:
+     * 'min' is the cheapest configuration, 'max' the dearest. Product Bundles returns ''
+     * when it has no value (for 'max': an item without a max quantity). Then the base
+     * price from resolvePrice() stays, and price_max is left out.
+     *
+     * @return array{price?: float, price_min?: float, price_max?: float}
+     */
+    private function resolveBundlePrices(WC_Product_Bundle $product): array
+    {
+        $min = $product->get_bundle_price('min');
+        if ($min === '') {
+            return [];
+        }
+
+        $prices = ['price' => (float) $min, 'price_min' => (float) $min];
+
+        $max = $product->get_bundle_price('max');
+        if ($max !== '') {
+            $prices['price_max'] = (float) $max;
+        }
+
+        return $prices;
     }
 
     private function resolveImageUrl(WC_Product $product): ?string
@@ -232,10 +278,17 @@ final class ProductMapper
     }
 
     /**
+     * Children of a grouped product, or the products of a bundle.
+     *
+     * @param  list<WC_Product>  $bundledProducts  The products of a bundle (empty for other types).
      * @return list<array{id: string, title: string, url: string, price: ?float, sku: ?string, image_url: ?string, in_stock: bool}>
      */
-    private function resolveChildren(WC_Product $product): array
+    private function resolveChildren(WC_Product $product, array $bundledProducts = []): array
     {
+        if ($bundledProducts !== []) {
+            return array_map(fn (WC_Product $child): array => $this->childData($child), $bundledProducts);
+        }
+
         if ($product->get_type() !== 'grouped') {
             return [];
         }
@@ -248,17 +301,49 @@ final class ProductMapper
                 continue;
             }
 
-            $children[] = [
-                'id' => (string) $child->get_id(),
-                'title' => $this->decode($child->get_name()),
-                'url' => (string) get_permalink($child->get_id()),
-                'price' => $child->get_price() !== '' ? (float) $child->get_price() : null,
-                'sku' => $child->get_sku() ?: null,
-                'image_url' => $child->get_image_id() ? (string) wp_get_attachment_url((int) $child->get_image_id()) : null,
-                'in_stock' => $child->is_in_stock(),
-            ];
+            $children[] = $this->childData($child);
         }
 
         return $children;
+    }
+
+    /**
+     * The products of a Product Bundles bundle that a shopper sees on its page: the item is
+     * visible on the product page and its product is published. A product hidden from the
+     * catalog still counts — Product Bundles shows it inside the bundle. Each product once.
+     *
+     * @return list<WC_Product>
+     */
+    private function resolveBundledProducts(WC_Product_Bundle $product): array
+    {
+        $products = [];
+
+        foreach ($product->get_bundled_items() as $item) {
+            $child = $item->get_product();
+            if (! $item->is_visible('product') || ! $child || $child->get_status() !== 'publish') {
+                continue;
+            }
+
+            // The same product can be two bundled items (other quantity or variations).
+            $products[$child->get_id()] = $child;
+        }
+
+        return array_values($products);
+    }
+
+    /**
+     * @return array{id: string, title: string, url: string, price: ?float, sku: ?string, image_url: ?string, in_stock: bool}
+     */
+    private function childData(WC_Product $child): array
+    {
+        return [
+            'id' => (string) $child->get_id(),
+            'title' => $this->decode($child->get_name()),
+            'url' => (string) get_permalink($child->get_id()),
+            'price' => $child->get_price() !== '' ? (float) $child->get_price() : null,
+            'sku' => $child->get_sku() ?: null,
+            'image_url' => $child->get_image_id() ? (string) wp_get_attachment_url((int) $child->get_image_id()) : null,
+            'in_stock' => $child->is_in_stock(),
+        ];
     }
 }

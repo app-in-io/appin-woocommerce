@@ -16,3 +16,6 @@ parameters:
         # Action Scheduler funcs — a tiny local stub; the full woocommerce-packages-stubs.php
         # is enormous and exhausts PHPStan's memory.
         - phpstan/action-scheduler-stubs.php
+        # Product Bundles (WooCommerce.com extension) — the classes and function the
+        # bundle support calls; the plugin checks they exist before it uses them.
+        - phpstan/product-bundles-stubs.php

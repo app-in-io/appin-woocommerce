@@ -34,6 +34,13 @@ class BulkSyncTest extends TestCase
         // IndexState deindex helper — default no-op (index tests set their own
         // update_post_meta expectations, so that one is not stubbed here).
         Functions\when('delete_post_meta')->justReturn(true);
+        // Core product types only — the Product Bundles tests register `bundle` themselves.
+        Functions\when('wc_get_product_types')->justReturn([
+            'simple' => 'Simple product',
+            'grouped' => 'Grouped product',
+            'external' => 'External/Affiliate product',
+            'variable' => 'Variable product',
+        ]);
     }
 
     protected function tearDown(): void
@@ -342,6 +349,48 @@ class BulkSyncTest extends TestCase
 
         self::assertFalse($this->options['appinio_bulk_sync_running']);
         self::assertSame('2026-07-06 10:00:00', $this->options['appinio_last_sync']);
+    }
+
+    public function test_process_batch_queries_core_types_without_product_bundles(): void
+    {
+        $types = $this->captureBatchQueryTypes();
+
+        self::assertSame(['simple', 'variable', 'external', 'grouped'], $types);
+    }
+
+    public function test_process_batch_queries_bundles_when_product_bundles_is_active(): void
+    {
+        Functions\when('wc_get_product_types')->justReturn([
+            'simple' => 'Simple product',
+            'variable' => 'Variable product',
+            'bundle' => 'Product bundle',
+        ]);
+
+        $types = $this->captureBatchQueryTypes();
+
+        self::assertSame(['simple', 'variable', 'external', 'grouped', 'bundle'], $types);
+    }
+
+    /**
+     * Run one empty batch and return the `type` argument it passed to wc_get_products().
+     *
+     * @return list<string>
+     */
+    private function captureBatchQueryTypes(): array
+    {
+        $this->stubClientHttp(202);
+        Functions\when('current_time')->justReturn('2026-07-06 10:00:00');
+
+        $types = [];
+        Functions\when('wc_get_products')->alias(function (array $args) use (&$types): array {
+            $types = $args['type'];
+
+            return [];
+        });
+
+        (new BulkSync)->processBatch(1);
+
+        return $types;
     }
 
     public function test_process_delete_batch_deletes_each_id_and_finishes(): void

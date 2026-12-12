@@ -13,6 +13,19 @@ if (! defined('ABSPATH')) {
 
 final class ProductSync
 {
+    /**
+     * Props Product Bundles writes when the stock of a bundle's items changes. It saves them
+     * without a product save, so no other hook of this class sees the change.
+     */
+    private const BUNDLE_STOCK_PROPS = ['bundled_items_stock_status', 'bundle_stock_quantity'];
+
+    /**
+     * True while syncProduct() maps a product. Reading a bundle can make Product Bundles
+     * write its stock props (WC_Product_Bundle::sync() → sync_stock()), which fires the
+     * hook of onUpdatedProps() for the bundle the plugin is sending right now.
+     */
+    private static bool $mapping = false;
+
     /** @var array<int, true> Prevent duplicate processing within same request */
     private static array $processed = [];
 
@@ -31,6 +44,7 @@ final class ProductSync
         add_action('woocommerce_new_product', [$this, 'scheduleSync']);
         add_action('woocommerce_update_product', [$this, 'scheduleSync']);
         add_action('woocommerce_product_set_stock', [$this, 'scheduleSync']);
+        add_action('woocommerce_product_object_updated_props', [$this, 'onUpdatedProps'], 10, 2);
 
         // Product delete — trash, and hard delete (EMPTY_TRASH_DAYS=0, REST, WP-CLI)
         add_action('wp_trash_post', [$this, 'scheduleDelete']);
@@ -63,6 +77,30 @@ final class ProductSync
             $productId = wp_get_post_parent_id($productId) ?: $productId;
         }
 
+        $this->scheduleOne($productId);
+
+        // A bundle shows the price, name and stock of its products: sync the bundles too.
+        foreach ($this->bundlesContaining($productId) as $bundleId) {
+            $this->scheduleOne($bundleId);
+        }
+    }
+
+    /**
+     * Product Bundles changed the stock props of a bundle (see BUNDLE_STOCK_PROPS).
+     *
+     * @param  list<string>  $props
+     */
+    public function onUpdatedProps(\WC_Product $product, array $props): void
+    {
+        if (self::$mapping || ! $product instanceof \WC_Product_Bundle || array_intersect($props, self::BUNDLE_STOCK_PROPS) === []) {
+            return;
+        }
+
+        $this->scheduleSync($product);
+    }
+
+    private function scheduleOne(int $productId): void
+    {
         $this->cancelPending($productId);
 
         if (\function_exists('as_schedule_single_action')) {
@@ -79,6 +117,20 @@ final class ProductSync
     }
 
     /**
+     * IDs of the Product Bundles bundles that contain a product. Empty without the extension.
+     *
+     * @return list<int>
+     */
+    private function bundlesContaining(int $productId): array
+    {
+        if (! \function_exists('wc_pb_get_bundled_product_map')) {
+            return [];
+        }
+
+        return array_values(array_unique(array_map('intval', wc_pb_get_bundled_product_map($productId))));
+    }
+
+    /**
      * Schedule a product deletion.
      */
     public function scheduleDelete(int $postId): void
@@ -86,6 +138,9 @@ final class ProductSync
         if (get_post_type($postId) !== 'product') {
             return;
         }
+
+        // Read before Product Bundles removes its rows (its delete_post runs later).
+        $bundleIds = $this->bundlesContaining($postId);
 
         $this->cancelPending($postId);
 
@@ -98,6 +153,11 @@ final class ProductSync
             );
         } else {
             $this->deleteProduct($postId);
+        }
+
+        // The bundles that held the product must drop it from their contents.
+        foreach ($bundleIds as $bundleId) {
+            $this->scheduleOne($bundleId);
         }
     }
 
@@ -131,8 +191,12 @@ final class ProductSync
             return;
         }
 
-        $mapper = new ProductMapper;
-        $data = $mapper->toApiData($product);
+        self::$mapping = true;
+        try {
+            $data = (new ProductMapper)->toApiData($product);
+        } finally {
+            self::$mapping = false;
+        }
 
         $client = new Client;
         $result = $client->indexProduct($data);

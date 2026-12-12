@@ -9,6 +9,7 @@ use Appinio\Tests\Concerns\MocksWooCommerceProduct;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ProductSyncTest extends TestCase
@@ -37,6 +38,9 @@ class ProductSyncTest extends TestCase
         // IndexState deindex helper — default no-op (the index success test sets its own
         // expectation on update_post_meta, so that one is deliberately not stubbed here).
         Functions\when('delete_post_meta')->justReturn(true);
+        // Product Bundles: the product is in no bundle. Stubbed for every test, because Brain
+        // Monkey keeps a stubbed function declared for the rest of the run.
+        Functions\when('wc_pb_get_bundled_product_map')->justReturn([]);
     }
 
     protected function tearDown(): void
@@ -60,6 +64,8 @@ class ProductSyncTest extends TestCase
         self::assertNotFalse(has_action('untrashed_post', [$sync, 'scheduleSync']));
         self::assertNotFalse(has_action('appinio_sync_product', [$sync, 'syncProduct']));
         self::assertNotFalse(has_action('appinio_delete_product', [$sync, 'deleteProduct']));
+        // Product Bundles writes the stock of a bundle without a product save.
+        self::assertNotFalse(has_action('woocommerce_product_object_updated_props', [$sync, 'onUpdatedProps']));
     }
 
     public function test_register_skips_hooks_when_auto_sync_disabled(): void
@@ -120,6 +126,109 @@ class ProductSyncTest extends TestCase
         self::assertTrue(true);
     }
 
+    public function test_schedule_sync_also_schedules_the_bundles_that_contain_the_product(): void
+    {
+        Functions\when('get_post_type')->justReturn('product');
+        Functions\when('as_unschedule_all_actions')->justReturn(null);
+        // Bundled item id => bundle id. Bundle 900 holds the product twice.
+        Functions\when('wc_pb_get_bundled_product_map')->alias(
+            fn ($id): array => $id === 123 ? [7 => 900, 8 => 900, 9 => 901] : []
+        );
+
+        $scheduled = [];
+        Functions\when('as_schedule_single_action')->alias(function ($time, $hook, $args) use (&$scheduled): int {
+            $scheduled[] = $args[0];
+
+            return 1;
+        });
+
+        (new ProductSync)->scheduleSync(123);
+
+        self::assertSame([123, 900, 901], $scheduled);
+    }
+
+    /** @return array<string, array{string}> */
+    public static function bundleStockProps(): array
+    {
+        return [
+            'stock status of the items' => ['bundled_items_stock_status'],
+            'stock quantity of the bundle' => ['bundle_stock_quantity'],
+        ];
+    }
+
+    #[DataProvider('bundleStockProps')]
+    public function test_updated_bundle_stock_props_schedule_the_bundle(string $prop): void
+    {
+        Functions\when('get_post_type')->justReturn('product');
+        Functions\when('as_unschedule_all_actions')->justReturn(null);
+
+        $bundle = Mockery::mock('WC_Product_Bundle');
+        $bundle->allows('get_id')->andReturn(55);
+
+        Functions\expect('as_schedule_single_action')
+            ->once()
+            ->with(Mockery::type('int'), 'appinio_sync_product', [55], 'appinio-search');
+
+        (new ProductSync)->onUpdatedProps($bundle, ['sku', $prop]);
+
+        self::assertTrue(true);
+    }
+
+    public function test_bundle_stock_props_written_while_the_bundle_is_mapped_schedule_nothing(): void
+    {
+        $sync = new ProductSync;
+
+        // Reading the bundle price makes Product Bundles sync the bundle stock, which fires
+        // woocommerce_product_object_updated_props in the middle of syncProduct().
+        $bundle = Mockery::mock('WC_Product_Bundle');
+        $this->applyWcProductStubs($bundle, ['get_id' => 77, 'get_type' => 'bundle']);
+        $bundle->allows('get_bundle_price')->andReturnUsing(function () use ($sync, $bundle): float {
+            $sync->onUpdatedProps($bundle, ['bundled_items_stock_status']);
+
+            return 30.0;
+        });
+        $bundle->allows('get_bundle_regular_price')->andReturn(30.0);
+        $bundle->allows('get_bundled_items')->andReturn([]);
+        Functions\when('get_the_terms')->justReturn(false);
+        Functions\when('wc_get_product')->justReturn($bundle);
+        Functions\when('update_post_meta')->justReturn(true);
+        $this->stubIndexHttp(200);
+
+        Functions\when('get_post_type')->justReturn('product');
+        Functions\when('as_unschedule_all_actions')->justReturn(null);
+        $scheduled = [];
+        Functions\when('as_schedule_single_action')->alias(function ($time, $hook, $args) use (&$scheduled): int {
+            $scheduled[] = $args[0];
+
+            return 1;
+        });
+
+        $sync->syncProduct(77);
+
+        self::assertSame([], $scheduled);
+
+        // The guard ends with the mapping: a later stock change schedules the bundle again.
+        $sync->onUpdatedProps($bundle, ['bundled_items_stock_status']);
+
+        self::assertSame([77], $scheduled);
+    }
+
+    public function test_updated_props_without_bundle_stock_are_ignored(): void
+    {
+        $bundle = Mockery::mock('WC_Product_Bundle');
+        $bundle->allows('get_id')->andReturn(55);
+        $simple = Mockery::mock('WC_Product');
+        $simple->allows('get_id')->andReturn(56);
+
+        Functions\expect('as_schedule_single_action')->never();
+
+        $sync = new ProductSync;
+        $sync->onUpdatedProps($bundle, ['price', 'sku']);
+        $sync->onUpdatedProps($simple, ['bundled_items_stock_status']);
+
+        self::assertTrue(true);
+    }
+
     public function test_schedule_sync_ignores_non_positive_id(): void
     {
         Functions\expect('as_schedule_single_action')->never();
@@ -140,6 +249,24 @@ class ProductSyncTest extends TestCase
         (new ProductSync)->scheduleDelete(55);
 
         self::assertTrue(true);
+    }
+
+    public function test_schedule_delete_also_schedules_the_bundles_that_contain_the_product(): void
+    {
+        Functions\when('get_post_type')->justReturn('product');
+        Functions\when('as_unschedule_all_actions')->justReturn(null);
+        Functions\when('wc_pb_get_bundled_product_map')->alias(fn ($id): array => $id === 55 ? [3 => 900] : []);
+
+        $scheduled = [];
+        Functions\when('as_schedule_single_action')->alias(function ($time, $hook, $args) use (&$scheduled): int {
+            $scheduled[] = [$hook, $args[0]];
+
+            return 1;
+        });
+
+        (new ProductSync)->scheduleDelete(55);
+
+        self::assertSame([['appinio_delete_product', 55], ['appinio_sync_product', 900]], $scheduled);
     }
 
     public function test_schedule_delete_schedules_removal_for_a_product(): void
