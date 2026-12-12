@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Appinio Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
-"POT-Creation-Date: 2026-12-10T10:57:39+00:00\n"
+"POT-Creation-Date: 2026-12-12T14:40:16+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: Deutsch\n"
 "Language: de_DE\n"
@@ -1102,32 +1102,32 @@ msgstr ""
 msgid "The counts start again on %s."
 msgstr "Die Zählung beginnt am %s neu."
 
-#: admin/src/components/WidgetPanel.js:83
+#: admin/src/components/WidgetPanel.js:90
 msgid "Copied"
 msgstr "Kopiert"
 
-#: admin/src/components/WidgetPanel.js:84
+#: admin/src/components/WidgetPanel.js:91
 msgid "Copy"
 msgstr "Kopieren"
 
-#: admin/src/components/WidgetPanel.js:97
+#: admin/src/components/WidgetPanel.js:104
 msgid "A click in the search field opens the AI search."
 msgstr "Ein Klick in das Suchfeld öffnet die KI-Suche."
 
-#: admin/src/components/WidgetPanel.js:101
+#: admin/src/components/WidgetPanel.js:108
 msgid ""
 "The search field keeps your standard search. It does not open the AI search."
 msgstr "Das Suchfeld behält deine Standardsuche. Es öffnet die KI-Suche nicht."
 
-#: admin/src/components/WidgetPanel.js:105
+#: admin/src/components/WidgetPanel.js:112
 msgid "The AI search button opens the AI search wherever you add it."
 msgstr "Der KI-Suchbutton öffnet die KI-Suche überall, wo du ihn einfügst."
 
-#: admin/src/components/WidgetPanel.js:109
+#: admin/src/components/WidgetPanel.js:116
 msgid "A search from the search field (Enter) shows AI results."
 msgstr "Eine Suche über das Suchfeld (Enter) zeigt KI-Ergebnisse."
 
-#: admin/src/components/WidgetPanel.js:113
+#: admin/src/components/WidgetPanel.js:120
 msgid ""
 "A search from the search field (Enter) shows the standard results of your "
 "store."
@@ -1135,11 +1135,11 @@ msgstr ""
 "Eine Suche über das Suchfeld (Enter) zeigt die Standardergebnisse deines "
 "Shops."
 
-#: admin/src/components/WidgetPanel.js:117
+#: admin/src/components/WidgetPanel.js:124
 msgid "\"Show all results\" in the AI search window shows AI results."
 msgstr "„Alle Ergebnisse anzeigen“ im KI-Suchfenster zeigt KI-Ergebnisse."
 
-#: admin/src/components/WidgetPanel.js:121
+#: admin/src/components/WidgetPanel.js:128
 msgid ""
 "\"Show all results\" in the AI search window shows the standard results of "
 "your store."
@@ -1147,84 +1147,88 @@ msgstr ""
 "„Alle Ergebnisse anzeigen“ im KI-Suchfenster zeigt die Standardergebnisse "
 "deines Shops."
 
-#: admin/src/components/WidgetPanel.js:154
-#: admin/src/components/WidgetPanel.js:828
+#: admin/src/components/WidgetPanel.js:161
+#: admin/src/components/WidgetPanel.js:914
 msgid "Button icon"
 msgstr "Button-Symbol"
 
-#: admin/src/components/WidgetPanel.js:155
+#: admin/src/components/WidgetPanel.js:162
 msgid "Use this icon"
 msgstr "Dieses Symbol verwenden"
 
-#: admin/src/components/WidgetPanel.js:199
+#: admin/src/components/WidgetPanel.js:210
 msgid "warm winter jacket"
 msgstr "warme Winterjacke"
 
-#: admin/src/components/WidgetPanel.js:238 blocks/search-button/index.js:59
+#: admin/src/components/WidgetPanel.js:228
+msgid "Show all results"
+msgstr "Alle Ergebnisse anzeigen"
+
+#: admin/src/components/WidgetPanel.js:257 blocks/search-button/index.js:59
 msgid "AI search"
 msgstr "KI-Suche"
 
-#: admin/src/components/WidgetPanel.js:256
-#: admin/src/components/WidgetPanel.js:705
+#: admin/src/components/WidgetPanel.js:275
+#: admin/src/components/WidgetPanel.js:753
 msgid "Search window"
 msgstr "Suchfenster"
 
-#: admin/src/components/WidgetPanel.js:270
+#: admin/src/components/WidgetPanel.js:290
 msgid "Opens only from the AI search button."
 msgstr "Öffnet sich nur über den KI-Suchbutton."
 
-#: admin/src/components/WidgetPanel.js:274
+#: admin/src/components/WidgetPanel.js:294
 msgid "Opens from the search field and from the AI search button."
 msgstr "Öffnet sich über das Suchfeld und über den KI-Suchbutton."
 
-#: admin/src/components/WidgetPanel.js:279
+#: admin/src/components/WidgetPanel.js:299
 msgid "Light on a light store, dark on a dark store."
 msgstr "Hell in einem hellen Shop, dunkel in einem dunklen Shop."
 
-#: admin/src/components/WidgetPanel.js:288
-#: admin/src/components/WidgetPanel.js:741
+#: admin/src/components/WidgetPanel.js:308
+#: admin/src/components/WidgetPanel.js:827
 msgid "AI search button"
 msgstr "KI-Suchbutton"
 
-#: admin/src/components/WidgetPanel.js:294 blocks/search-button/index.js:93
+#: admin/src/components/WidgetPanel.js:314 blocks/search-button/index.js:93
 msgid "Icon and text"
 msgstr "Symbol und Text"
 
-#: admin/src/components/WidgetPanel.js:300 blocks/search-button/index.js:94
+#: admin/src/components/WidgetPanel.js:320 blocks/search-button/index.js:94
 msgid "Icon only"
 msgstr "Nur Symbol"
 
-#: admin/src/components/WidgetPanel.js:305
+#: admin/src/components/WidgetPanel.js:325
 msgid "Shows only where you add it. A click opens the same search window."
 msgstr ""
 "Erscheint nur dort, wo du ihn einfügst. Ein Klick öffnet dasselbe "
 "Suchfenster."
 
-#: admin/src/components/WidgetPanel.js:328
+#: admin/src/components/WidgetPanel.js:348
 msgid "How the search works now"
 msgstr "So funktioniert die Suche jetzt"
 
-#: admin/src/components/WidgetPanel.js:404
+#: admin/src/components/WidgetPanel.js:452
 msgid "AI results"
 msgstr "KI-Ergebnisse"
 
-#: admin/src/components/WidgetPanel.js:405
+#: admin/src/components/WidgetPanel.js:453
 msgid "Standard results"
 msgstr "Standardergebnisse"
 
-#: admin/src/components/WidgetPanel.js:412
+#: admin/src/components/WidgetPanel.js:460
 msgid "How visitors open the AI search"
 msgstr "So öffnen Besucher die KI-Suche"
 
-#: admin/src/components/WidgetPanel.js:416
+#: admin/src/components/WidgetPanel.js:464
 msgid "Choose how visitors open the AI search window"
 msgstr "Wähle, wie Besucher das KI-Suchfenster öffnen"
 
-#: admin/src/components/WidgetPanel.js:425
+#: admin/src/components/WidgetPanel.js:473
 msgid "Search field and AI search button"
 msgstr "Suchfeld und KI-Suchbutton"
 
-#: admin/src/components/WidgetPanel.js:429
+#: admin/src/components/WidgetPanel.js:477
 msgid ""
 "A click in the search field of your store opens the AI search. The plugin "
 "finds the search field of most themes by itself. The AI search button also "
@@ -1234,11 +1238,11 @@ msgstr ""
 "findet das Suchfeld der meisten Themes selbst. Auch der KI-Suchbutton öffnet "
 "sie, überall, wo du ihn einfügst."
 
-#: admin/src/components/WidgetPanel.js:436
+#: admin/src/components/WidgetPanel.js:484
 msgid "Only the AI search button"
 msgstr "Nur der KI-Suchbutton"
 
-#: admin/src/components/WidgetPanel.js:440
+#: admin/src/components/WidgetPanel.js:488
 msgid ""
 "The search field of your store keeps your standard search, as before. "
 "Visitors open the AI search with the AI search button."
@@ -1246,7 +1250,7 @@ msgstr ""
 "Das Suchfeld deines Shops behält deine Standardsuche, wie bisher. Besucher "
 "öffnen die KI-Suche mit dem KI-Suchbutton."
 
-#: admin/src/components/WidgetPanel.js:453
+#: admin/src/components/WidgetPanel.js:501
 msgid ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
@@ -1254,7 +1258,7 @@ msgstr ""
 "Füge den KI-Suchbutton später auf dem Tab „Widget“ ein. Ohne ihn können "
 "Besucher die KI-Suche nicht öffnen."
 
-#: admin/src/components/WidgetPanel.js:458
+#: admin/src/components/WidgetPanel.js:506
 msgid ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
@@ -1262,18 +1266,18 @@ msgstr ""
 "Füge den KI-Suchbutton in deine Seiten ein. Ohne ihn können Besucher die KI-"
 "Suche nicht öffnen. <a>So fügst du den Button ein</a>"
 
-#: admin/src/components/WidgetPanel.js:468
+#: admin/src/components/WidgetPanel.js:516
 msgid ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 msgstr ""
 "Später kannst du auf dem Tab „Widget“ auch einen KI-Suchbutton in deine "
 "Seiten einfügen."
 
-#: admin/src/components/WidgetPanel.js:480
+#: admin/src/components/WidgetPanel.js:528
 msgid "The AI search does not open?"
 msgstr "Die KI-Suche öffnet sich nicht?"
 
-#: admin/src/components/WidgetPanel.js:486
+#: admin/src/components/WidgetPanel.js:534
 msgid ""
 "Some themes hide their search field from the plugin. Then there are two "
 "fixes."
@@ -1281,19 +1285,19 @@ msgstr ""
 "Manche Themes verbergen ihr Suchfeld vor dem Plugin. Dann gibt es zwei "
 "Lösungen."
 
-#: admin/src/components/WidgetPanel.js:494
+#: admin/src/components/WidgetPanel.js:542
 msgid ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 msgstr ""
 "Am einfachsten: Füge den KI-Suchbutton ein. Das kannst du später auf dem Tab "
 "„Widget“ tun."
 
-#: admin/src/components/WidgetPanel.js:499
+#: admin/src/components/WidgetPanel.js:547
 msgid "The easiest: add the AI search button. <a>How to add the button</a>"
 msgstr ""
 "Am einfachsten: Füge den KI-Suchbutton ein. <a>So fügst du den Button ein</a>"
 
-#: admin/src/components/WidgetPanel.js:507
+#: admin/src/components/WidgetPanel.js:555
 msgid ""
 "Or enter the CSS selector of your search field below. Ask your web developer "
 "for it."
@@ -1301,31 +1305,31 @@ msgstr ""
 "Oder gib unten den CSS-Selektor deines Suchfelds ein. Frag deinen "
 "Webentwickler danach."
 
-#: admin/src/components/WidgetPanel.js:515
+#: admin/src/components/WidgetPanel.js:563
 msgid "How the plugin finds the field"
 msgstr "So findet das Plugin das Feld"
 
-#: admin/src/components/WidgetPanel.js:523
+#: admin/src/components/WidgetPanel.js:571
 msgid "Find it automatically"
 msgstr "Automatisch finden"
 
-#: admin/src/components/WidgetPanel.js:530
+#: admin/src/components/WidgetPanel.js:578
 msgid "Custom CSS selector"
 msgstr "Eigener CSS-Selektor"
 
-#: admin/src/components/WidgetPanel.js:542
+#: admin/src/components/WidgetPanel.js:590
 msgid "CSS selector"
 msgstr "CSS-Selektor"
 
-#: admin/src/components/WidgetPanel.js:546
+#: admin/src/components/WidgetPanel.js:594
 msgid "For example: #search-input or .header .search-field"
 msgstr "Zum Beispiel: #search-input oder .header .search-field"
 
-#: admin/src/components/WidgetPanel.js:566
+#: admin/src/components/WidgetPanel.js:614
 msgid "Search results"
 msgstr "Suchergebnisse"
 
-#: admin/src/components/WidgetPanel.js:569
+#: admin/src/components/WidgetPanel.js:617
 msgid ""
 "Choose which results visitors see on the search results page. AI results: "
 "products from the AI search, and pages and posts from your standard search. "
@@ -1336,11 +1340,11 @@ msgstr ""
 "Standardsuche. Standardergebnisse: die Seite, die dein Shop ohne dieses "
 "Plugin zeigt."
 
-#: admin/src/components/WidgetPanel.js:576
+#: admin/src/components/WidgetPanel.js:624
 msgid "After a search from the search field (Enter)"
 msgstr "Nach einer Suche über das Suchfeld (Enter)"
 
-#: admin/src/components/WidgetPanel.js:580
+#: admin/src/components/WidgetPanel.js:628
 msgid ""
 "Choose standard results when another plugin builds this page, or when you "
 "keep your standard search."
@@ -1348,19 +1352,19 @@ msgstr ""
 "Wähle Standardergebnisse, wenn ein anderes Plugin diese Seite erstellt oder "
 "wenn du deine Standardsuche behältst."
 
-#: admin/src/components/WidgetPanel.js:598
+#: admin/src/components/WidgetPanel.js:646
 msgid "After \"Show all results\" in the AI search window"
 msgstr "Nach „Alle Ergebnisse anzeigen“ im KI-Suchfenster"
 
-#: admin/src/components/WidgetPanel.js:602
+#: admin/src/components/WidgetPanel.js:650
 msgid "AI results show the same products as the AI search window."
 msgstr "KI-Ergebnisse zeigen dieselben Produkte wie das KI-Suchfenster."
 
-#: admin/src/components/WidgetPanel.js:625
+#: admin/src/components/WidgetPanel.js:673
 msgid "Add the AI search button"
 msgstr "KI-Suchbutton einfügen"
 
-#: admin/src/components/WidgetPanel.js:628
+#: admin/src/components/WidgetPanel.js:676
 msgid ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
@@ -1368,7 +1372,7 @@ msgstr ""
 "Ein Button, der die KI-Suche öffnet. Er erscheint nur dort, wo du ihn "
 "einfügst. Füge ihn auf eine dieser Arten ein:"
 
-#: admin/src/components/WidgetPanel.js:635
+#: admin/src/components/WidgetPanel.js:683
 msgid ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
@@ -1376,7 +1380,7 @@ msgstr ""
 "Seiten und Beiträge im Blockeditor: Klicke auf +, suche nach „KI-Suchbutton“ "
 "und füge den Block ein."
 
-#: admin/src/components/WidgetPanel.js:641
+#: admin/src/components/WidgetPanel.js:689
 msgid ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
@@ -1384,7 +1388,7 @@ msgstr ""
 "Der Header eines Block-Themes: Gehe zu Design → Editor, öffne den Header und "
 "füge den Block „KI-Suchbutton“ ein."
 
-#: admin/src/components/WidgetPanel.js:647
+#: admin/src/components/WidgetPanel.js:695
 msgid ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
@@ -1392,17 +1396,17 @@ msgstr ""
 "Klassischer Editor, Widget-Bereiche und Page-Builder: Füge diesen Shortcode "
 "dort ein, wo der Button erscheinen soll."
 
-#: admin/src/components/WidgetPanel.js:656
+#: admin/src/components/WidgetPanel.js:704
 msgid "Button styles and shortcode options"
 msgstr "Button-Stile und Shortcode-Optionen"
 
-#: admin/src/components/WidgetPanel.js:663
+#: admin/src/components/WidgetPanel.js:711
 msgid "Icon and text: the icon and the label. This is the default."
 msgstr ""
 "Symbol und Text: das Symbol und die Beschriftung. Das ist die "
 "Standardeinstellung."
 
-#: admin/src/components/WidgetPanel.js:669
+#: admin/src/components/WidgetPanel.js:717
 msgid ""
 "Icon only: a small button with the icon. Visitors see the label when they "
 "point at the button, and screen readers read it."
@@ -1410,7 +1414,7 @@ msgstr ""
 "Nur Symbol: ein kleiner Button mit dem Symbol. Besucher sehen die "
 "Beschriftung, wenn sie auf den Button zeigen, und Screenreader lesen sie vor."
 
-#: admin/src/components/WidgetPanel.js:676
+#: admin/src/components/WidgetPanel.js:724
 msgid ""
 "Choose the style of each button in the block settings (Style). With the "
 "shortcode, add variant=\"icon\":"
@@ -1418,7 +1422,7 @@ msgstr ""
 "Wähle den Stil jedes Buttons in den Block-Einstellungen (Stil). Beim "
 "Shortcode fügst du variant=\"icon\" hinzu:"
 
-#: admin/src/components/WidgetPanel.js:686
+#: admin/src/components/WidgetPanel.js:734
 msgid ""
 "One button with its own label: set Label in the block settings, or add it to "
 "the shortcode:"
@@ -1426,82 +1430,115 @@ msgstr ""
 "Ein Button mit eigener Beschriftung: Setze die Beschriftung in den Block-"
 "Einstellungen, oder füge sie dem Shortcode hinzu:"
 
-#: admin/src/components/WidgetPanel.js:701
+#: admin/src/components/WidgetPanel.js:749
 msgid "Look"
 msgstr "Aussehen"
 
-#: admin/src/components/WidgetPanel.js:711
+#: admin/src/components/WidgetPanel.js:759
 msgid "Widget theme"
 msgstr "Widget-Design"
 
-#: admin/src/components/WidgetPanel.js:712
+#: admin/src/components/WidgetPanel.js:760
 msgid ""
-"Colours of the search window. They apply to both ways: the search field and "
-"the button. \"Auto\" follows the background of your store."
-msgstr ""
-"Farben des Suchfensters. Sie gelten für beide Wege: das Suchfeld und den "
-"Button. „Auto“ folgt dem Hintergrund deines Shops."
+"Light or dark search window, for both ways: the search field and the button. "
+"\"Auto\" follows the background of your store. Your own colours below change "
+"the colours of the theme."
+msgstr "Helles oder dunkles Suchfenster, für beide Wege: das Suchfeld und den Button. „Auto“ folgt dem Hintergrund deines Shops. Deine eigenen Farben unten ändern die Farben des Designs."
 
-#: admin/src/components/WidgetPanel.js:720
+#: admin/src/components/WidgetPanel.js:768
 msgid "Light"
 msgstr "Hell"
 
-#: admin/src/components/WidgetPanel.js:724
+#: admin/src/components/WidgetPanel.js:772
 msgid "Dark"
 msgstr "Dunkel"
 
-#: admin/src/components/WidgetPanel.js:728
+#: admin/src/components/WidgetPanel.js:776
 msgid "Auto (match store background)"
 msgstr "Automatisch (passend zum Shop-Hintergrund)"
 
-#: admin/src/components/WidgetPanel.js:749
+#: admin/src/components/WidgetPanel.js:792
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+#: admin/src/components/WidgetPanel.js:793
+msgid "Prices, links and the product under the pointer. The default is blue."
+msgstr "Preise, Links und das Produkt unter dem Mauszeiger. Standard ist Blau."
+
+#: admin/src/components/WidgetPanel.js:801
+msgid "Background colour"
+msgstr "Hintergrundfarbe"
+
+#: admin/src/components/WidgetPanel.js:805
+msgid "The background of the search window. The default follows the theme."
+msgstr "Der Hintergrund des Suchfensters. Standard folgt dem Design."
+
+#: admin/src/components/WidgetPanel.js:813
+msgid "Text colour"
+msgstr "Textfarbe"
+
+#: admin/src/components/WidgetPanel.js:814
+msgid "The text of the search window. The default follows the theme."
+msgstr "Der Text des Suchfensters. Standard folgt dem Design."
+
+#: admin/src/components/WidgetPanel.js:821
+msgid ""
+"These colours apply to the light and the dark theme. Clear a colour to go "
+"back to the default. Make sure that the text and the accent are easy to read "
+"on the background. The preview shows the result."
+msgstr ""
+"Diese Farben gelten für das helle und das dunkle Design. Leere eine Farbe, "
+"um zum Standard zurückzukehren. Achte darauf, dass Text und Akzent auf dem "
+"Hintergrund gut lesbar sind. Die Vorschau zeigt das Ergebnis."
+
+#: admin/src/components/WidgetPanel.js:835
 msgid "Button label"
 msgstr "Button-Beschriftung"
 
-#: admin/src/components/WidgetPanel.js:753
+#: admin/src/components/WidgetPanel.js:839
 msgid "Leave empty to show \"AI search\" in the language of the visitor."
 msgstr "Leer lassen, um „KI-Suche“ in der Sprache des Besuchers anzuzeigen."
 
-#: admin/src/components/WidgetPanel.js:765
+#: admin/src/components/WidgetPanel.js:851
 msgid "Button colour"
 msgstr "Button-Farbe"
 
-#: admin/src/components/WidgetPanel.js:788
+#: admin/src/components/WidgetPanel.js:874
 msgid "The default is blue. Clear the colour to go back to it."
 msgstr "Standard ist Blau. Leere die Farbe, um dorthin zurückzukehren."
 
-#: admin/src/components/WidgetPanel.js:796
+#: admin/src/components/WidgetPanel.js:882
 msgid "Button text colour"
 msgstr "Textfarbe des Buttons"
 
-#: admin/src/components/WidgetPanel.js:819
+#: admin/src/components/WidgetPanel.js:905
 msgid "The default is white. Clear the colour to go back to it."
 msgstr "Standard ist Weiß. Leere die Farbe, um dorthin zurückzukehren."
 
-#: admin/src/components/WidgetPanel.js:846
+#: admin/src/components/WidgetPanel.js:932
 msgid "Choose icon"
 msgstr "Symbol wählen"
 
-#: admin/src/components/WidgetPanel.js:863
+#: admin/src/components/WidgetPanel.js:949
 msgid "Remove"
 msgstr "Entfernen"
 
-#: admin/src/components/WidgetPanel.js:871
+#: admin/src/components/WidgetPanel.js:957
 msgid ""
 "Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
 msgstr ""
 "Ersetzt das Funkel-Symbol. Ein kleines quadratisches Bild, angezeigt mit 16 "
 "× 16 Pixeln."
 
-#: admin/src/components/WidgetPanel.js:898
+#: admin/src/components/WidgetPanel.js:984
 msgid "You have unsaved changes."
 msgstr "Du hast ungespeicherte Änderungen."
 
-#: admin/src/components/WidgetPanel.js:911
+#: admin/src/components/WidgetPanel.js:997
 msgid "Preview"
 msgstr "Vorschau"
 
-#: admin/src/components/WidgetPanel.js:917
+#: admin/src/components/WidgetPanel.js:1003
 msgid "Simplified pictures. Open your store to try the real search."
 msgstr "Vereinfachte Bilder. Öffne deinen Shop, um die echte Suche zu testen."
 

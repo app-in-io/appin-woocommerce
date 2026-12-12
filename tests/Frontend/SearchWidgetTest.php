@@ -50,6 +50,7 @@ class SearchWidgetTest extends TestCase
         $widget->register();
 
         self::assertNotFalse(has_action('wp_enqueue_scripts', [$widget, 'enqueueAssets']));
+        self::assertNotFalse(has_action('wp_enqueue_scripts', [$widget, 'enqueueStyle']));
         self::assertNotFalse(has_action('wp_footer', [$widget, 'renderElement']));
     }
 
@@ -380,5 +381,115 @@ class SearchWidgetTest extends TestCase
         });
 
         self::assertSame('http://localhost:5174/src/search/loader.ts', SearchWidget::cdnUrl());
+    }
+
+    /**
+     * @param  array<string, string>  $options
+     */
+    private function withWindowColours(string $key, array $options = []): void
+    {
+        Functions\when('get_option')->alias(static fn ($option, $default = '') => match (true) {
+            $option === 'appinio_public_key' => $key,
+            \array_key_exists($option, $options) => $options[$option],
+            default => $default,
+        });
+        Functions\when('sanitize_hex_color')->alias(static fn ($color) => preg_match('/^#([A-Fa-f0-9]{3}){1,2}$/', (string) $color) === 1 ? $color : null);
+        Functions\when('wp_register_style')->justReturn(true);
+        Functions\when('wp_enqueue_style')->justReturn(null);
+    }
+
+    public function test_accent_colour_sets_the_accent_and_its_tints(): void
+    {
+        $this->withWindowColours('pk_live_abc123', ['appinio_widget_accent_color' => '#1a2b4c']);
+
+        Functions\expect('wp_add_inline_style')
+            ->once()
+            ->with(
+                'appinio-search-window',
+                'semantic-search{--appin-primary:#1a2b4c'
+                . ';--appin-accent-soft:color-mix(in srgb,var(--appin-primary) 10%,var(--appin-surface))'
+                . ';--appin-skeleton-accent:color-mix(in srgb,var(--appin-primary) 14%,var(--appin-surface))'
+                . ';--appin-accent-border:color-mix(in srgb,var(--appin-primary) 35%,transparent)}'
+            );
+
+        (new SearchWidget)->enqueueStyle();
+
+        self::assertTrue(true);
+    }
+
+    public function test_background_colour_sets_the_surface_and_the_neutral_tokens(): void
+    {
+        $this->withWindowColours('pk_live_abc123', ['appinio_widget_background_color' => '#fdf6e3']);
+
+        $css = '';
+        Functions\when('wp_add_inline_style')->alias(static function ($handle, $data) use (&$css): void {
+            $css = $data;
+        });
+
+        (new SearchWidget)->enqueueStyle();
+
+        self::assertStringStartsWith('semantic-search{--appin-surface:#fdf6e3;', $css);
+        self::assertStringContainsString('--appin-border:color-mix(in srgb,var(--appin-text) 14%,var(--appin-surface))', $css);
+        self::assertStringContainsString('--appin-text-secondary:color-mix(in srgb,var(--appin-text) 70%,var(--appin-surface))', $css);
+        self::assertStringNotContainsString('--appin-text:', $css, 'the theme keeps its text colour');
+        self::assertStringNotContainsString('--appin-primary:', $css, 'the theme keeps its accent');
+        self::assertStringContainsString(
+            '--appin-accent-soft:color-mix(in srgb,var(--appin-primary) 10%,var(--appin-surface))',
+            $css,
+            'the card under the pointer is mixed into the own background, not the theme tint'
+        );
+        self::assertStringContainsString('--appin-error-bg:color-mix(in srgb,#ef4444 8%,var(--appin-surface))', $css);
+    }
+
+    public function test_text_colour_sets_the_text_and_the_neutral_tokens(): void
+    {
+        $this->withWindowColours('pk_live_abc123', ['appinio_widget_text_color' => '#222222']);
+
+        $css = '';
+        Functions\when('wp_add_inline_style')->alias(static function ($handle, $data) use (&$css): void {
+            $css = $data;
+        });
+
+        (new SearchWidget)->enqueueStyle();
+
+        self::assertStringStartsWith('semantic-search{--appin-text:#222222;', $css);
+        self::assertStringContainsString('--appin-muted:', $css);
+        self::assertStringContainsString('--appin-error-border:', $css, 'the error text stays readable');
+        self::assertStringNotContainsString('--appin-surface:', $css);
+        self::assertStringNotContainsString('--appin-accent-soft', $css, 'the theme tints still fit the theme surface');
+    }
+
+    public function test_invalid_stored_window_colour_prints_nothing(): void
+    {
+        $this->withWindowColours('pk_live_abc123', ['appinio_widget_accent_color' => 'red;}body{display:none']);
+
+        Functions\expect('wp_add_inline_style')->never();
+
+        (new SearchWidget)->enqueueStyle();
+
+        self::assertTrue(true);
+    }
+
+    public function test_no_window_colours_print_no_style(): void
+    {
+        $this->withWindowColours('pk_live_abc123');
+
+        Functions\expect('wp_register_style')->never();
+        Functions\expect('wp_add_inline_style')->never();
+
+        (new SearchWidget)->enqueueStyle();
+
+        self::assertTrue(true);
+    }
+
+    public function test_no_public_key_prints_no_window_style(): void
+    {
+        $this->withWindowColours('', ['appinio_widget_accent_color' => '#1a2b4c']);
+
+        Functions\expect('wp_add_inline_style')->never();
+
+        (new SearchWidget)->enqueueStyle();
+
+        self::assertTrue(true);
     }
 }

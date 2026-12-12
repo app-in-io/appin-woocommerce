@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { hasChanges, needsButton, savePatch, setupSummary } from './widget';
+import {
+	hasChanges,
+	needsButton,
+	savePatch,
+	setupSummary,
+	windowStyle,
+} from './widget';
 
 describe( 'setupSummary', () => {
 	it( 'describes the default: AI search everywhere', () => {
@@ -103,5 +109,36 @@ describe( 'hasChanges', () => {
 		expect( hasChanges( { appinio_button_label: undefined }, saved ) ).toBe(
 			false
 		);
+	} );
+} );
+
+describe( 'windowStyle', () => {
+	it( 'keeps the theme colours while the owner set none', () => {
+		expect( windowStyle( {} ) ).toEqual( {} );
+	} );
+
+	it( 'colours only the accent when only the accent is set', () => {
+		expect(
+			windowStyle( { appinio_widget_accent_color: '#1a2b4c' } )
+		).toEqual( { '--w-accent': '#1a2b4c' } );
+	} );
+
+	it( 'mixes the neutral colours from an own background', () => {
+		const style = windowStyle( {
+			appinio_widget_background_color: '#fdf6e3',
+		} );
+
+		expect( style[ '--w-surface' ] ).toBe( '#fdf6e3' );
+		expect( style[ '--w-text' ] ).toBeUndefined();
+		expect( style[ '--w-border' ] ).toBe(
+			'color-mix(in srgb, var(--w-text) 14%, var(--w-surface))'
+		);
+	} );
+
+	it( 'mixes the neutral colours from an own text colour', () => {
+		const style = windowStyle( { appinio_widget_text_color: '#222222' } );
+
+		expect( style[ '--w-text' ] ).toBe( '#222222' );
+		expect( style[ '--w-muted' ] ).toBeDefined();
 	} );
 } );

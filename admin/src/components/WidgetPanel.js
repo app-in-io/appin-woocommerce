@@ -25,11 +25,18 @@ import {
 	setupSummary,
 	SHOW_ALL_AI,
 	SHOW_ALL_STANDARD,
+	windowStyle,
 } from '../logic/widget';
 
 /** The button colours when the merchant chose none (the defaults of the widget's button.ts). */
 const DEFAULT_BACKGROUND = '#37b7ff';
 const DEFAULT_TEXT = '#ffffff';
+
+/** The search window colours when the merchant chose none (the widget's search/widget.ts). */
+const WINDOW_DEFAULTS = {
+	light: { accent: '#37b7ff', background: '#ffffff', text: '#1e293b' },
+	dark: { accent: '#37b7ff', background: '#1e293b', text: '#f1f5f9' },
+};
 
 /** The shortcode of the AI search button (Frontend\SearchButton::SHORTCODE). */
 const SHORTCODE = '[appinio_search_button]';
@@ -167,13 +174,17 @@ function chooseIcon( onSelect ) {
 }
 
 /**
- * A small sample of the search window, in the widget's own light or dark colours.
+ * A small sample of the search window, in the widget's own light or dark colours and the
+ * owner's window colours. The first card shows the pointer state.
  *
- * @param {{theme: string}} props
+ * @param {{theme: string, values: Object}} props
  */
-function WindowSample( { theme } ) {
+function WindowSample( { theme, values } ) {
 	return (
-		<div className={ `appinio-window appinio-window--${ theme }` }>
+		<div
+			className={ `appinio-window appinio-window--${ theme }` }
+			style={ windowStyle( values ) }
+		>
 			<div className="appinio-window__bar">
 				<svg
 					width="14"
@@ -199,7 +210,12 @@ function WindowSample( { theme } ) {
 				{ __( 'warm winter jacket', 'appinio-search' ) }
 			</div>
 			{ [ 0, 1, 2 ].map( ( row ) => (
-				<div className="appinio-window__card" key={ row }>
+				<div
+					className={ `appinio-window__card${
+						row === 0 ? ' is-hover' : ''
+					}` }
+					key={ row }
+				>
 					<span className="appinio-window__img" />
 					<span className="appinio-window__lines">
 						<span />
@@ -208,6 +224,9 @@ function WindowSample( { theme } ) {
 					<span className="appinio-window__price" />
 				</div>
 			) ) }
+			<span className="appinio-window__all">
+				{ __( 'Show all results', 'appinio-search' ) }
+			</span>
 		</div>
 	);
 }
@@ -257,12 +276,13 @@ function Preview( { values, compact } ) {
 				</strong>
 				{ theme === 'auto' ? (
 					<div className="appinio-sample__pair">
-						<WindowSample theme="light" />
-						<WindowSample theme="dark" />
+						<WindowSample theme="light" values={ values } />
+						<WindowSample theme="dark" values={ values } />
 					</div>
 				) : (
 					<WindowSample
 						theme={ theme === 'dark' ? 'dark' : 'light' }
+						values={ values }
 					/>
 				) }
 				<span className="description">
@@ -398,6 +418,34 @@ export default function WidgetPanel( {
 			</CardHeader>
 			<CardBody className="appinio-stack">{ children }</CardBody>
 		</Card>
+	);
+
+	const windowDefaults =
+		WINDOW_DEFAULTS[
+			values.appinio_widget_theme === 'dark' ? 'dark' : 'light'
+		];
+
+	/**
+	 * A colour field of the search window. Only "Clear" stores '' (the default). A picked
+	 * colour is stored even when it equals the default of the current theme: it applies to
+	 * the light and the dark theme, so white stays white on a dark store too.
+	 *
+	 * @param {string} option   The option name.
+	 * @param {string} fallback The default colour of the current theme, shown while empty.
+	 * @param {string} legend   The field label.
+	 * @param {string} help     The text below the field.
+	 */
+	const windowColour = ( option, fallback, legend, help ) => (
+		<fieldset className="appinio-color">
+			<legend>{ legend }</legend>
+			<ColorPalette
+				colors={ [] }
+				value={ values[ option ] || fallback }
+				onChange={ ( value ) => set( { [ option ]: value || '' } ) }
+				clearable
+			/>
+			<p className="description">{ help }</p>
+		</fieldset>
 	);
 
 	const resultOptions = ( ai, standard ) => [
@@ -710,7 +758,7 @@ export default function WidgetPanel( {
 							__nextHasNoMarginBottom
 							label={ __( 'Widget theme', 'appinio-search' ) }
 							help={ __(
-								'Colours of the search window. They apply to both ways: the search field and the button. "Auto" follows the background of your store.',
+								'Light or dark search window, for both ways: the search field and the button. "Auto" follows the background of your store. Your own colours below change the colours of the theme.',
 								'appinio-search'
 							) }
 							value={ values.appinio_widget_theme }
@@ -737,6 +785,44 @@ export default function WidgetPanel( {
 						/>
 						{ ! compact && (
 							<Fragment>
+								<div className="appinio-colors">
+									{ windowColour(
+										'appinio_widget_accent_color',
+										windowDefaults.accent,
+										__( 'Accent colour', 'appinio-search' ),
+										__(
+											'Prices, links and the product under the pointer. The default is blue.',
+											'appinio-search'
+										)
+									) }
+									{ windowColour(
+										'appinio_widget_background_color',
+										windowDefaults.background,
+										__(
+											'Background colour',
+											'appinio-search'
+										),
+										__(
+											'The background of the search window. The default follows the theme.',
+											'appinio-search'
+										)
+									) }
+									{ windowColour(
+										'appinio_widget_text_color',
+										windowDefaults.text,
+										__( 'Text colour', 'appinio-search' ),
+										__(
+											'The text of the search window. The default follows the theme.',
+											'appinio-search'
+										)
+									) }
+								</div>
+								<p className="description">
+									{ __(
+										'These colours apply to the light and the dark theme. Clear a colour to go back to the default. Make sure that the text and the accent are easy to read on the background. The preview shows the result.',
+										'appinio-search'
+									) }
+								</p>
 								<h3 className="appinio-subtitle">
 									{ __(
 										'AI search button',

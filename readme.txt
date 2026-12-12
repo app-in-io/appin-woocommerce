@@ -50,6 +50,7 @@ The AI, indexing and ranking run on the Appinio cloud service. The plugin connec
 * Keep your standard search — choose "Only the AI search button", and your search field works as before.
 * AI search button — add it with a block or the `[appinio_search_button]` shortcode. Set its label (translatable with Polylang or WPML), colours and icon on the **Widget** tab, with a live preview.
 * Light / Dark / Auto — pick a widget theme, or let Auto match your store's background.
+* Your brand colours — set the accent, background and text colour of the search window on the **Widget** tab, with a live preview. No CSS needed.
 * Category-aware — on category pages the search window shows results from that category.
 * Usage notices — WordPress tells you at 80% and 100% of your monthly allowance.
 * Upgrade and billing — upgrade to Pro, change the card, download invoices or cancel from WP admin. Payment runs on Stripe.
@@ -163,6 +164,10 @@ Add the **AI search button** block (in the Widgets category) to a page or a post
 = How do I change the button's label, colours or icon? =
 
 Go to **WooCommerce → Appinio Search → Widget**. The label, the button colour, the text colour and the icon apply to every button. Leave the label empty to show "AI search" in the visitor's language. With Polylang or WPML, translate your own label under their string translations. A label set on a single block or shortcode wins over the settings. For other styles, your theme's CSS can target `semantic-search-button::part(button)`.
+
+= How do I give the search window the colours of my brand? =
+
+Go to **WooCommerce → Appinio Search → Widget**, card **Look**. Set the **Accent colour** (prices, links and the product under the pointer), the **Background colour** and the **Text colour** of the search window. The preview shows the result before you save. The colours apply to the light and the dark theme. Clear a colour to go back to the default. Make sure that the text and the accent are easy to read on the background.
 
 = I lost the key, or I reinstalled the plugin. How do I connect again? =
 
