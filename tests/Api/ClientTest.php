@@ -380,15 +380,16 @@ class ClientTest extends TestCase
         self::assertSame('invalid payload', $result['body']['message']);
     }
 
-    public function test_search_products_returns_ids_with_short_timeout(): void
+    public function test_search_products_returns_ids_with_render_timeout(): void
     {
         Functions\expect('wp_remote_request')
             ->once()
             ->with('https://api.app-in.io/v1/search/products', Mockery::on(function (array $args): bool {
                 self::assertSame('POST', $args['method']);
                 self::assertSame(['query' => 'boots', 'limit' => 100], json_decode($args['body'], true));
-                // User-facing render path: short timeout, no retry loop.
-                self::assertSame(5, $args['timeout']);
+                // Results-page render path: one attempt, and a timeout long enough for a
+                // 100-product AI search (measured 10–17 s), so the page does not fall back.
+                self::assertSame(20, $args['timeout']);
 
                 return true;
             }))

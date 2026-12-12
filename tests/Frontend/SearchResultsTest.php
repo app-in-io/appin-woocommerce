@@ -41,6 +41,7 @@ class SearchResultsTest extends TestCase
 
     protected function tearDown(): void
     {
+        unset($_GET['s']);
         Monkey\tearDown();
         parent::tearDown();
     }
@@ -276,7 +277,49 @@ class SearchResultsTest extends TestCase
         $this->searchResultsWithNative([99], $lang)->takeover($query);
     }
 
+    public function test_decodes_the_term_of_a_pretty_search_url(): void
+    {
+        // /search/Damen%20geschlossene%20Schuhe/ fills `s` without $_GET['s'], still encoded.
+        // WP_Query::parse_search() decodes it only after pre_get_posts, so takeover must too.
+        $this->expectSearchQuery('Damen geschlossene Schuhe');
+
+        $this->searchResultsWithNative([])->takeover($this->decodableQuery('Damen%20geschlossene%20Schuhe'));
+    }
+
+    public function test_keeps_the_term_of_a_query_string_search(): void
+    {
+        // /?s=100%25 → PHP has already decoded $_GET['s'] to "100%"; decoding again would break it.
+        $_GET['s'] = '100%';
+
+        $this->expectSearchQuery('100%');
+
+        $this->searchResultsWithNative([])->takeover($this->decodableQuery('100%'));
+    }
+
     // --- helpers ------------------------------------------------------------
+
+    private function expectSearchQuery(string $expected): void
+    {
+        Functions\expect('wp_remote_request')
+            ->once()
+            ->with(Mockery::any(), Mockery::on(function (array $args) use ($expected): bool {
+                self::assertSame($expected, json_decode($args['body'], true)['query']);
+
+                return true;
+            }))
+            ->andReturn('RESP');
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{"results":[{"id":"5"}]}');
+    }
+
+    private function decodableQuery(string $term): Mockery\MockInterface
+    {
+        $query = $this->passingQuery($term);
+        $query->allows('set');
+
+        return $query;
+    }
 
     /**
      * A WP_Query mock that clears every context guard, with the given search term.
