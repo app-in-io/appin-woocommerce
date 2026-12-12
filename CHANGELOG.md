@@ -6,6 +6,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The AI results page no longer shows "0 results" for a slow search.** The results page
+  waited 5 s for the AI search. A search for 100 products took 10–17 s, so the page fell back
+  to the native WordPress search, which found nothing. The page now waits up to 20 s (one
+  attempt). A failed search still falls back to the native search.
+- **A search from a pretty search URL (`/search/<term>/`) sends the plain term.** WordPress
+  fills `s` from the path still url-encoded and decodes it only later. The plugin sent
+  `Damen%20geschlossene%20Schuhe` to the AI search. It now decodes the term by the same rule
+  as WordPress. A `/?s=` term is not decoded twice.
+
 ## [1.3.2] - 2026-12-12
 
 ### Added

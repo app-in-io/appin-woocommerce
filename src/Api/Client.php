@@ -95,9 +95,10 @@ final class Client
 
     /**
      * Search products by query and return the matching product IDs in relevance
-     * order. Used by the results-page takeover — runs on page render, so it uses a
-     * short timeout and no retries: a slow/failed call must fall back to native
-     * search quickly rather than block the page.
+     * order. Used by the results-page takeover — runs on page render, so there is
+     * one attempt and no retry. The timeout (20 s) outwaits a 100-product AI search,
+     * which took 10–17 s in production: with 5 s the page fell back to native search
+     * and showed no results. A failed call still falls back to native search.
      *
      * Returns null when the request fails (so the caller can leave the query
      * untouched and let native search — including its own product matching — run).
@@ -118,7 +119,7 @@ final class Client
             $body['category_id'] = $categoryId;
         }
 
-        $result = $this->request('POST', '/search/products', $body, 5, 1);
+        $result = $this->request('POST', '/search/products', $body, 20, 1);
 
         if (! $result['ok']) {
             return null;

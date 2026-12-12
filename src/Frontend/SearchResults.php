@@ -74,7 +74,7 @@ class SearchResults
             return;
         }
 
-        $term = trim((string) $query->get('s'));
+        $term = trim($this->searchTerm($query));
 
         if ($term === '') {
             return;
@@ -111,6 +111,21 @@ class SearchResults
         // since the native SQL match is nullified below.
         $query->set('post__in', $ids);
         $query->set('orderby', 'post__in');
+    }
+
+    /**
+     * The search term as WordPress itself will search for it. A pretty search URL
+     * (`/search/<term>/`) fills `s` from the path, still url-encoded; WP_Query::parse_search()
+     * decodes it only after pre_get_posts, for the main query, when `$_GET['s']` is empty.
+     * takeover() runs before that, so it applies the same rule. A `/?s=` term is already
+     * decoded by PHP and is left as it is.
+     */
+    private function searchTerm(\WP_Query $query): string
+    {
+        $term = (string) $query->get('s');
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presence check only, the same check as WP_Query::parse_search(); the value is not read.
+        return empty($_GET['s']) ? urldecode($term) : $term;
     }
 
     /**
