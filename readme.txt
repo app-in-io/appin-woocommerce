@@ -168,7 +168,7 @@ Go to **WooCommerce → Appinio Search → Widget**. The label, the button colou
 
 = How do I give the search window the colours of my brand? =
 
-Go to **WooCommerce → Appinio Search → Widget**, card **Look**. Set the **Accent colour** (prices, links and the product under the pointer), the **Background colour** and the **Text colour** of the search window. The preview shows the result before you save. The colours apply to the light and the dark theme. Clear a colour to go back to the default. Make sure that the text and the accent are easy to read on the background.
+Go to **WooCommerce → Appinio Search → Widget**, card **Search window look**. Set the **Accent colour** (prices, links and the product under the pointer), the **Background colour** and the **Text colour** of the search window. The preview shows the result before you save. The colours apply to the light and the dark theme. Clear a colour to go back to the default. Make sure that the text and the accent are easy to read on the background.
 
 = I lost the key, or I reinstalled the plugin. How do I connect again? =
 

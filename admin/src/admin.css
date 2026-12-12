@@ -465,12 +465,6 @@ ul.appinio-list {
 	margin-bottom: 4px;
 }
 
-.appinio-subtitle {
-	margin: 0 0 4px;
-	font-size: 13px;
-	font-weight: 600;
-}
-
 .appinio-copy {
 	display: inline-flex;
 	gap: 8px;
