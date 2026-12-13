@@ -80,14 +80,14 @@ jobs:
         # Short max-age so the stable URL refreshes within minutes of a release — no CDN purge needed.
         run: |
           aws s3 cp appinio-search.zip "s3://${R2_BUCKET}/plugins/appinio-search.zip" \
-            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --endpoint-url "${R2_ENDPOINT}" \
             --content-type application/zip \
             --cache-control "public, max-age=300"
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
 
       # WooCommerce Marketplace build: same code, `woo` edition (WooCommerce.com billing),
