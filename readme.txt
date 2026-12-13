@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,14 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.4.0 =
+* New: colours of the AI search window. On the Widget tab, set the accent, background and text colour of the search window to match your brand.
+* New: support for the WooCommerce Product Bundles extension. Bundles appear in the AI search with the bundle price and stock, and a search finds a bundle by the products it holds.
+* Changed: the look settings on the Widget tab are two cards: the search window and the AI search button.
+* Fixed: a colour field without a colour no longer reads "Custom". The field shows which default applies.
+* Fixed: the AI results page waits up to 20 seconds for a slow search, so it no longer falls back to "0 results".
+* Fixed: a search from a pretty search URL (/search/term/) sends the plain term to the AI search.
+
 = 1.3.2 =
 * Changed: the Dutch, German, Estonian and Ukrainian translations follow the glossary of each WordPress translation team.
 * New: a German formal (Sie) translation.
@@ -251,6 +259,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds search window colours and support for WooCommerce Product Bundles. The AI results page now waits up to 20 seconds for a slow search.
 
 = 1.3.0 =
 New admin page with a setup wizard, usage and plan overview, reconnect by email, and subscription management in WP admin.

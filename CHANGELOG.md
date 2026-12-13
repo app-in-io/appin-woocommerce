@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-13
+
 ### Added
 
 - **Colours of the AI search window.** The Widget tab (card "Search window look") has three new
