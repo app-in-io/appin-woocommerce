@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,7 +37,8 @@ The AI, indexing and ranking run on the Appinio cloud service. The plugin connec
 = Features =
 
 * Setup wizard — connect the store, run the first sync and set up the search widget in three short steps.
-* Three tabs after the setup — **Sync**, **Widget** and **Plan & account**.
+* Four tabs after the setup — **Dashboard**, **Sync settings**, **Widget** and **Plan & account**.
+* Dashboard — how the AI search does for your store: searches, the click-through rate and the share of searches that found products, compared with the period before; the top searches, with the products the AI search and the standard WooCommerce search find for each; the searches with no results and the searches without a click. The product sync and the usage of your plan at a glance. Choose the last 7, 30 or 90 days.
 * Status line — one sentence says whether the AI search works, with one button to fix it when it does not.
 * Multilingual and cross-language — 100+ languages out of the box; a query in one language finds products described in another.
 * Real-time product sync — create, update, stock change, trash and restore are all sent automatically.
@@ -74,10 +75,11 @@ This plugin relies on the Appinio cloud service to provide AI search. It is **no
 1. When a product is created, updated, or its stock changes — and during "Sync all products" — the plugin sends that product's data (title, description, price, currency, image URL, stock status, SKU, categories, tags, rating, review count, brand, attributes, and the product's language when Polylang or WPML sets one) to the Appinio API (`https://api.app-in.io`), authenticated with your secret API key. Appinio indexes it for search. Each request to the Appinio API also carries your site language (the default language of Polylang or WPML when one is active, otherwise the WordPress Site Language setting; for example `nl`). Appinio uses it as your store's default search language.
 2. When a product is trashed or unpublished, the plugin sends a delete request containing the product ID.
 3. On every storefront page load (once a Public Key is configured), the plugin loads the Appinio search widget JavaScript from `https://cdn.app-in.io/v1/search.js`. The visitor's browser fetches this file directly from Appinio's CDN, which receives standard HTTP request metadata (IP address, user agent, referrer).
-4. When a shopper searches, the widget sends the query text and your Public Key to the Appinio API, which returns ranked results.
+4. When a shopper searches, the widget sends the query text and your Public Key to the Appinio API, which returns ranked results. With each search it also sends a random id for that search, and the id of the search it replaces when the shopper typed on, so the search analytics can skip searches cut short by typing or by clearing the field. The ids identify a search, never the shopper. When the shopper clicks a result, a suggested product or "Show all results", the widget reports that click with the product, its position and the path of the page (without the part after `?`).
 5. When you connect the store, your email address, store name, store URL and admin language are sent to the Appinio API (`https://api.app-in.io`). Appinio creates your account, or finds the account of a store that was connected before, and emails a one-time verification code. When you paste a secret key instead, the plugin sends it to the Appinio API to check it.
-6. On the plugin's settings screen, the plugin reads your plan, usage and keys from the Appinio API, and sends your store's base country so Appinio can show prices in your currency. When you save an own AI provider key on the **Plan & account** tab (under **Advanced → AI provider**), the plugin sends that key to the Appinio API, which stores it encrypted and uses it for your store's AI requests. When you disconnect the store, the plugin asks the Appinio API to revoke the store's keys.
+6. On the plugin's settings screen, the plugin reads your plan, usage and keys from the Appinio API, and sends your store's base country so Appinio can show prices in your currency. When you save an own AI provider key on the **Plan & account** tab (under **Advanced → AI provider**), the plugin sends that key to the Appinio API, which stores it encrypted and uses it for your store's AI requests. On the **Dashboard** tab, the plugin reads the search counts, the queries that found nothing, the queries without a click and the top search queries of your store for the chosen period from the Appinio API. For each top query it runs the standard WooCommerce search of your store in WordPress, which sends nothing to Appinio. When you disconnect the store, the plugin asks the Appinio API to revoke the store's keys.
 7. Payment: when you click **Upgrade** or **Manage payment and invoices**, the plugin asks the Appinio API for a payment page and opens it. Payment runs on Stripe (`https://checkout.stripe.com`, `https://billing.stripe.com`), which collects your card, billing address and VAT number. The plugin never sees your card details. Stripe's terms: [https://stripe.com/legal](https://stripe.com/legal); privacy: [https://stripe.com/privacy](https://stripe.com/privacy).
+8. Results page: when a shopper opens the first page of a new search on your store's search results page (not a later page, a sort or a filter of it), the plugin tells the Appinio API that the search came from the results page, so the Dashboard can count those searches.
 
 No customer personal data is sent — only your store's product catalog, shoppers' search queries, and your own account email.
 
@@ -100,7 +102,7 @@ Using this plugin means the search widget script runs in visitors' browsers and 
 5. **First sync**: the wizard sends your published products to Appinio and shows the progress. You can go on while it runs.
 6. **Search widget**: choose how visitors open the AI search and the widget theme, then click **Finish**.
 
-After the wizard, the settings screen has three tabs: **Sync**, **Widget** and **Plan & account**.
+After the wizard, the settings screen has four tabs: **Dashboard**, **Sync settings**, **Widget** and **Plan & account**.
 
 == Support ==
 
@@ -143,7 +145,7 @@ It is removed from the Appinio index automatically. Only published products stay
 
 = Can I re-index everything from scratch? =
 
-Yes. On the **Sync** tab, under **Advanced**, use **Remove all products**, then **Sync all products**.
+Yes. On the **Sync settings** tab, under **Advanced**, use **Remove all products**, then **Sync all products**.
 
 = How do visitors open the AI search? =
 
@@ -202,11 +204,18 @@ This works on every page where the search widget loads (a Public Key is set).
 
 1. The AI search window on a WooCommerce store: "lightweight shelter for two people" finds the right tents, with photo, category and price.
 2. The setup wizard: enter your email and store name, then the code we send you. The plugin creates your account and keys.
-3. The Sync tab: the status line says the AI search works and finds all published products. "Sync all products" and automatic sync are below it.
+3. The Sync settings tab: the status line says the AI search works and finds all published products. "Sync all products" and automatic sync are below it.
 4. The Widget tab: how visitors open the AI search, which results they see, and a preview of the search window and the AI search button.
 5. The Plan & account tab: your plan, this month's searches, and the AI provider and key settings.
 
 == Changelog ==
+
+= 1.5.0 =
+* New: the Dashboard tab opens first. It shows the search analytics of your store for the last 7, 30 or 90 days: the searches, the click-through rate and the share of searches with results, compared with the period before.
+* New: the top searches, with the products the AI search found and the products the standard WooCommerce search finds for the same words.
+* New: the searches with no results and the searches without a click, so you see what shoppers looked for and did not find.
+* Changed: the Sync tab is now called Sync settings. The product sync and the plan usage also show on the Dashboard.
+* Changed: the AI search window marks a search the visitor replaced while still typing, so the analytics count only real searches.
 
 = 1.4.0 =
 * New: colours of the AI search window. On the Widget tab, set the accent, background and text colour of the search window to match your brand.
@@ -259,6 +268,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Adds a Dashboard with the search analytics of your store: top searches, searches with no results and searches without a click.
 
 = 1.4.0 =
 Adds search window colours and support for WooCommerce Product Bundles. The AI results page now waits up to 20 seconds for a slow search.

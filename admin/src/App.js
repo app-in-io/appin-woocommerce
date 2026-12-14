@@ -10,6 +10,7 @@ import { __ } from '@wordpress/i18n';
 import { api } from './api';
 import { errorMessage } from './logic/format';
 import { initialTab, screenFor, TABS } from './logic/view';
+import DashboardTab from './components/DashboardTab';
 import ErrorNotice from './components/ErrorNotice';
 import Section from './components/Section';
 import SubscriptionTab from './components/SubscriptionTab';
@@ -47,7 +48,7 @@ export default function App( { boot } ) {
 	const [ saved, setSaved ] = useState( false );
 	const [ disconnected, setDisconnected ] = useState( false );
 	const onTabs = screenFor( state ) !== 'wizard';
-	// One poll for the status line and the Sync tab.
+	// One poll for the status line, the Dashboard and the Sync settings tab.
 	const sync = useSyncStatus( onTabs );
 
 	const loadSettings = useCallback( async () => {
@@ -123,7 +124,7 @@ export default function App( { boot } ) {
 					onFinish={ async () => {
 						await api( '/onboarding/complete', {} );
 						setState( { connected: true, onboarding: false } );
-						rememberTab( 'sync' );
+						rememberTab( 'dashboard' );
 					} }
 				/>
 			</Fragment>
@@ -131,7 +132,8 @@ export default function App( { boot } ) {
 	}
 
 	const titles = {
-		sync: __( 'Sync', 'appinio-search' ),
+		dashboard: __( 'Dashboard', 'appinio-search' ),
+		sync: __( 'Sync settings', 'appinio-search' ),
 		subscription: __( 'Plan & account', 'appinio-search' ),
 		widget: __( 'Widget', 'appinio-search' ),
 	};
@@ -184,9 +186,16 @@ export default function App( { boot } ) {
 
 					if (
 						! settings ||
-						( tab.name === 'sync' && ! sync.status )
+						( [ 'dashboard', 'sync' ].includes( tab.name ) &&
+							! sync.status )
 					) {
 						return <Spinner />;
+					}
+
+					if ( tab.name === 'dashboard' ) {
+						return (
+							<DashboardTab sync={ sync } settings={ settings } />
+						);
 					}
 
 					if ( tab.name === 'widget' ) {
@@ -204,7 +213,7 @@ export default function App( { boot } ) {
 
 					return (
 						<Section
-							title={ __( 'Product sync', 'appinio-search' ) }
+							title={ __( 'Sync settings', 'appinio-search' ) }
 						>
 							<SyncPanel
 								sync={ sync }

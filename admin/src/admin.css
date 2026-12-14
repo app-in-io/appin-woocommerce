@@ -199,6 +199,11 @@
 	color: #00450c;
 }
 
+.appinio-badge--neutral {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
 .appinio-badge--past_due {
 	background: #fcf0f1;
 	color: #8a2424;
@@ -579,4 +584,149 @@ ul.appinio-list {
 
 .appinio-activating .components-spinner {
 	margin: 0;
+}
+
+/* --- Search analytics ----------------------------------------------------- */
+
+.appinio-figures {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 48px;
+}
+
+.appinio-figure {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.appinio-figure__label {
+	color: #50575e;
+}
+
+.appinio-tiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.appinio-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.appinio-tile__label {
+	color: #50575e;
+}
+
+.appinio-tile__value {
+	font-size: 28px;
+	line-height: 1.2;
+	color: #1d2327;
+}
+
+.appinio-tile__note,
+.appinio-tile__trend {
+	font-size: 12px;
+	color: #50575e;
+}
+
+.appinio-tile__trend--up {
+	color: #00703c;
+}
+
+.appinio-block {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 24px;
+}
+
+.appinio-columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px;
+	align-items: start;
+}
+
+/* The sync and usage cards: together as wide as one card. */
+.appinio-stack > .appinio-columns {
+	max-width: 960px;
+}
+
+.appinio-muted {
+	margin: 0;
+	color: #50575e;
+}
+
+/* The search analytics keep their height while a new period loads: the page does not jump. */
+.appinio-analytics--loading {
+	min-height: 360px;
+}
+
+@media (max-width: 960px) {
+
+	.appinio-tiles {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.appinio-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* A wide table scrolls on its own on a narrow screen; the page does not. */
+.appinio-table-wrap {
+	overflow-x: auto;
+}
+
+.appinio-table--list {
+	width: 100%;
+}
+
+.appinio-table--list th,
+.appinio-table--list td {
+	width: auto;
+	padding: 8px 12px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.appinio-table--list thead th {
+	border-bottom-color: #dcdcde;
+	vertical-align: bottom;
+}
+
+/* One query column width: the numbers of all query tables line up. */
+.appinio-table--list .appinio-table__query {
+	width: 30%;
+	padding-left: 0;
+	overflow-wrap: anywhere;
+}
+
+.appinio-table--list tbody th {
+	font-weight: 400;
+}
+
+.appinio-table--list .appinio-num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* The AI search found products the WooCommerce search did not. */
+.appinio-table--list .appinio-num--win {
+	font-weight: 600;
+}
+
+/* "6+" keeps its tooltip, without the dotted underline browsers give an abbreviation. */
+.appinio-table--list abbr {
+	text-decoration: none;
+	border-bottom: 0;
+	cursor: help;
 }

@@ -29,6 +29,12 @@ class SearchResults
 {
     private const PRODUCT_LIMIT = 100;
 
+    /**
+     * The query keys of a sort or a filter of WooCommerce on the results page (with the
+     * `filter_*` attribute filters of the layered navigation).
+     */
+    private const REFINING_KEYS = ['orderby', 'min_price', 'max_price', 'rating_filter'];
+
     private const NATIVE_LIMIT = 50;
 
     /**
@@ -82,7 +88,9 @@ class SearchResults
 
         $lang = ($this->lang ??= new LanguageResolver)->currentLanguage();
 
-        $productIds = ($this->client ??= new Client)->searchProducts($term, self::PRODUCT_LIMIT, $lang, $this->categoryId($query));
+        $categoryId = $this->categoryId($query);
+
+        $productIds = ($this->client ??= new Client)->searchProducts($term, self::PRODUCT_LIMIT, $lang, $categoryId, $this->isNewSearch($query, $categoryId));
 
         // null = AI request failed. Leave the query untouched (flag stays unset, so
         // nullifyNativeSql does nothing either) → native search runs in full,
@@ -126,6 +134,29 @@ class SearchResults
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presence check only, the same check as WP_Query::parse_search(); the value is not read.
         return empty($_GET['s']) ? urldecode($term) : $term;
+    }
+
+    /**
+     * Whether this results page is a new search the Dashboard counts. A later page, a sort, a
+     * filter or a category run the same search again on a smaller or reordered list, so they
+     * are not counted: the count and the product number stay those of the plain search.
+     */
+    private function isNewSearch(\WP_Query $query, ?int $categoryId): bool
+    {
+        if (absint($query->get('paged')) > 1 || $categoryId !== null) {
+            return false;
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presence check of the sort and filter keys only; no value is read.
+        foreach (array_keys($_GET) as $key) {
+            $key = (string) $key;
+
+            if (\in_array($key, self::REFINING_KEYS, true) || str_starts_with($key, 'filter_')) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

@@ -44,6 +44,7 @@ final class Routes
             new BillingController,
             new SettingsController,
             new LlmController,
+            new AnalyticsController,
         ];
     }
 }

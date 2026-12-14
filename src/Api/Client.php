@@ -16,6 +16,11 @@ final class Client
 {
     private const MAX_RETRIES = 3;
 
+    /** Tells the API where a search was made, so the Dashboard counts the results page apart. */
+    private const SEARCH_SOURCE_HEADER = 'X-Search-Source';
+
+    private const RESULTS_PAGE_SOURCE = 'results_page';
+
     private const DEFAULT_API_URL = 'https://api.app-in.io/v1';
 
     private string $apiUrl;
@@ -105,9 +110,13 @@ final class Client
      * Returns a list (possibly empty) on success: an empty list is a genuine
      * "no products matched", distinct from a failure.
      *
+     * $countAsSearch marks the search as one of the store's results page
+     * (`X-Search-Source: results_page`), so the Dashboard counts it. The caller passes false
+     * for a later page of the same results: paging is not a new search.
+     *
      * @return list<int>|null
      */
-    public function searchProducts(string $query, int $limit = 100, ?string $lang = null, ?int $categoryId = null): ?array
+    public function searchProducts(string $query, int $limit = 100, ?string $lang = null, ?int $categoryId = null, bool $countAsSearch = false): ?array
     {
         $body = ['query' => $query, 'limit' => $limit];
 
@@ -119,7 +128,9 @@ final class Client
             $body['category_id'] = $categoryId;
         }
 
-        $result = $this->request('POST', '/search/products', $body, 20, 1);
+        $headers = $countAsSearch ? [self::SEARCH_SOURCE_HEADER => self::RESULTS_PAGE_SOURCE] : [];
+
+        $result = $this->request('POST', '/search/products', $body, 20, 1, $headers);
 
         if (! $result['ok']) {
             return null;
@@ -252,6 +263,17 @@ final class Client
     }
 
     /**
+     * The store's search analytics for the last `$days` days (7, 30 or 90): searches, clicks
+     * and the top queries. The admin page waits for it, so one attempt and a short timeout.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginSearchAnalytics(int $days): array
+    {
+        return $this->request('GET', '/plugin/search-analytics?days=' . $days, [], 10, 1);
+    }
+
+    /**
      * Revoke the plugin's keys on the API, the calling key included. One attempt only.
      *
      * @return array{ok: bool, status: int, body: array<string, mixed>}
@@ -320,9 +342,10 @@ final class Client
 
     /**
      * @param  array<string, mixed>  $body
+     * @param  array<string, string>  $extraHeaders
      * @return array{ok: bool, status: int, body: array<string, mixed>}
      */
-    private function request(string $method, string $endpoint, array $body, int $timeout = 30, int $maxRetries = self::MAX_RETRIES): array
+    private function request(string $method, string $endpoint, array $body, int $timeout = 30, int $maxRetries = self::MAX_RETRIES, array $extraHeaders = []): array
     {
         $url = $this->apiUrl . $endpoint;
 
@@ -331,6 +354,7 @@ final class Client
             'Accept' => 'application/json',
             'X-Platform' => 'woocommerce',
             ...$this->edition()->requestHeaders(),
+            ...$extraHeaders,
         ];
 
         // Registration endpoints are keyless (a fresh install has no key yet). Omit the

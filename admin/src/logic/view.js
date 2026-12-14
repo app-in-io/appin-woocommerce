@@ -3,7 +3,10 @@
  */
 
 /** The tabs of a connected store, in order. */
-export const TABS = [ 'sync', 'widget', 'subscription' ];
+export const TABS = [ 'dashboard', 'sync', 'widget', 'subscription' ];
+
+/** Old tab names in saved links, and the tab that took their place. */
+const TAB_ALIASES = { analytics: 'dashboard' };
 
 /**
  * The wizard while there is no key or the first-run flag is set; else the tabs.
@@ -26,11 +29,14 @@ export function firstWizardStep( state ) {
 }
 
 /**
- * The tab to open, from `?tab=`; the Sync tab for anything unknown.
+ * The tab to open, from `?tab=`; an old name opens the tab that replaced it, anything
+ * unknown the Dashboard.
  *
  * @param {?string} tab
  * @return {string} Tab name.
  */
 export function initialTab( tab ) {
-	return TABS.includes( tab ) ? tab : TABS[ 0 ];
+	const name = TAB_ALIASES[ tab ] ?? tab;
+
+	return TABS.includes( name ) ? name : TABS[ 0 ];
 }
