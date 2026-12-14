@@ -44,8 +44,8 @@ if (! class_exists('WP_Query')) {
         /** @var int The found_posts the next query answers, for the tests. */
         public static int $nextFound = 0;
 
-        /** @var \Throwable|null What the next query throws, for the tests. */
-        public static ?\Throwable $nextError = null;
+        /** @var Throwable|null What the next query throws, for the tests. */
+        public static ?Throwable $nextError = null;
 
         /**
          * @param  array<string, mixed>  $args

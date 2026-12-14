@@ -20,7 +20,7 @@ class StandardSearch
 {
     /**
      * @param  (\Closure(): (array<string, int>|null))|null  $visibilityTerms  The WooCommerce
-     *                                                                          visibility term ids; null reads them from WooCommerce.
+     *                                                                         visibility term ids; null reads them from WooCommerce.
      */
     public function __construct(private ?\Closure $visibilityTerms = null) {}
 
@@ -89,7 +89,7 @@ class StandardSearch
     {
         $terms = $this->visibilityTerms !== null
             ? ($this->visibilityTerms)()
-            : (function_exists('wc_get_product_visibility_term_ids') ? wc_get_product_visibility_term_ids() : null);
+            : (\function_exists('wc_get_product_visibility_term_ids') ? wc_get_product_visibility_term_ids() : null);
 
         if (! \is_array($terms)) {
             return [];
