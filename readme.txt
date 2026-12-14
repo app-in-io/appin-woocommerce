@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,7 +48,7 @@ The AI, indexing and ranking run on the Appinio cloud service. The plugin connec
 * Variable and grouped products — the parent is indexed with min/max variation price and aggregated attributes; grouped products include their children.
 * Product Bundles — bundles are indexed with the bundle price range and the products they contain.
 * AI search window — opens from your store's search field. The plugin finds the search field of most themes by itself.
-* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If Appinio does not answer, the page shows your standard results.
+* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If Appinio does not answer, the page shows your standard results. This also works with themes that make their own product lists on the search page, for example Jupiter X.
 * Keep your standard search — choose "Only the AI search button", and your search field works as before.
 * AI search button — add it with a block or the `[appinio_search_button]` shortcode. Set its label (translatable with Polylang or WPML), colours and icon on the **Widget** tab, with a live preview.
 * Light / Dark / Auto — pick a widget theme, or let Auto match your store's background.
@@ -210,6 +210,11 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.6.0 =
+* Fixed: themes that make their own product list on the search results page, for example Jupiter X, now show the AI search results in that list too. Before, a small typo showed "No results" on such a page, although the AI search found products.
+* New: the setting "Show AI results in the search lists of your theme" on the Widget tab, in the card Search results. It is on by default. Turn it off only if the search results page shows wrong products.
+* Changed: the author name on the Plugins screen links to app-in.io.
+
 = 1.5.0 =
 * New: the Dashboard tab opens first. It shows the search analytics of your store for the last 7, 30 or 90 days: the searches, the click-through rate and the share of searches with results, compared with the period before.
 * New: the top searches, with the products the AI search found and the products the standard WooCommerce search finds for the same words.
@@ -268,6 +273,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Shows the AI search results in the search lists of themes such as Jupiter X, so a typo on the search results page no longer shows "No results".
 
 = 1.5.0 =
 Adds a Dashboard with the search analytics of your store: top searches, searches with no results and searches without a click.

@@ -16,6 +16,7 @@ import {
 	RadioControl,
 	SelectControl,
 	TextControl,
+	ToggleControl,
 } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 import {
@@ -709,6 +710,21 @@ export default function WidgetPanel( {
 								) }
 								onChange={ ( value ) =>
 									set( { appinio_show_all: value } )
+								}
+							/>
+							<ToggleControl
+								__nextHasNoMarginBottom
+								label={ __(
+									'Show AI results in the search lists of your theme',
+									'appinio-search'
+								) }
+								help={ __(
+									'Some themes, for example Jupiter X, do not use the standard list on the search results page. They search again and make their own list of products. That list shows only products whose name or description contains the exact words of the visitor. A small typo then shows "No results", although the AI search found products. When this setting is on, the lists of your theme show the same products as the AI search. Keep it on. Turn it off only if the search results page shows wrong products after you turn it on.',
+									'appinio-search'
+								) }
+								checked={ values.appinio_theme_lists !== false }
+								onChange={ ( value ) =>
+									set( { appinio_theme_lists: value } )
 								}
 							/>
 						</Fragment>

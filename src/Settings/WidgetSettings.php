@@ -34,6 +34,12 @@ final class WidgetSettings
 
     public const SHOW_ALL_STANDARD = 'standard';
 
+    /**
+     * On: a search list that the theme builds itself on the results page (Jupiter X does)
+     * also shows the AI products (Frontend\SearchResults::takeoverThemeList()).
+     */
+    public const THEME_LISTS = 'appinio_theme_lists';
+
     public const THEME = 'appinio_widget_theme';
 
     /** The values the widget understands for `theme`. */
@@ -60,6 +66,7 @@ final class WidgetSettings
         self::RESULTS_PAGE => true,
         self::FIELD_OPENS => true,
         self::SHOW_ALL => self::SHOW_ALL_AI,
+        self::THEME_LISTS => true,
         self::THEME => 'light',
         self::ACCENT_COLOR => '',
         self::BACKGROUND_COLOR => '',
@@ -120,7 +127,7 @@ final class WidgetSettings
     public function sanitize(string $option, mixed $value): bool|int|string
     {
         return match ($option) {
-            self::AUTO_SYNC, self::RESULTS_PAGE, self::FIELD_OPENS => self::sanitizeBool($value),
+            self::AUTO_SYNC, self::RESULTS_PAGE, self::FIELD_OPENS, self::THEME_LISTS => self::sanitizeBool($value),
             self::SHOW_ALL => self::sanitizeShowAll($value),
             self::THEME => self::sanitizeTheme($value),
             self::ACCENT_COLOR, self::BACKGROUND_COLOR, self::TEXT_COLOR,

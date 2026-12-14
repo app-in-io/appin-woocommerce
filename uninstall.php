@@ -14,6 +14,7 @@ $appinio_search_options = [
     'appinio_results_page',
     'appinio_field_opens',
     'appinio_show_all',
+    'appinio_theme_lists',
     'appinio_widget_theme',
     'appinio_widget_accent_color',
     'appinio_widget_background_color',
