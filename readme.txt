@@ -4,11 +4,11 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AI semantic, multilingual, typo-tolerant product search for WooCommerce. Auto-syncs your catalog and adds a smart search widget.
+AI product search for WooCommerce that understands meaning, typos and 100+ languages. Free plan. Set up inside WordPress in minutes.
 
 == Description ==
 
@@ -33,6 +33,14 @@ The AI, indexing and ranking run on the Appinio cloud service. The plugin connec
 * Semantic and typo-tolerant — understands meaning and intent, not just exact keywords.
 * Real-time sync — every product change goes to the search automatically.
 * Plan, usage and billing in WP admin — plus your own AI provider key (OpenAI, Azure OpenAI, Anthropic, Google Gemini or Mistral) if you want one.
+
+= Plans =
+
+* **Free** — 200 search requests a month for one store, with every search feature. No card.
+* **Pro** — €49 a month in the EU, CHF 49 in Switzerland, $49 elsewhere, excluding VAT. 100,000 search requests and 10 million AI tokens a month for one store.
+* **Pro trial** — while our founding programme is open, a new store gets Pro free for 2 months, without a card. When the trial ends, the store moves to the Free plan. Nothing is deleted.
+
+You upgrade, pay and download invoices on the **Plan & account** tab in WP admin. Payment goes through Stripe. Plans and limits apply to the Appinio cloud service, not to the plugin code: the plugin itself is free and complete.
 
 = Features =
 
@@ -110,6 +118,10 @@ After the wizard, the settings screen has four tabs: **Dashboard**, **Sync setti
 * Source code: [github.com/app-in-io/appin-woocommerce](https://github.com/app-in-io/appin-woocommerce). The settings screen is a compiled JavaScript app. Its source is in `admin/src` of the repository. To build it, run `npm ci && npm run build`.
 
 == Frequently Asked Questions ==
+
+= How much does it cost? =
+
+The Free plan costs nothing and includes 200 search requests a month. Pro costs €49 / CHF 49 / $49 a month, excluding VAT. While our founding programme is open, a new store can try Pro free for 2 months, without a card. See "Plans" above.
 
 = Do I need an Appinio account? =
 
@@ -210,6 +222,9 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.6.1 =
+* Readme: plans and prices.
+
 = 1.6.0 =
 * Fixed: themes that make their own product list on the search results page, for example Jupiter X, now show the AI search results in that list too. Before, a small typo showed "No results" on such a page, although the AI search found products.
 * New: the setting "Show AI results in the search lists of your theme" on the Widget tab, in the card Search results. It is on by default. Turn it off only if the search results page shows wrong products.
@@ -273,6 +288,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Readme: plans and prices.
 
 = 1.6.0 =
 Shows the AI search results in the search lists of themes such as Jupiter X, so a typo on the search results page no longer shows "No results".
