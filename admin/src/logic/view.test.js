@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { firstWizardStep, initialTab, screenFor } from './view';
+import { firstWizardStep, initialTab, screenFor, TABS } from './view';
 
 describe( 'screenFor', () => {
 	it( 'shows the wizard without a key or during the first run', () => {
@@ -25,10 +25,26 @@ describe( 'firstWizardStep', () => {
 	} );
 } );
 
+describe( 'TABS', () => {
+	it( 'starts with the Dashboard, then the sync settings', () => {
+		expect( TABS ).toEqual( [
+			'dashboard',
+			'sync',
+			'widget',
+			'subscription',
+		] );
+	} );
+} );
+
 describe( 'initialTab', () => {
-	it( 'opens a known tab or the Sync tab', () => {
+	it( 'opens a known tab or the Dashboard', () => {
 		expect( initialTab( 'widget' ) ).toBe( 'widget' );
-		expect( initialTab( 'evil' ) ).toBe( 'sync' );
-		expect( initialTab( undefined ) ).toBe( 'sync' );
+		expect( initialTab( 'sync' ) ).toBe( 'sync' );
+		expect( initialTab( 'evil' ) ).toBe( 'dashboard' );
+		expect( initialTab( undefined ) ).toBe( 'dashboard' );
+	} );
+
+	it( 'opens the Dashboard for an old Search analytics link', () => {
+		expect( initialTab( 'analytics' ) ).toBe( 'dashboard' );
 	} );
 } );

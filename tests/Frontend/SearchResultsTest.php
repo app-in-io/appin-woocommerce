@@ -41,7 +41,7 @@ class SearchResultsTest extends TestCase
 
     protected function tearDown(): void
     {
-        unset($_GET['s']);
+        $_GET = [];
         Monkey\tearDown();
         parent::tearDown();
     }
@@ -237,6 +237,7 @@ class SearchResultsTest extends TestCase
         $query->allows('get')->with('post_type')->andReturn('');
         $query->allows('get')->with('product_cat')->andReturn('jackets');
         $query->allows('get')->with('product_tag')->andReturn('');
+        $query->allows('get')->with('paged')->andReturn(0);
 
         // Product-scoped: post_type is NOT widened (native product query + filters stay),
         // and native non-products are not merged.
@@ -298,6 +299,58 @@ class SearchResultsTest extends TestCase
 
     // --- helpers ------------------------------------------------------------
 
+    public function test_the_first_page_marks_the_search_as_one_of_the_results_page(): void
+    {
+        $this->expectSourceHeader('results_page');
+
+        $this->searchResultsWithNative([])->takeover($this->decodableQuery('boots'));
+    }
+
+    public function test_a_later_page_of_the_same_results_is_not_a_new_search(): void
+    {
+        $this->expectSourceHeader(null);
+
+        $query = $this->passingQuery('boots', paged: 2);
+        $query->allows('set');
+
+        $this->searchResultsWithNative([])->takeover($query);
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function refiningKeys(): array
+    {
+        return ['sort' => ['orderby'], 'price filter' => ['min_price'], 'rating filter' => ['rating_filter'], 'attribute filter' => ['filter_color']];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('refiningKeys')]
+    public function test_a_sort_or_a_filter_of_the_same_results_is_not_a_new_search(string $key): void
+    {
+        $_GET[$key] = 'x';
+        $this->expectSourceHeader(null);
+
+        $query = $this->passingQuery('boots');
+        $query->allows('set');
+
+        $this->searchResultsWithNative([])->takeover($query);
+    }
+
+    private function expectSourceHeader(?string $expected): void
+    {
+        Functions\expect('wp_remote_request')
+            ->once()
+            ->with(Mockery::any(), Mockery::on(function (array $args) use ($expected): bool {
+                self::assertSame($expected, $args['headers']['X-Search-Source'] ?? null);
+
+                return true;
+            }))
+            ->andReturn('RESP');
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{"results":[{"id":"5"}]}');
+    }
+
     private function expectSearchQuery(string $expected): void
     {
         Functions\expect('wp_remote_request')
@@ -324,7 +377,7 @@ class SearchResultsTest extends TestCase
     /**
      * A WP_Query mock that clears every context guard, with the given search term.
      */
-    private function passingQuery(string $term, bool $fromWidget = false): Mockery\MockInterface
+    private function passingQuery(string $term, bool $fromWidget = false, int $paged = 0): Mockery\MockInterface
     {
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
@@ -335,6 +388,7 @@ class SearchResultsTest extends TestCase
         $query->allows('get')->with('post_type')->andReturn('');
         $query->allows('get')->with('product_cat')->andReturn('');
         $query->allows('get')->with('product_tag')->andReturn('');
+        $query->allows('get')->with('paged')->andReturn($paged);
 
         return $query;
     }

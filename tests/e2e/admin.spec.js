@@ -10,6 +10,24 @@ const { connect, disconnect, option, wp } = require( './wp' );
 
 const PAGE = '/wp-admin/admin.php?page=appinio-search';
 
+/** Search analytics without any search: the Dashboard shows its empty state. */
+const NO_SEARCHES = {
+	days: 30,
+	searches: 0,
+	product_clicks: 0,
+	alternative_clicks: 0,
+	show_all_clicks: 0,
+	click_through_rate: null,
+	previous_searches: 0,
+	previous_click_through_rate: null,
+	searches_with_click: 0,
+	previous_searches_with_click: 0,
+	zero_result_searches: 0,
+	missed_queries: [],
+	no_click_queries: [],
+	top_queries: [],
+};
+
 const STATUS = {
 	running: false,
 	operation: 'sync',
@@ -76,6 +94,7 @@ test.describe( 'not connected: the wizard', () => {
 		await mockRoute( page, '/connect/request-otp', { status: 'sent', email: 'owner@shop.test', resend_in: 60 } );
 		await mockRoute( page, '/connect/verify', { connected: true, created: false, onboarding: false } );
 		await mockRoute( page, '/status', STATUS );
+		await mockRoute( page, '/analytics', NO_SEARCHES );
 
 		await page.goto( PAGE );
 		await expect( page.getByRole( 'heading', { name: 'Connect your store' } ) ).toBeVisible();
@@ -95,7 +114,7 @@ test.describe( 'not connected: the wizard', () => {
 		await page.getByRole( 'button', { name: 'Verify & connect' } ).click();
 
 		// A reconnect (site.created = false) skips the first run.
-		await expect( page.getByRole( 'tab', { name: 'Sync' } ) ).toBeVisible();
+		await expect( page.getByRole( 'tab', { name: 'Dashboard' } ) ).toBeVisible();
 		await expect( page.getByRole( 'heading', { name: 'Product sync' } ) ).toBeVisible();
 	} );
 
@@ -147,19 +166,29 @@ test.describe( 'connected: the tabs', () => {
 	test.beforeEach( async ( { page } ) => {
 		connect();
 		await mockRoute( page, '/status', STATUS );
+		await mockRoute( page, '/analytics', NO_SEARCHES );
 		await mockRoute( page, '/account', ACCOUNT );
 		await mockRoute( page, '/llm', LLM );
 	} );
 
-	test( 'shows the three tabs and the subscription', async ( { page } ) => {
+	test( 'shows the four tabs and the subscription', async ( { page } ) => {
 		await page.goto( PAGE );
-		await expect( page.locator( '#appinio-admin-root' ).getByRole( 'tab' ) ).toHaveText( [ 'Sync', 'Widget', 'Plan & account' ] );
+		await expect( page.locator( '#appinio-admin-root' ).getByRole( 'tab' ) ).toHaveText( [ 'Dashboard', 'Sync settings', 'Widget', 'Plan & account' ] );
 		await expect( notice( page, 'The AI search works. Shoppers can find all 12' ) ).toBeVisible();
 		await expect( page.getByRole( 'link', { name: 'Open your store' } ) ).toBeVisible();
-		// The counts are a detail behind a fold.
-		await expect( page.getByRole( 'row', { name: /Published products\s+12/ } ) ).toBeHidden();
-		await page.getByText( 'Details', { exact: true } ).click();
-		await expect( page.getByRole( 'row', { name: /Published products\s+12/ } ) ).toBeVisible();
+		// The Dashboard: the analytics first, then the sync and the usage.
+		await expect( page.getByText( 'In the AI search', { exact: true } ) ).toBeVisible();
+		await expect( page.getByText( 'Published products', { exact: true } ) ).toBeVisible();
+		await expect( page.getByText( 'Last full sync: 2026-12-09 10:00:00.' ) ).toBeVisible();
+		await expect( page.getByText( /No searches in this period yet/ ) ).toBeVisible();
+		await expect( page.getByRole( 'link', { name: 'Sync settings' } ) ).toHaveAttribute( 'href', /tab=sync/ );
+		await expect( page.getByRole( 'heading', { name: 'Usage this period' } ) ).toBeVisible();
+		await expect( page.getByText( '812 of 1,000 (81%)' ) ).toBeVisible();
+		await expect( page.getByRole( 'tabpanel' ).getByText( 'AI tokens' ) ).toHaveCount( 0 );
+
+		await page.getByRole( 'tab', { name: 'Sync settings' } ).click();
+		await expect( page.getByRole( 'heading', { name: 'Sync settings' } ) ).toBeVisible();
+		await expect( page.getByLabel( 'Sync products automatically' ) ).toBeVisible();
 
 		await page.getByRole( 'tab', { name: 'Plan & account' } ).click();
 		await expect( page ).toHaveURL( /tab=subscription/ );
@@ -184,6 +213,83 @@ test.describe( 'connected: the tabs', () => {
 		await expect( dialog ).toBeVisible();
 		await dialog.getByRole( 'button', { name: 'Cancel' } ).click();
 		await expect( dialog ).toHaveCount( 0 );
+	} );
+
+	test( 'shows the search analytics as text, per period', async ( { page } ) => {
+		const periods = [];
+		await page.route( /appinio(\/|%2F)v1(\/|%2F)analytics/, ( request ) => {
+			periods.push( request.request().url() );
+			// The 7-day period fails upstream: the 30-day numbers must not stay on screen.
+			if ( /days(=|%3D)7/.test( request.request().url() ) ) {
+				return request.fulfill( {
+					status: 502,
+					contentType: 'application/json',
+					body: JSON.stringify( { code: 'appinio_upstream', message: 'Appinio did not answer.' } ),
+				} );
+			}
+			return request.fulfill( {
+				status: 200,
+				contentType: 'application/json',
+				body: JSON.stringify( {
+					days: 30,
+					from: '2026-11-14T00:00:00Z',
+					to: '2026-12-14T00:00:00Z',
+					searches: 1240,
+					product_clicks: 310,
+					alternative_clicks: 12,
+					show_all_clicks: 45,
+					click_through_rate: 0.212,
+					previous_searches: 980,
+					previous_click_through_rate: 0.185,
+					searches_with_click: 263,
+					previous_searches_with_click: 210,
+					zero_result_searches: 31,
+					missed_queries: [ { query: 'unicorn boots', searches: 7 } ],
+					no_click_queries: [],
+					results_page_searches: 12,
+					top_queries: [
+						{ query: '<img src=x onerror=alert(1)>', searches: 40, avg_results: 6, zero_results: false, product_clicks: 9, searches_with_click: 8, results_page_results: 24, standard_results: 3 },
+						{ query: 'unicorn boots', searches: 7, avg_results: 0, zero_results: true, product_clicks: 0, searches_with_click: 0, results_page_results: null, standard_results: 0 },
+						{ query: 'hoodie', searches: 5, avg_results: 6, zero_results: false, product_clicks: 1, searches_with_click: 1, results_page_results: null, standard_results: 2 },
+					],
+				} ),
+			} );
+		} );
+
+		await page.goto( `${ PAGE }&tab=analytics` );
+		// The good news first: the key figures and the top searches, then the neutral reports.
+		await expect( page.locator( '.appinio-tile__label' ) ).toHaveText( [ 'Searches', 'Click-through rate', 'Searches with results' ] );
+		await expect( page.locator( '#appinio-admin-root h3' ) ).toContainText( [ 'Top searches', 'Searches with no results' ] );
+		await expect( page.getByRole( 'heading', { name: 'To improve' } ) ).toHaveCount( 0 );
+		await expect( page.getByText( '1,240', { exact: true } ) ).toBeVisible();
+		// A share is the big number, the count is the line under it.
+		await expect( page.getByText( '21.2%', { exact: true } ) ).toBeVisible();
+		await expect( page.getByText( '263 of 1,240 searches led to a product click' ) ).toBeVisible();
+		await expect( page.getByText( 'Previous 30 days: 18.5%' ) ).toBeVisible();
+		// 1,240 against 980 searches: 27% more. The arrow is hidden from screen readers.
+		await expect( page.locator( '.appinio-tile__trend--up' ).first() ).toHaveText( '▲ 27% more searches than in the previous 30 days' );
+		await expect( page.locator( '.appinio-tile__trend--up [aria-hidden="true"]' ).first() ).toHaveText( '▲' );
+		await expect( page.getByText( 'Nov 14, 2026 – Dec 14, 2026' ) ).toBeVisible();
+		// 31 of 1,240 searches found nothing: 97.5% found products.
+		await expect( page.getByText( '97.5%', { exact: true } ) ).toBeVisible();
+		await expect( page.getByText( '1,209 of 1,240 searches', { exact: true } ) ).toBeVisible();
+		// A query is visitor input: it shows as text, never as markup.
+		await expect( page.getByRole( 'rowheader', { name: '<img src=x onerror=alert(1)>' } ) ).toBeVisible();
+		await expect( page.locator( '#appinio-admin-root img[src="x"]' ) ).toHaveCount( 0 );
+		// Searches and rate first, then the products found: by the AI search (the results-page count
+		// when there is one, else the window count, "6+" at the window limit), then by WooCommerce.
+		await expect( page.getByRole( 'row', { name: /<img src=x onerror=alert\(1\)>\s*40\s*20%\s*24\s*3/ } ) ).toBeVisible();
+		await expect( page.getByRole( 'row', { name: /hoodie\s*5\s*20%\s*(6\+|At least 6)\s*2/ } ) ).toBeVisible();
+		await expect( page.locator( 'abbr[title="At least 6"]' ) ).toHaveText( '6+' );
+		await expect( page.getByText( 'Your results page also served 12 searches. They are not in the figures below, because clicks there are not tracked.' ) ).toBeVisible();
+		await expect( page.getByRole( 'table', { name: 'Searches with no results' } ).getByRole( 'rowheader', { name: 'unicorn boots' } ) ).toBeVisible();
+		await expect( page.getByText( 'The search found no matching products for these queries. Shoppers may have seen suggested products instead.' ) ).toBeVisible();
+		// A report without rows is not shown.
+		await expect( page.getByRole( 'heading', { name: 'Searches without a click' } ) ).toHaveCount( 0 );
+
+		await page.getByLabel( 'Period' ).selectOption( '7' );
+		await expect.poll( () => periods.some( ( url ) => /days(=|%3D)7/.test( url ) ) ).toBe( true );
+		await expect( page.getByText( '263 of 1,240 searches led to a product click' ) ).toHaveCount( 0 );
 	} );
 
 	test( 'waits for a paid plan to activate after Stripe Checkout', async ( { page } ) => {

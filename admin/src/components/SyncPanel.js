@@ -103,51 +103,37 @@ export function SyncProgress( { status } ) {
 }
 
 /**
- * The counts behind the status line.
+ * What a running bulk run does, with its progress bar.
  *
  * @param {{status: Object}} props
  */
-function SyncCounts( { status } ) {
+export function SyncRunning( { status } ) {
 	return (
-		<table className="appinio-table">
-			<tbody>
-				<tr>
-					<th>{ __( 'Published products', 'appinio-search' ) }</th>
-					<td>{ formatNumber( status.published ) }</td>
-				</tr>
-				<tr>
-					<th>{ __( 'Sent by the plugin', 'appinio-search' ) }</th>
-					<td>{ formatNumber( status.synced ) }</td>
-				</tr>
-				<tr>
-					<th>{ __( 'In the AI search', 'appinio-search' ) }</th>
-					<td>
-						{ typeof status.indexed === 'number'
-							? formatNumber( status.indexed )
-							: '—' }
-						{ status.pending > 0 &&
-							' ' +
-								sprintf(
-									/* translators: %s: number of products the search still takes in. */
-									__( '(%s still coming)', 'appinio-search' ),
-									formatNumber( status.pending )
-								) }
-					</td>
-				</tr>
-				<tr>
-					<th>{ __( 'Last full sync', 'appinio-search' ) }</th>
-					<td>
-						{ status.last_sync || __( 'Never', 'appinio-search' ) }
-					</td>
-				</tr>
-			</tbody>
-		</table>
+		<Fragment>
+			<p>
+				{ status.operation === 'delete'
+					? __(
+							'Removing products from the AI search…',
+							'appinio-search'
+						)
+					: sprintf(
+							/* translators: 1: products sent, 2: published products. */
+							__(
+								'Sending products: %1$s of %2$s. Then the sync removes products that are not published.',
+								'appinio-search'
+							),
+							formatNumber( status.synced ),
+							formatNumber( status.published )
+						) }
+			</p>
+			<SyncProgress status={ status } />
+		</Fragment>
 	);
 }
 
 /**
- * The Sync tab: the main action, the auto-sync switch, the counts and the rare actions.
- * The status line above the tabs says in one sentence how the search is.
+ * The Sync settings tab: the main action, the auto-sync switch and the rare actions. The
+ * counts are on the Dashboard; the status line above the tabs says how the search is.
  *
  * @param {{sync: Object, settings: Object, onSettingsChange: Function}} props
  */
@@ -169,27 +155,7 @@ export default function SyncPanel( { sync, settings, onSettingsChange } ) {
 					'appinio-search'
 				) }
 			</p>
-			{ status.running && (
-				<Fragment>
-					<p>
-						{ status.operation === 'delete'
-							? __(
-									'Removing products from the AI search…',
-									'appinio-search'
-								)
-							: sprintf(
-									/* translators: 1: products sent, 2: published products. */
-									__(
-										'Sending products: %1$s of %2$s. Then the sync removes products that are not published.',
-										'appinio-search'
-									),
-									formatNumber( status.synced ),
-									formatNumber( status.published )
-								) }
-					</p>
-					<SyncProgress status={ status } />
-				</Fragment>
-			) }
+			{ status.running && <SyncRunning status={ status } /> }
 			{ status.delete_failed > 0 && (
 				<Notice status="warning" isDismissible={ false }>
 					{ sprintf(
@@ -232,11 +198,6 @@ export default function SyncPanel( { sync, settings, onSettingsChange } ) {
 					onSettingsChange( { appinio_auto_sync: value } )
 				}
 			/>
-
-			<details className="appinio-details">
-				<summary>{ __( 'Details', 'appinio-search' ) }</summary>
-				<SyncCounts status={ status } />
-			</details>
 
 			<details className="appinio-details">
 				<summary>{ __( 'Advanced', 'appinio-search' ) }</summary>

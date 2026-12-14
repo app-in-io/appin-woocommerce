@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Appinio Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
-"POT-Creation-Date: 2026-12-12T22:11:32+00:00\n"
+"POT-Creation-Date: 2026-12-14T19:44:57+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: Українська\n"
 "Language: uk\n"
@@ -77,6 +77,14 @@ msgstr "Appinio Search"
 #: src/Admin/SettingsPage.php:138
 msgid "The admin app of Appinio Search is missing. Reinstall the plugin."
 msgstr "Адмін-застосунок Appinio Search відсутній. Перевстановіть плагін."
+
+#: src/Rest/AnalyticsController.php:54
+msgid ""
+"Appinio sent an answer the plugin cannot read. Please try again or write to "
+"support@app-in.io."
+msgstr ""
+"Appinio надіслав відповідь, яку плагін не може прочитати. Спробуйте ще раз "
+"або напишіть на support@app-in.io."
 
 #: src/Rest/BillingController.php:41
 msgid "Could not load your plan. Please try again in a moment."
@@ -236,15 +244,15 @@ msgstr "Спочатку під'єднайте магазин."
 msgid "A bulk operation is already running. Please wait for it to finish."
 msgstr "Масова операція вже виконується. Зачекайте, доки вона завершиться."
 
-#: admin/src/App.js:60
+#: admin/src/App.js:61
 msgid "Could not load the settings."
 msgstr "Не вдалося завантажити налаштування."
 
-#: admin/src/App.js:90 admin/src/components/Wizard.js:143
+#: admin/src/App.js:91 admin/src/components/Wizard.js:143
 msgid "Could not save the settings."
 msgstr "Не вдалося зберегти налаштування."
 
-#: admin/src/App.js:106
+#: admin/src/App.js:107
 msgid ""
 "The store is disconnected. To connect it again, use the email address of the "
 "Appinio account: you get new keys, and your index and plan stay."
@@ -253,29 +261,30 @@ msgstr ""
 "адресу облікового запису Appinio: ви отримаєте нові ключі, а ваш індекс і "
 "тариф збережуться."
 
-#: admin/src/App.js:134
-msgid "Sync"
-msgstr "Синхронізація"
-
 #: admin/src/App.js:135
+msgid "Dashboard"
+msgstr "Панель"
+
+#: admin/src/App.js:136 admin/src/App.js:216
+#: admin/src/components/DashboardTab.js:137
+msgid "Sync settings"
+msgstr "Налаштування синхронізації"
+
+#: admin/src/App.js:137
 msgid "Plan & account"
 msgstr "Тариф і обліковий запис"
 
-#: admin/src/App.js:136
+#: admin/src/App.js:138
 msgid "Widget"
 msgstr "Віджет"
 
-#: admin/src/App.js:147
+#: admin/src/App.js:149
 msgid "Settings saved."
 msgstr "Налаштування збережено."
 
-#: admin/src/App.js:197
+#: admin/src/App.js:206
 msgid "Save changes"
 msgstr "Зберегти зміни"
-
-#: admin/src/App.js:207
-msgid "Product sync"
-msgstr "Синхронізація товарів"
 
 #. translators: 1: plan name, 2: monthly price.
 #: admin/src/components/BillingSection.js:87
@@ -462,7 +471,7 @@ msgstr "Надіслати код"
 
 #: admin/src/components/ConnectForm.js:198
 #: admin/src/components/SubscriptionTab.js:510
-#: admin/src/components/SyncPanel.js:295
+#: admin/src/components/SyncPanel.js:256
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -536,6 +545,59 @@ msgstr "Під'єднати"
 #: admin/src/components/ConnectForm.js:334
 msgid "Connect with an email code instead"
 msgstr "Під'єднати за кодом з електронної пошти"
+
+#: admin/src/components/DashboardTab.js:33
+msgid "Could not load the usage."
+msgstr "Не вдалося завантажити дані про використання."
+
+#: admin/src/components/DashboardTab.js:44
+#: admin/src/components/SubscriptionTab.js:303
+msgid "Usage this period"
+msgstr "Використання за цей період"
+
+#. translators: %s: plan name, e.g. "Free".
+#: admin/src/components/DashboardTab.js:55
+msgid "Plan: %s"
+msgstr "Тариф: %s"
+
+#: admin/src/components/DashboardTab.js:85
+msgid "Product sync"
+msgstr "Синхронізація товарів"
+
+#: admin/src/components/DashboardTab.js:89
+msgid "In the AI search"
+msgstr "У ШІ-пошуку"
+
+#. translators: %s: number of products the search still takes in.
+#: admin/src/components/DashboardTab.js:96
+msgid "(%s still coming)"
+msgstr "(ще додаються: %s)"
+
+#: admin/src/components/DashboardTab.js:104
+msgid "Published products"
+msgstr "Опубліковані товари"
+
+#. translators: %s: date and time of the last full sync, or "Never".
+#: admin/src/components/DashboardTab.js:114
+msgid "Last full sync: %s."
+msgstr "Остання повна синхронізація: %s."
+
+#: admin/src/components/DashboardTab.js:115
+msgid "Never"
+msgstr "ще не було"
+
+#: admin/src/components/DashboardTab.js:118
+msgid "Automatic sync: on."
+msgstr "Автоматична синхронізація: увімкнена."
+
+#: admin/src/components/DashboardTab.js:119
+msgid "Automatic sync: off."
+msgstr "Автоматична синхронізація: вимкнена."
+
+#: admin/src/components/DashboardTab.js:130
+#: admin/src/components/StatusLine.js:24 admin/src/components/SyncPanel.js:179
+msgid "Sync all products"
+msgstr "Синхронізувати всі товари"
 
 #: admin/src/components/LlmSection.js:69
 msgid "Could not load the AI provider."
@@ -644,9 +706,185 @@ msgstr "Залиште порожнім для стандартної версі
 msgid "Save AI provider"
 msgstr "Зберегти ШІ-провайдера"
 
-#: admin/src/components/StatusLine.js:24 admin/src/components/SyncPanel.js:213
-msgid "Sync all products"
-msgstr "Синхронізувати всі товари"
+#: admin/src/components/SearchAnalytics.js:37
+msgid "No comparison: search data is kept for 3 months."
+msgstr "Порівняння немає: дані пошуку зберігаються 3 місяці."
+
+#. translators: %d: number of days.
+#: admin/src/components/SearchAnalytics.js:53
+msgid "No searches in the previous %d days to compare with."
+msgstr "За попередні %d днів немає пошуків для порівняння."
+
+#. translators: 1: percent, 2: number of days.
+#: admin/src/components/SearchAnalytics.js:66
+msgid "%1$s%% more searches than in the previous %2$d days"
+msgstr "На %1$s%% більше пошуків, ніж за попередні %2$d днів"
+
+#. translators: 1: percent, 2: number of days.
+#: admin/src/components/SearchAnalytics.js:75
+msgid "%1$s%% fewer searches than in the previous %2$d days"
+msgstr "На %1$s%% менше пошуків, ніж за попередні %2$d днів"
+
+#. translators: %d: number of days.
+#: admin/src/components/SearchAnalytics.js:84
+msgid "As many searches as in the previous %d days"
+msgstr "Стільки ж пошуків, скільки за попередні %d днів"
+
+#. translators: 1: number of days, 2: percent, e.g. "18.5%".
+#: admin/src/components/SearchAnalytics.js:137
+msgid "Previous %1$d days: %2$s"
+msgstr "Попередні %1$d днів: %2$s"
+
+#: admin/src/components/SearchAnalytics.js:159
+#: admin/src/components/SearchAnalytics.js:264
+#: admin/src/components/SearchAnalytics.js:356
+#: admin/src/components/UsageBars.js:71
+msgid "Searches"
+msgstr "Пошуки"
+
+#: admin/src/components/SearchAnalytics.js:169
+#: admin/src/components/SearchAnalytics.js:267
+msgid "Click-through rate"
+msgstr "Частка кліків"
+
+#. translators: 1: searches with a product click, 2: all searches.
+#: admin/src/components/SearchAnalytics.js:175
+msgid "%1$s of %2$s searches led to a product click"
+msgstr "Пошуків із кліком на товар: %1$s з %2$s"
+
+#: admin/src/components/SearchAnalytics.js:194
+msgid "Searches with results"
+msgstr "Пошуки з результатами"
+
+#. translators: 1: searches that found products, 2: all searches.
+#: admin/src/components/SearchAnalytics.js:200
+msgid "%1$s of %2$s searches"
+msgstr "Пошуків: %1$s з %2$s"
+
+#. translators: %s: a number of products.
+#: admin/src/components/SearchAnalytics.js:223
+msgid "At least %s"
+msgstr "Щонайменше %s"
+
+#: admin/src/components/SearchAnalytics.js:245
+msgid "Top searches"
+msgstr "Найпопулярніші запити"
+
+#: admin/src/components/SearchAnalytics.js:248
+msgid ""
+"Found by AI search: the products on your results page, or in the search "
+"window (up to 6) when nobody opened the results page. Found by WooCommerce "
+"search: what the standard search of your store finds today."
+msgstr ""
+"«Знайшов ШІ-пошук»: товари на вашій сторінці результатів або у вікні пошуку "
+"(до 6), якщо сторінку результатів ніхто не відкривав. «Знайшов пошук "
+"WooCommerce»: що сьогодні знаходить стандартний пошук вашого магазину."
+
+#: admin/src/components/SearchAnalytics.js:261
+#: admin/src/components/SearchAnalytics.js:353
+msgid "Query"
+msgstr "Запит"
+
+#: admin/src/components/SearchAnalytics.js:270
+msgid "Found by AI search"
+msgstr "Знайшов ШІ-пошук"
+
+#: admin/src/components/SearchAnalytics.js:273
+msgid "Found by WooCommerce search"
+msgstr "Знайшов пошук WooCommerce"
+
+#: admin/src/components/SearchAnalytics.js:319
+msgid ""
+"A search with no products can still get clicks: the search window then "
+"suggests other products."
+msgstr ""
+"Пошук без товарів теж може отримати кліки: тоді вікно пошуку пропонує інші "
+"товари."
+
+#: admin/src/components/SearchAnalytics.js:405
+msgid ""
+"Only searches in the AI search window count. A search the visitor replaced "
+"while still typing is not counted."
+msgstr ""
+"Враховуються лише пошуки у вікні ШІ-пошуку. Проміжний запит, який відвідувач "
+"змінив під час введення, не враховується."
+
+#. translators: %s: the number of searches on the store's results page.
+#: admin/src/components/SearchAnalytics.js:414
+msgid ""
+"Your results page also served %s search. It is not in the figures below, "
+"because clicks there are not tracked."
+msgid_plural ""
+"Your results page also served %s searches. They are not in the figures "
+"below, because clicks there are not tracked."
+msgstr[0] ""
+"Також на вашій сторінці результатів був %s пошук. Його не враховано в "
+"показниках нижче, бо кліки там не відстежуються."
+msgstr[1] ""
+"Також на вашій сторінці результатів було %s пошуки. Їх не враховано в "
+"показниках нижче, бо кліки там не відстежуються."
+msgstr[2] ""
+"Також на вашій сторінці результатів було %s пошуків. Їх не враховано в "
+"показниках нижче, бо кліки там не відстежуються."
+
+#: admin/src/components/SearchAnalytics.js:454
+msgid "Could not load the search analytics."
+msgstr "Не вдалося завантажити аналітику пошуку."
+
+#: admin/src/components/SearchAnalytics.js:470
+msgid "Search analytics"
+msgstr "Аналітика пошуку"
+
+#: admin/src/components/SearchAnalytics.js:474
+msgid "Period"
+msgstr "Період"
+
+#: admin/src/components/SearchAnalytics.js:479
+msgid "Last 7 days"
+msgstr "Останні 7 днів"
+
+#: admin/src/components/SearchAnalytics.js:483
+msgid "Last 30 days"
+msgstr "Останні 30 днів"
+
+#: admin/src/components/SearchAnalytics.js:487
+msgid "Last 90 days"
+msgstr "Останні 90 днів"
+
+#: admin/src/components/SearchAnalytics.js:505
+msgid "Loading the search analytics…"
+msgstr "Завантаження аналітики пошуку…"
+
+#: admin/src/components/SearchAnalytics.js:514
+msgid ""
+"No searches in this period yet. Searches in the AI search window show up "
+"here."
+msgstr ""
+"За цей період ще немає пошуків. Тут з'являться пошуки у вікні ШІ-пошуку."
+
+#: admin/src/components/SearchAnalytics.js:526
+msgid "Searches with no results"
+msgstr "Пошуки без результатів"
+
+#: admin/src/components/SearchAnalytics.js:530
+msgid ""
+"The search found no matching products for these queries. Shoppers may have "
+"seen suggested products instead."
+msgstr ""
+"За цими запитами пошук не знайшов відповідних товарів. Натомість покупці "
+"могли побачити рекомендовані товари."
+
+#: admin/src/components/SearchAnalytics.js:538
+msgid "Searches without a click"
+msgstr "Пошуки без кліку"
+
+#: admin/src/components/SearchAnalytics.js:542
+msgid "These searches showed products, but no shopper clicked one."
+msgstr "За цими запитами пошук показав товари, але покупці на них не клікали."
+
+#: admin/src/components/SearchAnalytics.js:548
+msgid "Products shown"
+msgstr "Показано товарів"
 
 #. translators: 1: products in the search, 2: published products.
 #: admin/src/components/StatusLine.js:34
@@ -828,12 +1066,8 @@ msgstr ""
 msgid "The last payment failed. Update your payment method to keep the plan."
 msgstr "Останній платіж не вдався. Оновіть спосіб оплати, щоб зберегти тариф."
 
-#: admin/src/components/SubscriptionTab.js:303
-msgid "Usage this period"
-msgstr "Використання за цей період"
-
 #: admin/src/components/SubscriptionTab.js:314
-#: admin/src/components/SyncPanel.js:242
+#: admin/src/components/SyncPanel.js:203
 msgid "Advanced"
 msgstr "Додатково"
 
@@ -925,44 +1159,11 @@ msgid "Could not start the operation."
 msgstr "Не вдалося запустити операцію."
 
 #: admin/src/components/SyncPanel.js:115
-msgid "Published products"
-msgstr "Опубліковані товари"
-
-#: admin/src/components/SyncPanel.js:119
-msgid "Sent by the plugin"
-msgstr "Надіслано плагіном"
-
-#: admin/src/components/SyncPanel.js:123
-msgid "In the AI search"
-msgstr "У ШІ-пошуку"
-
-#. translators: %s: number of products the search still takes in.
-#: admin/src/components/SyncPanel.js:132
-msgid "(%s still coming)"
-msgstr "(ще надходить %s)"
-
-#: admin/src/components/SyncPanel.js:138
-msgid "Last full sync"
-msgstr "Остання повна синхронізація"
-
-#: admin/src/components/SyncPanel.js:140
-msgid "Never"
-msgstr "Ніколи"
-
-#: admin/src/components/SyncPanel.js:167
-msgid ""
-"The plugin sends your published products to Appinio, so shoppers can find "
-"them with the AI search. Draft, private and trashed products are never sent."
-msgstr ""
-"Плагін надсилає ваші опубліковані товари в Appinio, щоб покупці знаходили їх "
-"через ШІ-пошук. Чернетки, приватні та видалені товари ніколи не надсилаються."
-
-#: admin/src/components/SyncPanel.js:176
 msgid "Removing products from the AI search…"
 msgstr "Видалення товарів із ШІ-пошуку…"
 
 #. translators: 1: products sent, 2: published products.
-#: admin/src/components/SyncPanel.js:182
+#: admin/src/components/SyncPanel.js:121
 msgid ""
 "Sending products: %1$s of %2$s. Then the sync removes products that are not "
 "published."
@@ -970,13 +1171,21 @@ msgstr ""
 "Надсилання товарів: %1$s з %2$s. Потім синхронізація видаляє неопубліковані "
 "товари."
 
+#: admin/src/components/SyncPanel.js:153
+msgid ""
+"The plugin sends your published products to Appinio, so shoppers can find "
+"them with the AI search. Draft, private and trashed products are never sent."
+msgstr ""
+"Плагін надсилає ваші опубліковані товари в Appinio, щоб покупці знаходили їх "
+"через ШІ-пошук. Чернетки, приватні та видалені товари ніколи не надсилаються."
+
 #. translators: %s: number of products.
-#: admin/src/components/SyncPanel.js:197
+#: admin/src/components/SyncPanel.js:163
 msgid "%s products could not be removed from the AI search in the last run."
 msgstr ""
-"Під час останнього запуску не вдалося видалити із ШІ-пошуку %s товарів."
+"Під час останнього запуску не вдалося видалити із ШІ-пошуку товари: %s."
 
-#: admin/src/components/SyncPanel.js:216
+#: admin/src/components/SyncPanel.js:182
 msgid ""
 "Sends all published products again. Use it after a large import, or when "
 "products are missing in the search."
@@ -984,11 +1193,11 @@ msgstr ""
 "Знову надсилає всі опубліковані товари. Використовуйте після великого "
 "імпорту або коли товарів бракує в пошуку."
 
-#: admin/src/components/SyncPanel.js:225
+#: admin/src/components/SyncPanel.js:191
 msgid "Sync products automatically"
 msgstr "Синхронізувати товари автоматично"
 
-#: admin/src/components/SyncPanel.js:226
+#: admin/src/components/SyncPanel.js:192
 msgid ""
 "When on, a product is sent a few seconds after you create, change or delete "
 "it. Turn it off only while you run a large import, then run \"Sync all "
@@ -998,33 +1207,29 @@ msgstr ""
 "зміни чи видалення. Вимикайте це лише на час великого імпорту, а потім "
 "запустіть «Синхронізувати всі товари»."
 
-#: admin/src/components/SyncPanel.js:237
-msgid "Details"
-msgstr "Подробиці"
-
-#: admin/src/components/SyncPanel.js:252 admin/src/components/SyncPanel.js:288
+#: admin/src/components/SyncPanel.js:213 admin/src/components/SyncPanel.js:249
 msgid "Remove all products"
 msgstr "Видалити всі товари"
 
-#: admin/src/components/SyncPanel.js:255
+#: admin/src/components/SyncPanel.js:216
 msgid ""
 "Removes your products from the AI search, for example before you remove the "
 "plugin. Your store does not change."
 msgstr ""
 "Видаляє ваші товари із ШІ-пошуку, наприклад перед видаленням плагіна. Ваш "
-"магазин не змінюється."
+"магазин не зміниться."
 
-#: admin/src/components/SyncPanel.js:266
+#: admin/src/components/SyncPanel.js:227
 msgid "Remove all products from the AI search?"
 msgstr "Видалити всі товари із ШІ-пошуку?"
 
-#: admin/src/components/SyncPanel.js:273
+#: admin/src/components/SyncPanel.js:234
 msgid ""
 "The AI search finds no products until you sync again. Your store and its "
 "products do not change."
 msgstr ""
 "ШІ-пошук не знаходитиме товарів, доки ви не синхронізуєте їх знову. Ваш "
-"магазин і його товари не змінюються."
+"магазин і його товари не зміняться."
 
 #. translators: 1: amount used, 2: explanation, e.g. "unlimited (your own key)".
 #: admin/src/components/UsageBars.js:29
@@ -1036,11 +1241,7 @@ msgstr "Використано %1$s, %2$s"
 msgid "%1$s of %2$s (%3$s%%)"
 msgstr "%1$s з %2$s (%3$s%%)"
 
-#: admin/src/components/UsageBars.js:71
-msgid "Searches"
-msgstr "Пошуки"
-
-#: admin/src/components/UsageBars.js:73 admin/src/components/UsageBars.js:89
+#: admin/src/components/UsageBars.js:73 admin/src/components/UsageBars.js:93
 msgid "unlimited"
 msgstr "без обмежень"
 
@@ -1053,15 +1254,15 @@ msgstr ""
 "Appinio, кожне повідомлення в чаті теж рахується. Синхронізація товарів не "
 "рахується."
 
-#: admin/src/components/UsageBars.js:82 admin/src/components/UsageBars.js:84
+#: admin/src/components/UsageBars.js:83 admin/src/components/UsageBars.js:85
 msgid "AI tokens"
 msgstr "ШІ-токени"
 
-#: admin/src/components/UsageBars.js:88
+#: admin/src/components/UsageBars.js:89
 msgid "unlimited (your own key)"
 msgstr "без обмежень (власний ключ)"
 
-#: admin/src/components/UsageBars.js:93
+#: admin/src/components/UsageBars.js:97
 msgid ""
 "The amount of text the AI reads and writes to understand searches and answer "
 "in chat. With your own AI key there is no token limit."
@@ -1070,9 +1271,9 @@ msgstr ""
 "відповідати в чаті. З власним ключем ШІ ліміту токенів немає."
 
 #. translators: %s: date.
-#: admin/src/components/UsageBars.js:103
+#: admin/src/components/UsageBars.js:108
 msgid "The counts start again on %s."
-msgstr "Лічильники почнуться знову %s."
+msgstr "Лічильники обнуляться %s."
 
 #: admin/src/components/WidgetPanel.js:90
 msgid "Copied"

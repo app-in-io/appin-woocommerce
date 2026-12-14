@@ -36,6 +36,34 @@ if (! class_exists('WP_Query')) {
         /** @var list<int> */
         public array $posts = [];
 
+        public int $found_posts = 0;
+
+        /** @var array<string, mixed> The arguments of the last query made, for the tests. */
+        public static array $lastArgs = [];
+
+        /** @var int The found_posts the next query answers, for the tests. */
+        public static int $nextFound = 0;
+
+        /** @var Throwable|null What the next query throws, for the tests. */
+        public static ?Throwable $nextError = null;
+
+        /**
+         * @param  array<string, mixed>  $args
+         */
+        public function __construct(array $args = [])
+        {
+            self::$lastArgs = $args;
+
+            if (self::$nextError !== null) {
+                $error = self::$nextError;
+                self::$nextError = null;
+
+                throw $error;
+            }
+
+            $this->found_posts = self::$nextFound;
+        }
+
         public function get(string $key, mixed $default = ''): mixed
         {
             return $default;

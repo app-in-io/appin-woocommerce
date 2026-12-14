@@ -60,11 +60,11 @@ function Meter( { label, meter, unlimitedText } ) {
 
 /**
  * Requests and AI tokens of the current quota window. Requests are what a merchant counts;
- * AI tokens are a detail, so they sit behind a toggle.
+ * AI tokens are a detail, so they sit behind a toggle, and the Dashboard leaves them out.
  *
- * @param {{usage: Object, byok: boolean}} props
+ * @param {{usage: Object, byok: boolean, searchesOnly: boolean}} props
  */
-export default function UsageBars( { usage, byok } ) {
+export default function UsageBars( { usage, byok, searchesOnly = false } ) {
 	return (
 		<div className="appinio-usage">
 			<Meter
@@ -78,24 +78,29 @@ export default function UsageBars( { usage, byok } ) {
 					'appinio-search'
 				) }
 			</p>
-			<details className="appinio-details">
-				<summary>{ __( 'AI tokens', 'appinio-search' ) }</summary>
-				<Meter
-					label={ __( 'AI tokens', 'appinio-search' ) }
-					meter={ usage?.tokens }
-					unlimitedText={
-						byok
-							? __( 'unlimited (your own key)', 'appinio-search' )
-							: __( 'unlimited', 'appinio-search' )
-					}
-				/>
-				<p className="description">
-					{ __(
-						'The amount of text the AI reads and writes to understand searches and answer in chat. With your own AI key there is no token limit.',
-						'appinio-search'
-					) }
-				</p>
-			</details>
+			{ ! searchesOnly && (
+				<details className="appinio-details">
+					<summary>{ __( 'AI tokens', 'appinio-search' ) }</summary>
+					<Meter
+						label={ __( 'AI tokens', 'appinio-search' ) }
+						meter={ usage?.tokens }
+						unlimitedText={
+							byok
+								? __(
+										'unlimited (your own key)',
+										'appinio-search'
+									)
+								: __( 'unlimited', 'appinio-search' )
+						}
+					/>
+					<p className="description">
+						{ __(
+							'The amount of text the AI reads and writes to understand searches and answer in chat. With your own AI key there is no token limit.',
+							'appinio-search'
+						) }
+					</p>
+				</details>
+			) }
 			{ futureDate( usage?.resets_at ) && (
 				<p className="description">
 					{ sprintf(

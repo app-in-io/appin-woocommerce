@@ -6,6 +6,60 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-14
+
+### Added
+
+- **Dashboard tab with the search analytics.** The tabs are now Dashboard, Sync settings,
+  Widget and Plan & account (`?tab=dashboard`; the old name `analytics`, an unknown or no tab
+  opens the Dashboard; the wizard ends on it). The Dashboard shows the search analytics of the
+  AI search window for the last 7, 30 or 90 days (30 by default). First the dates of the period,
+  what counts (a search the visitor replaced within 2 seconds by typing on or clearing the field
+  does not count: the widget marks it, widget branch `feature/plugin-search-analytics`) and the
+  searches of the store's results page, which the figures leave out (no clicks are tracked
+  there; `_n()`). Then the good news first: three key figures (searches with the change against
+  the period of the same length before, up in green, down in grey, or why there is no
+  comparison; the click-through rate with the count of searches with a product click under it
+  and its value in the period before; the share of searches with results with its count). Then
+  the 20 top searches: searches, click-through rate (the share of the searches of the query
+  with a click, the same rule as the key figure), "Found by AI search" (the count of the
+  store's results page for the query, "100+" at its limit; without one, the most products one
+  window search showed, "6+" at the window limit of 6, with the tooltip "At least 6") and
+  "Found by WooCommerce search" (the products the standard WooCommerce search of the store
+  finds for the same words: `Analytics\StandardSearch`, a secondary `WP_Query` with the
+  WooCommerce visibility rules and `orderby none`, kept in a transient for an hour, null and a
+  dash when the search fails; added per top query by `Rest\AnalyticsController` as
+  `standard_results`). The AI count is bold when the WooCommerce count is 0. Then two plain
+  reports, each shown only when it has rows: the searches with no results and the searches
+  without a click. Numbers are right-aligned, the tables scroll on a narrow screen, the query
+  is a row header, and the block keeps its height while a period loads. Under the analytics,
+  the product sync (products in the AI search, published products, the last full sync,
+  automatic sync on or off, "Sync all products" and a link to the sync settings) and the usage
+  of the period (the plan and the search allowance; the AI tokens stay on the Plan & account
+  tab) sit side by side. A failed period change shows the error without the numbers of the
+  previous period.
+  The REST route `GET appinio/v1/analytics?days=` (`Rest\AnalyticsController`,
+  `manage_woocommerce`) calls `GET /v1/plugin/search-analytics`
+  (`Api\Client::pluginSearchAnalytics()`, 10 s, one attempt) on every visit and period change.
+  A period the API does not offer becomes 30 days. A 2xx answer without an integer `searches`
+  is an error (`appinio_unreadable`), not an empty period. The queries are visitor input: the
+  app renders them as text only. `readme.txt` (External services, items 4 and 8) now names the
+  search ids, the click reports and the results-page source. Needs the API with
+  `GET /v1/plugin/search-analytics` (API branch `feature/plugin-search-analytics`). Tests:
+  `tests/Rest/AnalyticsControllerTest.php`, `tests/Analytics/StandardSearchTest.php`,
+  `tests/Frontend/SearchResultsTest.php`, `admin/src/logic/analytics.test.js`,
+  `admin/src/logic/view.test.js`, `tests/e2e/admin.spec.js`.
+- **The results page marks its new searches.** A new search on the results-page takeover
+  (page 1, no sort, no filter, no category: `SearchResults::isNewSearch()`) sends
+  `X-Search-Source: results_page` (`Api\Client::searchProducts()`, new `$countAsSearch`
+  argument), so the API counts it apart. A later page, a sort, a filter or a category run the
+  same search again and send no header. Needs the API with the `search_logs.source` column (API
+  branch `feature/plugin-search-analytics`).
+- **Translations.** The Dashboard strings in de_DE, de_DE_formal, nl_NL, uk and et were
+  reviewed: number-safe sentences, one term per concept (uk «ШІ-пошук», «тариф»; nl
+  "zoekterm", "klant", "doorklikratio"; de "Suchbegriff", "Suchergebnisseite"; et
+  "otsingutulemuste leht", "AI-tokenid"), no calques.
+
 ### Changed
 
 - **The R2 upload in `release.yml` reads its endpoint from the `R2_ENDPOINT` secret.** The
