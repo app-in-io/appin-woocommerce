@@ -6,6 +6,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-15
+
+### Changed
+
+- **Plans and prices on the WordPress.org listing.** `readme.txt` gets a new short description
+  (Free plan, set up inside WordPress), a `= Plans =` block (Free, Pro, the 2-month Pro trial while
+  the founding programme is open) and the FAQ "How much does it cost?". The figures follow
+  app-in.io/woocommerce and the Terms (§5, §6). No code change.
+
 ## [1.6.0] - 2026-12-14
 
 ### Fixed
