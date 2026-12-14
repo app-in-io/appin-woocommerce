@@ -4,8 +4,9 @@
  * Plugin Name:       Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce
  * Plugin URI:        https://app-in.io/woocommerce
  * Description:       Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk sync.
- * Version:           1.5.0
+ * Version:           1.6.0
  * Author:            appinio
+ * Author URI:        https://app-in.io
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       appinio-search

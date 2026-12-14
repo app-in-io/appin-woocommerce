@@ -442,6 +442,8 @@ test.describe( 'connected: the tabs', () => {
 		const results = page.locator( '#appinio-admin-root' );
 		await results.getByRole( 'radiogroup', { name: 'After a search from the search field (Enter)' } ).getByLabel( 'Standard results' ).check();
 		await results.getByRole( 'radiogroup', { name: 'After "Show all results" in the AI search window' } ).getByLabel( 'Standard results' ).check();
+		await expect( results.getByRole( 'checkbox', { name: 'Show AI results in the search lists of your theme' } ) ).toBeChecked();
+		await results.getByRole( 'checkbox', { name: 'Show AI results in the search lists of your theme' } ).uncheck();
 		await expect( page.locator( '.appinio-summary' ) ).toContainText( '"Show all results" in the AI search window shows the standard results of your store.' );
 		await page.getByRole( 'button', { name: 'Save changes' } ).click();
 		await expect( notice( page, 'Settings saved.' ) ).toBeVisible();
@@ -449,6 +451,7 @@ test.describe( 'connected: the tabs', () => {
 		expect( option( 'appinio_field_opens' ) ).toBe( '0' );
 		expect( option( 'appinio_results_page' ) ).toBe( '0' );
 		expect( option( 'appinio_show_all' ) ).toBe( 'standard' );
+		expect( option( 'appinio_theme_lists' ) ).toBe( '0' );
 	} );
 
 	test( 'copies the button shortcode', async ( { page } ) => {

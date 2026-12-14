@@ -6,6 +6,35 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-14
+
+### Fixed
+
+- **AI results also in the search lists that a theme builds itself.** Some themes (Jupiter X)
+  search again on the results page with their own `WP_Query` and show that list instead of the
+  standard one. The plugin took over only the main query, so these lists showed only products
+  with the exact words, and "no results" on a typo (seen on pedale.ch: the API found 9 products
+  for `kalo frida`, the page showed none). `SearchResults::takeoverThemeList()` now gives a
+  secondary search query with the page's term the page's AI products: product lists only
+  `post__in` and the order, other lists merged with the native non-product matches, the post
+  types of the theme kept. The term match ignores slashes and HTML entities
+  (`get_search_query()` escapes the term). The AI products are kept in memory for the page load
+  (a failed call too), so the API is called and counted once; a theme list reuses the page's
+  term and category. Left alone: a list from `get_posts()` (filters suppressed, so the keyword
+  match would stay and cut the AI products down) and a list without products. A merged theme
+  list looks up the posts with its own post types and size. The plugin's own native lookup
+  carries the query var `appinio_native_lookup` and is never taken over. Spec:
+  `docs/specs/theme-search-lists.md`.
+
+### Added
+
+- **Setting "Show AI results in the search lists of your theme"** (`appinio_theme_lists`, on by
+  default) in the card "Search results" of the Widget tab, with an explanation in plain words for
+  store owners. Off → the theme's own search lists keep the standard search, as before.
+  `uninstall.php` deletes it. Translated in all locales.
+- **`Author URI: https://app-in.io`** in the plugin header, so the author name "appinio" on the
+  Plugins screen is a link (WordPress links it only when both `Author` and `Author URI` are set).
+
 ## [1.5.0] - 2026-12-14
 
 ### Added

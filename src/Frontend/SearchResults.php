@@ -37,6 +37,26 @@ class SearchResults
 
     private const NATIVE_LIMIT = 50;
 
+    /** Marks the plugin's own native lookup, so takeover() never takes it over. */
+    private const NATIVE_LOOKUP = 'appinio_native_lookup';
+
+    /**
+     * The search term of this results page, once takeover() has taken over its main query.
+     * A theme search list with the same term gets the same AI products.
+     */
+    private ?string $pageTerm = null;
+
+    /** The product category of this results page: a theme search list reuses the page's search. */
+    private ?int $pageCategoryId = null;
+
+    /**
+     * The AI products per term, language and category for this page load; null = the call
+     * failed. A theme search list reuses them, so the API is called (and counted) once.
+     *
+     * @var array<string, list<int>|null>
+     */
+    private array $productIdsByKey = [];
+
     /**
      * Client is injectable (and the native lookup is a protected seam) so the
      * takeover can be unit-tested without real HTTP or a WordPress database.
@@ -76,6 +96,12 @@ class SearchResults
 
     public function takeover(\WP_Query $query): void
     {
+        if (! $query->is_main_query()) {
+            $this->takeoverThemeList($query);
+
+            return;
+        }
+
         if (! $this->shouldTakeover($query)) {
             return;
         }
@@ -86,12 +112,114 @@ class SearchResults
             return;
         }
 
-        $lang = ($this->lang ??= new LanguageResolver)->currentLanguage();
-
         $categoryId = $this->categoryId($query);
 
-        $productIds = ($this->client ??= new Client)->searchProducts($term, self::PRODUCT_LIMIT, $lang, $categoryId, $this->isNewSearch($query, $categoryId));
+        $this->pageTerm = $term;
+        $this->pageCategoryId = $categoryId;
 
+        $this->apply($query, $term, $this->productIds($term, $categoryId, $this->isNewSearch($query, $categoryId)), false);
+    }
+
+    /**
+     * A theme search list: a secondary search query that a theme runs on the results page
+     * (Jupiter X builds its product and post lists this way). Without this, the list shows
+     * only products whose text holds the exact words. It gets the page's AI products when
+     * the owner leaves WidgetSettings::THEME_LISTS on, and only for the page's own term.
+     *
+     * Left alone: a query that suppresses filters (get_posts() does by default), because
+     * posts_search does not run for it and its keyword match would cut the AI products down;
+     * and a list without products, which the AI search has nothing to add to.
+     */
+    private function takeoverThemeList(\WP_Query $query): void
+    {
+        if ($this->pageTerm === null || ! $query->is_search() || $query->get(self::NATIVE_LOOKUP) || $query->get('suppress_filters')) {
+            return;
+        }
+
+        if (! WidgetSettings::sanitizeBool(get_option(WidgetSettings::THEME_LISTS, true))) {
+            return;
+        }
+
+        // The page term is still slashed at pre_get_posts. WordPress unslashes it later, so a
+        // theme reads it unslashed, and get_search_query() returns it esc_attr()-ed.
+        if ($this->comparableTerm((string) $query->get('s')) !== $this->comparableTerm(wp_unslash($this->pageTerm))) {
+            return;
+        }
+
+        if (! $this->isProductContext($query) && ! $this->listsProducts($query)) {
+            return;
+        }
+
+        // The page's category and term: the products come from the page's own search, never
+        // counted again.
+        $this->apply($query, $this->pageTerm, $this->productIds($this->pageTerm, $this->pageCategoryId, false), true);
+    }
+
+    /**
+     * A term as a theme passes it, made comparable: HTML entities decoded, spaces trimmed.
+     */
+    private function comparableTerm(string $term): string
+    {
+        return trim(html_entity_decode($term, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
+
+    /**
+     * Whether a theme search list can hold products: no post type (WordPress then searches all
+     * searchable types), `any`, or a list that names `product`.
+     */
+    private function listsProducts(\WP_Query $query): bool
+    {
+        $types = $query->get('post_type');
+
+        if (\in_array($types, ['', [], null, 'any'], true)) {
+            return true;
+        }
+
+        return \is_array($types) && (\in_array('product', $types, true) || \in_array('any', $types, true));
+    }
+
+    /**
+     * The post types a theme search list chose, or null when it chose none (or `any`). Only
+     * for a list that listsProducts() accepted, so a single type here is never a real choice.
+     *
+     * @return list<string>|null
+     */
+    private function ownPostTypes(\WP_Query $query): ?array
+    {
+        $types = $query->get('post_type');
+
+        if (! \is_array($types) || $types === [] || \in_array('any', $types, true)) {
+            return null;
+        }
+
+        return array_values(array_map('strval', $types));
+    }
+
+    /**
+     * The AI products for the term, once per page load (a failed call too).
+     *
+     * @return list<int>|null
+     */
+    private function productIds(string $term, ?int $categoryId, bool $countAsSearch): ?array
+    {
+        $lang = ($this->lang ??= new LanguageResolver)->currentLanguage();
+        $key = $term . "\0" . ($lang ?? '') . "\0" . ($categoryId ?? '');
+
+        if (! \array_key_exists($key, $this->productIdsByKey)) {
+            $this->productIdsByKey[$key] = ($this->client ??= new Client)->searchProducts($term, self::PRODUCT_LIMIT, $lang, $categoryId, $countAsSearch);
+        }
+
+        return $this->productIdsByKey[$key];
+    }
+
+    /**
+     * Put the AI products into the query.
+     *
+     * @param  list<int>|null  $productIds
+     * @param  bool  $keepPostTypes  A theme search list keeps the post types the theme chose.
+     */
+    private function apply(\WP_Query $query, string $term, ?array $productIds, bool $keepPostTypes): void
+    {
         // null = AI request failed. Leave the query untouched (flag stays unset, so
         // nullifyNativeSql does nothing either) → native search runs in full,
         // including its own product keyword matching. Graceful fallback.
@@ -109,9 +237,16 @@ class SearchResults
         } else {
             // Generic /?s= search: merge AI-ranked products with native non-product
             // matches (posts, pages) so a store with a blog keeps non-product search.
-            $merged = array_values(array_unique([...$productIds, ...$this->nativeNonProductIds($term)]));
+            // A theme search list keeps its own post types and its own size (often -1: all).
+            $native = $keepPostTypes
+                ? $this->nativeNonProductIds($term, $this->ownPostTypes($query), (int) $query->get('posts_per_page') === -1 ? -1 : self::NATIVE_LIMIT)
+                : $this->nativeNonProductIds($term);
+            $merged = array_values(array_unique([...$productIds, ...$native]));
             $ids = $merged === [] ? [0] : $merged;
-            $query->set('post_type', 'any');
+
+            if (! $keepPostTypes || \in_array($query->get('post_type'), ['', [], null], true)) {
+                $query->set('post_type', 'any');
+            }
         }
 
         $query->set('appinio_ai_used', true);
@@ -230,15 +365,18 @@ class SearchResults
     }
 
     /**
-     * Native keyword matches for every searchable public post type except products.
-     * Runs as a secondary query (not the main query), so takeover() skips it.
+     * Native keyword matches for every searchable public post type except products, or for
+     * the post types a theme search list chose. Runs as a secondary query with the page's
+     * term; the NATIVE_LOOKUP marker keeps takeover() from taking it over as a theme search list.
      *
+     * @param  list<string>|null  $types  null: every searchable public post type.
+     * @param  int  $limit  -1: all matches.
      * @return list<int>
      */
-    protected function nativeNonProductIds(string $term): array
+    protected function nativeNonProductIds(string $term, ?array $types = null, int $limit = self::NATIVE_LIMIT): array
     {
         $types = array_values(array_diff(
-            get_post_types(['public' => true, 'exclude_from_search' => false]),
+            $types ?? get_post_types(['public' => true, 'exclude_from_search' => false]),
             ['product']
         ));
 
@@ -250,9 +388,10 @@ class SearchResults
             's' => $term,
             'post_type' => $types,
             'fields' => 'ids',
-            'posts_per_page' => self::NATIVE_LIMIT,
+            'posts_per_page' => $limit,
             'no_found_rows' => true,
             'ignore_sticky_posts' => true,
+            self::NATIVE_LOOKUP => true,
         ]);
 
         return array_map('intval', $query->posts);

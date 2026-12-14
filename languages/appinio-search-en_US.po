@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Appinio Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
-"POT-Creation-Date: 2026-12-14T19:44:57+00:00\n"
+"POT-Creation-Date: 2026-12-14T20:48:15+00:00\n"
 "Last-Translator: Appinio <hello@app-in.io>\n"
 "Language-Team: English\n"
 "Language: en_US\n"
@@ -1253,33 +1253,33 @@ msgstr ""
 msgid "The counts start again on %s."
 msgstr "The counts start again on %s."
 
-#: admin/src/components/WidgetPanel.js:90
+#: admin/src/components/WidgetPanel.js:91
 msgid "Copied"
 msgstr "Copied"
 
-#: admin/src/components/WidgetPanel.js:91
+#: admin/src/components/WidgetPanel.js:92
 msgid "Copy"
 msgstr "Copy"
 
-#: admin/src/components/WidgetPanel.js:104
+#: admin/src/components/WidgetPanel.js:105
 msgid "A click in the search field opens the AI search."
 msgstr "A click in the search field opens the AI search."
 
-#: admin/src/components/WidgetPanel.js:108
+#: admin/src/components/WidgetPanel.js:109
 msgid ""
 "The search field keeps your standard search. It does not open the AI search."
 msgstr ""
 "The search field keeps your standard search. It does not open the AI search."
 
-#: admin/src/components/WidgetPanel.js:112
+#: admin/src/components/WidgetPanel.js:113
 msgid "The AI search button opens the AI search wherever you add it."
 msgstr "The AI search button opens the AI search wherever you add it."
 
-#: admin/src/components/WidgetPanel.js:116
+#: admin/src/components/WidgetPanel.js:117
 msgid "A search from the search field (Enter) shows AI results."
 msgstr "A search from the search field (Enter) shows AI results."
 
-#: admin/src/components/WidgetPanel.js:120
+#: admin/src/components/WidgetPanel.js:121
 msgid ""
 "A search from the search field (Enter) shows the standard results of your "
 "store."
@@ -1287,11 +1287,11 @@ msgstr ""
 "A search from the search field (Enter) shows the standard results of your "
 "store."
 
-#: admin/src/components/WidgetPanel.js:124
+#: admin/src/components/WidgetPanel.js:125
 msgid "\"Show all results\" in the AI search window shows AI results."
 msgstr "\"Show all results\" in the AI search window shows AI results."
 
-#: admin/src/components/WidgetPanel.js:128
+#: admin/src/components/WidgetPanel.js:129
 msgid ""
 "\"Show all results\" in the AI search window shows the standard results of "
 "your store."
@@ -1300,92 +1300,92 @@ msgstr ""
 "your store."
 
 #. translators: %s: a colour code, e.g. #1E293B.
-#: admin/src/components/WidgetPanel.js:165
+#: admin/src/components/WidgetPanel.js:166
 msgid "No colour set. The default applies: %s."
 msgstr "No colour set. The default applies: %s."
 
-#: admin/src/components/WidgetPanel.js:171
+#: admin/src/components/WidgetPanel.js:172
 msgid "No colour set. The theme colour applies."
 msgstr "No colour set. The theme colour applies."
 
-#: admin/src/components/WidgetPanel.js:193
-#: admin/src/components/WidgetPanel.js:964
+#: admin/src/components/WidgetPanel.js:194
+#: admin/src/components/WidgetPanel.js:980
 msgid "Button icon"
 msgstr "Button icon"
 
-#: admin/src/components/WidgetPanel.js:194
+#: admin/src/components/WidgetPanel.js:195
 msgid "Use this icon"
 msgstr "Use this icon"
 
-#: admin/src/components/WidgetPanel.js:242
+#: admin/src/components/WidgetPanel.js:243
 msgid "warm winter jacket"
 msgstr "warm winter jacket"
 
-#: admin/src/components/WidgetPanel.js:260
+#: admin/src/components/WidgetPanel.js:261
 msgid "Show all results"
 msgstr "Show all results"
 
-#: admin/src/components/WidgetPanel.js:289 blocks/search-button/index.js:59
+#: admin/src/components/WidgetPanel.js:290 blocks/search-button/index.js:59
 msgid "AI search"
 msgstr "AI search"
 
-#: admin/src/components/WidgetPanel.js:307
+#: admin/src/components/WidgetPanel.js:308
 msgid "Search window"
 msgstr "Search window"
 
-#: admin/src/components/WidgetPanel.js:322
+#: admin/src/components/WidgetPanel.js:323
 msgid "Opens only from the AI search button."
 msgstr "Opens only from the AI search button."
 
-#: admin/src/components/WidgetPanel.js:326
+#: admin/src/components/WidgetPanel.js:327
 msgid "Opens from the search field and from the AI search button."
 msgstr "Opens from the search field and from the AI search button."
 
-#: admin/src/components/WidgetPanel.js:331
+#: admin/src/components/WidgetPanel.js:332
 msgid "Light on a light store, dark on a dark store."
 msgstr "Light on a light store, dark on a dark store."
 
-#: admin/src/components/WidgetPanel.js:340
+#: admin/src/components/WidgetPanel.js:341
 msgid "AI search button"
 msgstr "AI search button"
 
-#: admin/src/components/WidgetPanel.js:346 blocks/search-button/index.js:93
+#: admin/src/components/WidgetPanel.js:347 blocks/search-button/index.js:93
 msgid "Icon and text"
 msgstr "Icon and text"
 
-#: admin/src/components/WidgetPanel.js:352 blocks/search-button/index.js:94
+#: admin/src/components/WidgetPanel.js:353 blocks/search-button/index.js:94
 msgid "Icon only"
 msgstr "Icon only"
 
-#: admin/src/components/WidgetPanel.js:357
+#: admin/src/components/WidgetPanel.js:358
 msgid "Shows only where you add it. A click opens the same search window."
 msgstr "Shows only where you add it. A click opens the same search window."
 
-#: admin/src/components/WidgetPanel.js:380
+#: admin/src/components/WidgetPanel.js:381
 msgid "How the search works now"
 msgstr "How the search works now"
 
-#: admin/src/components/WidgetPanel.js:498
+#: admin/src/components/WidgetPanel.js:499
 msgid "AI results"
 msgstr "AI results"
 
-#: admin/src/components/WidgetPanel.js:499
+#: admin/src/components/WidgetPanel.js:500
 msgid "Standard results"
 msgstr "Standard results"
 
-#: admin/src/components/WidgetPanel.js:506
+#: admin/src/components/WidgetPanel.js:507
 msgid "How visitors open the AI search"
 msgstr "How visitors open the AI search"
 
-#: admin/src/components/WidgetPanel.js:510
+#: admin/src/components/WidgetPanel.js:511
 msgid "Choose how visitors open the AI search window"
 msgstr "Choose how visitors open the AI search window"
 
-#: admin/src/components/WidgetPanel.js:519
+#: admin/src/components/WidgetPanel.js:520
 msgid "Search field and AI search button"
 msgstr "Search field and AI search button"
 
-#: admin/src/components/WidgetPanel.js:523
+#: admin/src/components/WidgetPanel.js:524
 msgid ""
 "A click in the search field of your store opens the AI search. The plugin "
 "finds the search field of most themes by itself. The AI search button also "
@@ -1395,11 +1395,11 @@ msgstr ""
 "finds the search field of most themes by itself. The AI search button also "
 "opens it, wherever you add it."
 
-#: admin/src/components/WidgetPanel.js:530
+#: admin/src/components/WidgetPanel.js:531
 msgid "Only the AI search button"
 msgstr "Only the AI search button"
 
-#: admin/src/components/WidgetPanel.js:534
+#: admin/src/components/WidgetPanel.js:535
 msgid ""
 "The search field of your store keeps your standard search, as before. "
 "Visitors open the AI search with the AI search button."
@@ -1407,7 +1407,7 @@ msgstr ""
 "The search field of your store keeps your standard search, as before. "
 "Visitors open the AI search with the AI search button."
 
-#: admin/src/components/WidgetPanel.js:547
+#: admin/src/components/WidgetPanel.js:548
 msgid ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
@@ -1415,7 +1415,7 @@ msgstr ""
 "Add the AI search button later on the Widget tab. Without it, visitors "
 "cannot open the AI search."
 
-#: admin/src/components/WidgetPanel.js:552
+#: admin/src/components/WidgetPanel.js:553
 msgid ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
@@ -1423,17 +1423,17 @@ msgstr ""
 "Add the AI search button to your pages. Without it, visitors cannot open the "
 "AI search. <a>How to add the button</a>"
 
-#: admin/src/components/WidgetPanel.js:562
+#: admin/src/components/WidgetPanel.js:563
 msgid ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 msgstr ""
 "Later, on the Widget tab, you can also add an AI search button to your pages."
 
-#: admin/src/components/WidgetPanel.js:574
+#: admin/src/components/WidgetPanel.js:575
 msgid "The AI search does not open?"
 msgstr "The AI search does not open?"
 
-#: admin/src/components/WidgetPanel.js:580
+#: admin/src/components/WidgetPanel.js:581
 msgid ""
 "Some themes hide their search field from the plugin. Then there are two "
 "fixes."
@@ -1441,17 +1441,17 @@ msgstr ""
 "Some themes hide their search field from the plugin. Then there are two "
 "fixes."
 
-#: admin/src/components/WidgetPanel.js:588
+#: admin/src/components/WidgetPanel.js:589
 msgid ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 msgstr ""
 "The easiest: add the AI search button. You can do it later on the Widget tab."
 
-#: admin/src/components/WidgetPanel.js:593
+#: admin/src/components/WidgetPanel.js:594
 msgid "The easiest: add the AI search button. <a>How to add the button</a>"
 msgstr "The easiest: add the AI search button. <a>How to add the button</a>"
 
-#: admin/src/components/WidgetPanel.js:601
+#: admin/src/components/WidgetPanel.js:602
 msgid ""
 "Or enter the CSS selector of your search field below. Ask your web developer "
 "for it."
@@ -1459,31 +1459,31 @@ msgstr ""
 "Or enter the CSS selector of your search field below. Ask your web developer "
 "for it."
 
-#: admin/src/components/WidgetPanel.js:609
+#: admin/src/components/WidgetPanel.js:610
 msgid "How the plugin finds the field"
 msgstr "How the plugin finds the field"
 
-#: admin/src/components/WidgetPanel.js:617
+#: admin/src/components/WidgetPanel.js:618
 msgid "Find it automatically"
 msgstr "Find it automatically"
 
-#: admin/src/components/WidgetPanel.js:624
+#: admin/src/components/WidgetPanel.js:625
 msgid "Custom CSS selector"
 msgstr "Custom CSS selector"
 
-#: admin/src/components/WidgetPanel.js:636
+#: admin/src/components/WidgetPanel.js:637
 msgid "CSS selector"
 msgstr "CSS selector"
 
-#: admin/src/components/WidgetPanel.js:640
+#: admin/src/components/WidgetPanel.js:641
 msgid "For example: #search-input or .header .search-field"
 msgstr "For example: #search-input or .header .search-field"
 
-#: admin/src/components/WidgetPanel.js:660
+#: admin/src/components/WidgetPanel.js:661
 msgid "Search results"
 msgstr "Search results"
 
-#: admin/src/components/WidgetPanel.js:663
+#: admin/src/components/WidgetPanel.js:664
 msgid ""
 "Choose which results visitors see on the search results page. AI results: "
 "products from the AI search, and pages and posts from your standard search. "
@@ -1493,11 +1493,11 @@ msgstr ""
 "products from the AI search, and pages and posts from your standard search. "
 "Standard results: the page your store shows without this plugin."
 
-#: admin/src/components/WidgetPanel.js:670
+#: admin/src/components/WidgetPanel.js:671
 msgid "After a search from the search field (Enter)"
 msgstr "After a search from the search field (Enter)"
 
-#: admin/src/components/WidgetPanel.js:674
+#: admin/src/components/WidgetPanel.js:675
 msgid ""
 "Choose standard results when another plugin builds this page, or when you "
 "keep your standard search."
@@ -1505,19 +1505,41 @@ msgstr ""
 "Choose standard results when another plugin builds this page, or when you "
 "keep your standard search."
 
-#: admin/src/components/WidgetPanel.js:692
+#: admin/src/components/WidgetPanel.js:693
 msgid "After \"Show all results\" in the AI search window"
 msgstr "After \"Show all results\" in the AI search window"
 
-#: admin/src/components/WidgetPanel.js:696
+#: admin/src/components/WidgetPanel.js:697
 msgid "AI results show the same products as the AI search window."
 msgstr "AI results show the same products as the AI search window."
 
-#: admin/src/components/WidgetPanel.js:719
+#: admin/src/components/WidgetPanel.js:717
+msgid "Show AI results in the search lists of your theme"
+msgstr "Show AI results in the search lists of your theme"
+
+#: admin/src/components/WidgetPanel.js:721
+msgid ""
+"Some themes, for example Jupiter X, do not use the standard list on the "
+"search results page. They search again and make their own list of products. "
+"That list shows only products whose name or description contains the exact "
+"words of the visitor. A small typo then shows \"No results\", although the "
+"AI search found products. When this setting is on, the lists of your theme "
+"show the same products as the AI search. Keep it on. Turn it off only if the "
+"search results page shows wrong products after you turn it on."
+msgstr ""
+"Some themes, for example Jupiter X, do not use the standard list on the "
+"search results page. They search again and make their own list of products. "
+"That list shows only products whose name or description contains the exact "
+"words of the visitor. A small typo then shows \"No results\", although the "
+"AI search found products. When this setting is on, the lists of your theme "
+"show the same products as the AI search. Keep it on. Turn it off only if the "
+"search results page shows wrong products after you turn it on."
+
+#: admin/src/components/WidgetPanel.js:735
 msgid "Add the AI search button"
 msgstr "Add the AI search button"
 
-#: admin/src/components/WidgetPanel.js:722
+#: admin/src/components/WidgetPanel.js:738
 msgid ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
@@ -1525,7 +1547,7 @@ msgstr ""
 "A button that opens the AI search. It shows only where you add it. Add it in "
 "one of these ways:"
 
-#: admin/src/components/WidgetPanel.js:729
+#: admin/src/components/WidgetPanel.js:745
 msgid ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
@@ -1533,7 +1555,7 @@ msgstr ""
 "Pages and posts in the block editor: click +, search for \"AI search "
 "button\" and add the block."
 
-#: admin/src/components/WidgetPanel.js:735
+#: admin/src/components/WidgetPanel.js:751
 msgid ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
@@ -1541,7 +1563,7 @@ msgstr ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
 
-#: admin/src/components/WidgetPanel.js:741
+#: admin/src/components/WidgetPanel.js:757
 msgid ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
@@ -1549,15 +1571,15 @@ msgstr ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
 
-#: admin/src/components/WidgetPanel.js:750
+#: admin/src/components/WidgetPanel.js:766
 msgid "Button styles and shortcode options"
 msgstr "Button styles and shortcode options"
 
-#: admin/src/components/WidgetPanel.js:757
+#: admin/src/components/WidgetPanel.js:773
 msgid "Icon and text: the icon and the label. This is the default."
 msgstr "Icon and text: the icon and the label. This is the default."
 
-#: admin/src/components/WidgetPanel.js:763
+#: admin/src/components/WidgetPanel.js:779
 msgid ""
 "Icon only: a small button with the icon. Visitors see the label when they "
 "point at the button, and screen readers read it."
@@ -1565,7 +1587,7 @@ msgstr ""
 "Icon only: a small button with the icon. Visitors see the label when they "
 "point at the button, and screen readers read it."
 
-#: admin/src/components/WidgetPanel.js:770
+#: admin/src/components/WidgetPanel.js:786
 msgid ""
 "Choose the style of each button in the block settings (Style). With the "
 "shortcode, add variant=\"icon\":"
@@ -1573,7 +1595,7 @@ msgstr ""
 "Choose the style of each button in the block settings (Style). With the "
 "shortcode, add variant=\"icon\":"
 
-#: admin/src/components/WidgetPanel.js:780
+#: admin/src/components/WidgetPanel.js:796
 msgid ""
 "One button with its own label: set Label in the block settings, or add it to "
 "the shortcode:"
@@ -1581,15 +1603,15 @@ msgstr ""
 "One button with its own label: set Label in the block settings, or add it to "
 "the shortcode:"
 
-#: admin/src/components/WidgetPanel.js:795
+#: admin/src/components/WidgetPanel.js:811
 msgid "Search window look"
 msgstr "Search window look"
 
-#: admin/src/components/WidgetPanel.js:800
+#: admin/src/components/WidgetPanel.js:816
 msgid "Widget theme"
 msgstr "Widget theme"
 
-#: admin/src/components/WidgetPanel.js:801
+#: admin/src/components/WidgetPanel.js:817
 msgid ""
 "The light or dark look of the search window. \"Auto\" follows the background "
 "of your store. The theme does not change the AI search button."
@@ -1597,43 +1619,43 @@ msgstr ""
 "The light or dark look of the search window. \"Auto\" follows the background "
 "of your store. The theme does not change the AI search button."
 
-#: admin/src/components/WidgetPanel.js:809
+#: admin/src/components/WidgetPanel.js:825
 msgid "Light"
 msgstr "Light"
 
-#: admin/src/components/WidgetPanel.js:813
+#: admin/src/components/WidgetPanel.js:829
 msgid "Dark"
 msgstr "Dark"
 
-#: admin/src/components/WidgetPanel.js:817
+#: admin/src/components/WidgetPanel.js:833
 msgid "Auto (match store background)"
 msgstr "Auto (match store background)"
 
-#: admin/src/components/WidgetPanel.js:833
+#: admin/src/components/WidgetPanel.js:849
 msgid "Accent colour"
 msgstr "Accent colour"
 
-#: admin/src/components/WidgetPanel.js:834
+#: admin/src/components/WidgetPanel.js:850
 msgid "Prices, links and the product under the pointer. The default is blue."
 msgstr "Prices, links and the product under the pointer. The default is blue."
 
-#: admin/src/components/WidgetPanel.js:842
+#: admin/src/components/WidgetPanel.js:858
 msgid "Background colour"
 msgstr "Background colour"
 
-#: admin/src/components/WidgetPanel.js:846
+#: admin/src/components/WidgetPanel.js:862
 msgid "The background of the search window. The default follows the theme."
 msgstr "The background of the search window. The default follows the theme."
 
-#: admin/src/components/WidgetPanel.js:854
+#: admin/src/components/WidgetPanel.js:870
 msgid "Text colour"
 msgstr "Text colour"
 
-#: admin/src/components/WidgetPanel.js:855
+#: admin/src/components/WidgetPanel.js:871
 msgid "The text of the search window. The default follows the theme."
 msgstr "The text of the search window. The default follows the theme."
 
-#: admin/src/components/WidgetPanel.js:862
+#: admin/src/components/WidgetPanel.js:878
 msgid ""
 "These colours apply to the light and the dark theme. Clear a colour to go "
 "back to the default. Make sure that the text and the accent are easy to read "
@@ -1643,57 +1665,57 @@ msgstr ""
 "back to the default. Make sure that the text and the accent are easy to read "
 "on the background. The preview shows the result."
 
-#: admin/src/components/WidgetPanel.js:874
+#: admin/src/components/WidgetPanel.js:890
 msgid "AI search button look"
 msgstr "AI search button look"
 
-#: admin/src/components/WidgetPanel.js:879
+#: admin/src/components/WidgetPanel.js:895
 msgid "Button label"
 msgstr "Button label"
 
-#: admin/src/components/WidgetPanel.js:880
+#: admin/src/components/WidgetPanel.js:896
 msgid "Leave empty to show \"AI search\" in the language of the visitor."
 msgstr "Leave empty to show \"AI search\" in the language of the visitor."
 
-#: admin/src/components/WidgetPanel.js:892
+#: admin/src/components/WidgetPanel.js:908
 msgid "Button colour"
 msgstr "Button colour"
 
-#: admin/src/components/WidgetPanel.js:918
+#: admin/src/components/WidgetPanel.js:934
 msgid "The default is blue. Clear the colour to go back to it."
 msgstr "The default is blue. Clear the colour to go back to it."
 
-#: admin/src/components/WidgetPanel.js:926
+#: admin/src/components/WidgetPanel.js:942
 msgid "Button text colour"
 msgstr "Button text colour"
 
-#: admin/src/components/WidgetPanel.js:955
+#: admin/src/components/WidgetPanel.js:971
 msgid "The default is white. Clear the colour to go back to it."
 msgstr "The default is white. Clear the colour to go back to it."
 
-#: admin/src/components/WidgetPanel.js:979
+#: admin/src/components/WidgetPanel.js:995
 msgid "Choose icon"
 msgstr "Choose icon"
 
-#: admin/src/components/WidgetPanel.js:996
+#: admin/src/components/WidgetPanel.js:1012
 msgid "Remove"
 msgstr "Remove"
 
-#: admin/src/components/WidgetPanel.js:1001
+#: admin/src/components/WidgetPanel.js:1017
 msgid ""
 "Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
 msgstr ""
 "Replaces the sparkle icon. A small square image, shown at 16 × 16 pixels."
 
-#: admin/src/components/WidgetPanel.js:1026
+#: admin/src/components/WidgetPanel.js:1042
 msgid "You have unsaved changes."
 msgstr "You have unsaved changes."
 
-#: admin/src/components/WidgetPanel.js:1039
+#: admin/src/components/WidgetPanel.js:1055
 msgid "Preview"
 msgstr "Preview"
 
-#: admin/src/components/WidgetPanel.js:1045
+#: admin/src/components/WidgetPanel.js:1061
 msgid "Simplified pictures. Open your store to try the real search."
 msgstr "Simplified pictures. Open your store to try the real search."
 

@@ -10,8 +10,8 @@ if (! defined('ABSPATH')) {
 
 /**
  * The number of products the store's standard WooCommerce search finds for a query, as if the
- * AI search were not there. A secondary query: the results-page takeover handles the main search
- * query only, so this one runs the standard keyword search of WordPress. A count is kept for
+ * AI search were not there. A secondary query outside a results page (the takeover acts only
+ * while a results page shows AI results), so this one runs the standard keyword search of WordPress. A count is kept for
  * an hour: the Dashboard asks for up to 20 queries on each visit, and a keyword search scans
  * the product texts. Another search plugin that hooks the WordPress search changes this count
  * the same way it changes the store's search.

@@ -52,6 +52,7 @@ class SettingsControllerTest extends TestCase
             'appinio_results_page' => true,
             'appinio_field_opens' => true,
             'appinio_show_all' => 'ai',
+            'appinio_theme_lists' => true,
             'appinio_widget_theme' => 'auto',
             'appinio_widget_accent_color' => '',
             'appinio_widget_background_color' => '',
@@ -82,6 +83,7 @@ class SettingsControllerTest extends TestCase
             'appinio_results_page' => 'false',
             'appinio_field_opens' => 'false',
             'appinio_show_all' => 'everything',
+            'appinio_theme_lists' => 'false',
             'appinio_widget_theme' => 'neon',
             'appinio_search_selector' => '<b>.search</b>',
             'appinio_button_label' => ' Find ',
@@ -99,6 +101,7 @@ class SettingsControllerTest extends TestCase
         self::assertSame('0', $this->options['appinio_results_page']);
         self::assertSame('0', $this->options['appinio_field_opens']);
         self::assertSame('ai', $this->options['appinio_show_all'], 'an unknown choice falls back to AI results');
+        self::assertSame('0', $this->options['appinio_theme_lists']);
         self::assertSame('light', $this->options['appinio_widget_theme']);
         self::assertSame('.search', $this->options['appinio_search_selector']);
         self::assertSame('Find', $this->options['appinio_button_label']);
