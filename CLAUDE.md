@@ -132,6 +132,16 @@ npm run test:e2e                       # Playwright, needs make up-wp (see tests
   a version that already shipped leaves wordpress.org serving the OLD bits while `release.yml`
   happily replaces the R2 zip with the new ones — the two channels silently disagree and the run is
   still green. The `v0.9.0` re-cuts in `CHANGELOG.md` predate approval and must not become a habit.
+- **Weekly compatibility check** (`compat-check.yml`, Monday 06:00 UTC + manual dispatch):
+  `.github/scripts/compat-versions.py` compares `Tested up to` (readme.txt) and `WC tested up to`
+  (main file) with the latest WordPress and WooCommerce, as major.minor, never lower. When one is
+  newer, the job pushes `chore/compat-wp-<wp>-wc-<wc>` (headers + an `[Unreleased]` bullet) and
+  opens an issue "Compatibility: WordPress <wp> / WooCommerce <wc>" with the compare link. It
+  does not open the pull request itself: the org does not let Actions create pull requests, and
+  a pull request by a person runs `test.yml` (Plugin Check uses the latest WordPress; the action
+  takes only `latest` or `trunk`). An issue with that title, open or closed, means the bump is
+  handled: the job does nothing. A branch without its issue (a run that failed after the push)
+  gets only the issue. Nothing is released.
 - **Dry run before any risky deploy**: `gh workflow run deploy-wordpress-org.yml --ref vX.Y.Z -f dry_run=true`
   builds `trunk/` and diffs it against SVN without committing.
 

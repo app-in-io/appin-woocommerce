@@ -6,6 +6,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **Weekly compatibility check** (`.github/workflows/compat-check.yml`, CI only). Every Monday
+  it compares `Tested up to` and `WC tested up to` with the latest WordPress and WooCommerce
+  (`.github/scripts/compat-versions.py`). When one is newer, it pushes a branch with the new
+  values and a CHANGELOG bullet and opens an issue with the link that opens the pull request.
+  It releases nothing. No plugin code changes.
+
 ## [1.6.1] - 2026-12-15
 
 ### Changed

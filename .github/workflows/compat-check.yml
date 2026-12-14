@@ -1,0 +1,86 @@
+name: Compatibility check
+
+# Every week: is there a newer WordPress or WooCommerce than `Tested up to` (readme.txt) and
+# `WC tested up to` (appinio-search.php) say? If so, push a branch with the new values and open
+# an issue with a "Create pull request" link. The org does not let Actions open pull requests,
+# and a pull request opened by a person runs the full test.yml (Plugin Check on the latest
+# WordPress included). Nothing is released: merge, then release a patch by hand.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: compat-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Tested up to
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      # No token in .git/config while the script runs: only the last step gets git credentials.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Compare with the latest WordPress and WooCommerce
+        id: versions
+        run: python3 .github/scripts/compat-versions.py --apply
+
+      - name: Push the branch and open an issue
+        if: steps.versions.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.versions.outputs.branch }}
+          WP: ${{ steps.versions.outputs.wp }}
+          WC: ${{ steps.versions.outputs.wc }}
+          SUMMARY: ${{ steps.versions.outputs.summary }}
+        run: |
+          title="Compatibility: WordPress $WP / WooCommerce $WC"
+
+          # The issue is the record of a bump, open or closed: one issue per version pair.
+          if gh issue list --state all --limit 100 --search "in:title $title" --json title \
+               --jq '.[].title' | grep -Fxq "$title"; then
+            echo "Issue \"$title\" exists already: nothing to do."
+            exit 0
+          fi
+
+          # A branch without an issue is left from a run that failed after the push: reuse it.
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            echo "Branch $BRANCH exists already: opening only the issue."
+          else
+            gh auth setup-git
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$BRANCH"
+            git add readme.txt appinio-search.php CHANGELOG.md
+            git commit -m "chore: compatibility bump ($SUMMARY)"
+            git push origin "$BRANCH"
+          fi
+
+          compare="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+          cat > "$RUNNER_TEMP/issue.md" <<EOF
+          A newer release is out: ${SUMMARY}.
+
+          The branch \`${BRANCH}\` has the new header value(s) and a CHANGELOG bullet under
+          \`[Unreleased]\`.
+
+          1. Open the pull request: ${compare}
+          2. Wait for CI. Plugin Check runs the plugin on the latest WordPress. CI does not load
+             WooCommerce: check the demo store by hand after a WooCommerce bump.
+          3. Merge the pull request.
+          4. Release a patch version: move \`[Unreleased]\` into the version section of
+             CHANGELOG.md and add the \`= x.y.z =\` entry to the readme.txt changelog first.
+             WordPress.org shows the new value only after a release.
+          5. Close this issue.
+
+          Opened by the weekly compatibility check (\`.github/workflows/compat-check.yml\`).
+          EOF
+
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
