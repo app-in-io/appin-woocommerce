@@ -85,8 +85,8 @@ msgid ""
 "Appinio sent an answer the plugin cannot read. Please try again or write to "
 "support@app-in.io."
 msgstr ""
-"Appinio stuurde een antwoord dat de plugin niet kan lezen. Probeer het "
-"opnieuw of schrijf naar support@app-in.io."
+"Appinio heeft een antwoord verzonden dat de plugin niet kan lezen. Probeer "
+"het opnieuw of schrijf naar support@app-in.io."
 
 #: src/Rest/BillingController.php:41
 msgid "Could not load your plan. Please try again in a moment."
@@ -429,7 +429,7 @@ msgid ""
 "Appinio adds an AI search to your store. Shoppers describe what they need in "
 "their own words, and the search finds the right products."
 msgstr ""
-"Appinio voegt AI-zoeken toe aan je winkel. Klanten beschrijven in hun eigen "
+"Appinio voegt AI-zoeken toe aan je winkel. Shoppers beschrijven in hun eigen "
 "woorden wat ze nodig hebben, en AI-zoeken vindt de juiste producten."
 
 #: admin/src/components/ConnectForm.js:133
@@ -487,7 +487,7 @@ msgstr "Annuleren"
 
 #: admin/src/components/ConnectForm.js:204
 msgid "To send the code, agree to the terms above."
-msgstr "Ga hierboven akkoord met de voorwaarden om de code te versturen."
+msgstr "Ga hierboven akkoord met de voorwaarden om de code te verzenden."
 
 #: admin/src/components/ConnectForm.js:212
 msgid "Did Appinio support give you a secret key?"
@@ -521,7 +521,7 @@ msgstr "Verifiëren & koppelen"
 #. translators: %d: seconds until a new code can be requested.
 #: admin/src/components/ConnectForm.js:270
 msgid "Resend code (%d s)"
-msgstr "Code opnieuw versturen (%d s)"
+msgstr "Code opnieuw verzenden (%d s)"
 
 #: admin/src/components/ConnectForm.js:276
 msgid "Resend code"
@@ -535,7 +535,7 @@ msgstr "E-mail wijzigen / opnieuw beginnen"
 msgid "To resend the code, start over and agree to the terms again."
 msgstr ""
 "Begin opnieuw en ga opnieuw akkoord met de voorwaarden om de code opnieuw te "
-"versturen."
+"verzenden."
 
 #: admin/src/components/ConnectForm.js:304
 msgid ""
@@ -790,8 +790,7 @@ msgid ""
 msgstr ""
 "Gevonden met AI-zoeken: de producten op je resultatenpagina, of in het "
 "zoekvenster (maximaal 6) als niemand de resultatenpagina opende. Gevonden "
-"met WooCommerce-zoeken: wat de standaardzoekfunctie van je winkel vandaag "
-"vindt."
+"met WooCommerce-zoeken: wat het standaard zoeken van je winkel vandaag vindt."
 
 #: admin/src/components/SearchAnalytics.js:261
 #: admin/src/components/SearchAnalytics.js:353
@@ -882,8 +881,8 @@ msgid ""
 "The search found no matching products for these queries. Shoppers may have "
 "seen suggested products instead."
 msgstr ""
-"De zoekfunctie vond geen passende producten voor deze zoektermen. Klanten "
-"zagen mogelijk wel voorgestelde producten."
+"Voor deze zoektermen zijn geen passende producten gevonden. Shoppers zagen "
+"mogelijk wel voorgestelde producten."
 
 #: admin/src/components/SearchAnalytics.js:538
 msgid "Searches without a click"
@@ -891,7 +890,7 @@ msgstr "Zoekopdrachten zonder klik"
 
 #: admin/src/components/SearchAnalytics.js:542
 msgid "These searches showed products, but no shopper clicked one."
-msgstr "Deze zoekopdrachten toonden producten, maar geen klant klikte erop."
+msgstr "Deze zoekopdrachten toonden producten, maar geen shopper klikte erop."
 
 #: admin/src/components/SearchAnalytics.js:548
 msgid "Products shown"
@@ -917,10 +916,10 @@ msgid ""
 "products that are not published."
 msgstr ""
 "De instelling \"Producten automatisch synchroniseren\" staat uit. Daardoor "
-"zijn producten die je niet meer publiceert of hebt verwijderd in de "
-"zoekfunctie gebleven, en klanten vinden ze nog. Zet de instelling aan en "
-"synchroniseer alle producten: de synchronisatie verwijdert ook de producten "
-"die niet gepubliceerd zijn."
+"zijn producten die je niet meer publiceert of hebt verwijderd in AI-zoeken "
+"gebleven, en shoppers vinden ze nog. Zet de instelling aan en synchroniseer "
+"alle producten: de synchronisatie verwijdert ook de producten die niet "
+"gepubliceerd zijn."
 
 #: admin/src/components/StatusLine.js:56
 msgid "Turn the setting on and sync all products"
@@ -931,8 +930,8 @@ msgid ""
 "Shoppers can still find products that are no longer published. Sync all "
 "products: the sync also removes them from the search."
 msgstr ""
-"Klanten vinden nog producten die niet meer gepubliceerd zijn. Synchroniseer "
-"alle producten: de synchronisatie verwijdert ze ook uit de zoekfunctie."
+"Shoppers vinden nog producten die niet meer gepubliceerd zijn. Synchroniseer "
+"alle producten: de synchronisatie verwijdert ze ook uit AI-zoeken."
 
 #: admin/src/components/StatusLine.js:86
 msgid ""
@@ -952,7 +951,7 @@ msgstr ""
 msgid ""
 "The AI search works. Shoppers can find all %s of your published products."
 msgstr ""
-"AI-zoeken werkt. Klanten vinden alle %s gepubliceerde producten van je "
+"AI-zoeken werkt. Shoppers vinden alle %s gepubliceerde producten van je "
 "winkel."
 
 #: admin/src/components/StatusLine.js:109
@@ -999,8 +998,8 @@ msgid ""
 "Shoppers can find %1$s of your %2$s published products. The other products "
 "are not in the AI search yet."
 msgstr ""
-"Klanten vinden %1$s van je %2$s gepubliceerde producten. De andere producten "
-"staan nog niet in AI-zoeken."
+"Shoppers vinden %1$s van je %2$s gepubliceerde producten. De andere "
+"producten staan nog niet in AI-zoeken."
 
 #: admin/src/components/StatusLine.js:168
 msgid ""
@@ -1074,8 +1073,8 @@ msgid ""
 "Includes %s searches a month. When all are used, the AI search can stop "
 "until the counts start again."
 msgstr ""
-"Bevat %s zoekopdrachten per maand. Als ze allemaal gebruikt zijn, kan de AI-"
-"zoekfunctie stoppen tot de telling opnieuw begint."
+"Bevat %s zoekopdrachten per maand. Als ze allemaal gebruikt zijn, kan AI-"
+"zoeken stoppen tot de telling opnieuw begint."
 
 #: admin/src/components/SubscriptionTab.js:277
 msgid "The last payment failed. Update your payment method to keep the plan."
@@ -1193,8 +1192,8 @@ msgid ""
 "The plugin sends your published products to Appinio, so shoppers can find "
 "them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
-"De plugin verzendt je gepubliceerde producten naar Appinio, zodat klanten ze "
-"met AI-zoeken kunnen vinden. Concepten, privéproducten en producten in de "
+"De plugin verzendt je gepubliceerde producten naar Appinio, zodat shoppers "
+"ze met AI-zoeken kunnen vinden. Concepten, privéproducten en producten in de "
 "prullenbak worden nooit verzonden."
 
 #. translators: %s: number of products.
@@ -1209,7 +1208,7 @@ msgid ""
 "Sends all published products again. Use it after a large import, or when "
 "products are missing in the search."
 msgstr ""
-"Stuurt alle gepubliceerde producten opnieuw. Gebruik dit na een grote "
+"Verzendt alle gepubliceerde producten opnieuw. Gebruik dit na een grote "
 "import, of als er producten ontbreken in de zoekresultaten."
 
 #: admin/src/components/SyncPanel.js:191
@@ -1407,7 +1406,7 @@ msgstr ""
 
 #: admin/src/components/WidgetPanel.js:381
 msgid "How the search works now"
-msgstr "Zo werkt de zoekfunctie nu"
+msgstr "Zo werkt zoeken nu"
 
 #: admin/src/components/WidgetPanel.js:499
 msgid "AI results"
@@ -1618,7 +1617,7 @@ msgid ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
 msgstr ""
-"Klassieke editor, widgetgebieden en paginabouwers: plak deze shortcode waar "
+"Klassieke editor, widget gebieden en paginabouwers: plak deze shortcode waar "
 "de knop moet komen."
 
 #: admin/src/components/WidgetPanel.js:766
@@ -1770,8 +1769,7 @@ msgstr "Voorbeeld"
 #: admin/src/components/WidgetPanel.js:1061
 msgid "Simplified pictures. Open your store to try the real search."
 msgstr ""
-"Vereenvoudigde afbeeldingen. Open je winkel om de echte zoekfunctie te "
-"proberen."
+"Vereenvoudigde afbeeldingen. Open je winkel om het echte zoeken te proberen."
 
 #: admin/src/components/Wizard.js:44
 msgid "Could not start the sync."

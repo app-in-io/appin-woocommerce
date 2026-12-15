@@ -1177,7 +1177,8 @@ msgid ""
 "them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
 "Плагін надсилає ваші опубліковані товари в Appinio, щоб покупці знаходили їх "
-"через ШІ-пошук. Чернетки, приватні та видалені товари ніколи не надсилаються."
+"через ШІ-пошук. Чернетки, приватні товари й товари в кошику ніколи не "
+"надсилаються."
 
 #. translators: %s: number of products.
 #: admin/src/components/SyncPanel.js:163
@@ -1584,8 +1585,8 @@ msgid ""
 "The header of a block theme: go to Appearance → Editor, open the header and "
 "add the block \"AI search button\"."
 msgstr ""
-"Шапка блокової теми: перейдіть у Зовнішній вигляд → Редактор, відкрийте "
-"шапку й додайте блок «Кнопка ШІ-пошуку»."
+"Хедер блокової теми: перейдіть у Вигляд → Редактор, відкрийте хедер і "
+"додайте блок «Кнопка ШІ-пошуку»."
 
 #: admin/src/components/WidgetPanel.js:757
 msgid ""

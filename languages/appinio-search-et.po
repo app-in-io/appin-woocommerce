@@ -172,7 +172,7 @@ msgid ""
 "store. Write to support@app-in.io to add more."
 msgstr ""
 "Sinu Appinio kontol on juba pood. Iga tellimus katab ühe poe. Rohkemate "
-"lisamiseks kirjuta aadressil support@app-in.io."
+"lisamiseks kirjuta aadressile support@app-in.io."
 
 #: src/Rest/ConnectController.php:126
 msgid ""
@@ -202,7 +202,7 @@ msgid ""
 "app). Write to support@app-in.io."
 msgstr ""
 "Seda poodi haldab teine Appinio integratsioon (näiteks Shopify rakendus). "
-"Kirjuta aadressil support@app-in.io."
+"Kirjuta aadressile support@app-in.io."
 
 #: src/Rest/RestController.php:73
 msgid ""
@@ -215,7 +215,7 @@ msgstr ""
 msgid ""
 "Your Appinio account or this store is paused. Write to support@app-in.io."
 msgstr ""
-"Sinu Appinio konto või see pood on peatatud. Kirjuta aadressil support@app-"
+"Sinu Appinio konto või see pood on peatatud. Kirjuta aadressile support@app-"
 "in.io."
 
 #: src/Rest/RestController.php:81
@@ -227,7 +227,7 @@ msgstr ""
 msgid ""
 "Appinio refused the request. Please try again or write to support@app-in.io."
 msgstr ""
-"Appinio lükkas päringu tagasi. Proovi uuesti või kirjuta aadressil "
+"Appinio lükkas päringu tagasi. Proovi uuesti või kirjuta aadressile "
 "support@app-in.io."
 
 #: src/Rest/SyncController.php:49
@@ -285,7 +285,7 @@ msgid ""
 "%1$s: more searches and AI answers, %2$s a month. Stripe takes the payment "
 "and asks for your billing address and VAT number."
 msgstr ""
-"%1$s: rohkem otsinguid ja AI vastuseid, %2$s kuus. Makse võtab vastu Stripe, "
+"%1$s: rohkem otsinguid ja AI-vastuseid, %2$s kuus. Makse võtab vastu Stripe, "
 "kes küsib sinu arveldusaadressi ja käibemaksukohustuslase numbrit."
 
 #. translators: %s: plan name.
@@ -294,7 +294,7 @@ msgid ""
 "%s: more searches and AI answers. Stripe takes the payment and asks for your "
 "billing address and VAT number."
 msgstr ""
-"%s: rohkem otsinguid ja AI vastuseid. Makse võtab vastu Stripe, kes küsib "
+"%s: rohkem otsinguid ja AI-vastuseid. Makse võtab vastu Stripe, kes küsib "
 "sinu arveldusaadressi ja käibemaksukohustuslase numbrit."
 
 #. translators: %s: plan name.
@@ -325,13 +325,13 @@ msgid ""
 msgstr ""
 "Stripe avaneb sellel vahekaardil. Seal on sinu kaart, arved ja tühistamine. "
 "Tühistatud pakett jääb aktiivseks makstud kuu lõpuni. Arveldusaadressi või "
-"käibemaksukohustuslase numbri muutmiseks kirjuta aadressil %s."
+"käibemaksukohustuslase numbri muutmiseks kirjuta aadressile %s."
 
 #. translators: %s: support email address.
 #: admin/src/components/BillingSection.js:188
 msgid "Your plan is managed by Appinio support. Write to %s to change it."
 msgstr ""
-"Sinu paketti haldab Appinio tugi. Selle muutmiseks kirjuta aadressil %s."
+"Sinu paketti haldab Appinio tugi. Selle muutmiseks kirjuta aadressile %s."
 
 #: admin/src/components/BillingSection.js:220
 msgid "Could not load your plan. Please reload the page in a moment."
@@ -463,7 +463,7 @@ msgstr "Saada kood"
 #: admin/src/components/SubscriptionTab.js:510
 #: admin/src/components/SyncPanel.js:256
 msgid "Cancel"
-msgstr "Loobu"
+msgstr "Tühista"
 
 #: admin/src/components/ConnectForm.js:204
 msgid "To send the code, agree to the terms above."
@@ -487,7 +487,7 @@ msgstr ""
 "Saatsime 6-kohalise koodi aadressile %1$s. Kui see pood oli varem "
 "registreeritud, saab koodi ainult aadress, millega see registreeriti. Koodi "
 "pole mõne minuti pärast ikka veel? Kontrolli rämpsposti kausta, kasuta "
-"aadressi, millega registreerusid, või kirjuta aadressil %2$s."
+"aadressi, millega registreerusid, või kirjuta aadressile %2$s."
 
 #: admin/src/components/ConnectForm.js:244
 msgid "Verification code"
@@ -590,11 +590,11 @@ msgstr "Sünkrooni kõik tooted"
 
 #: admin/src/components/LlmSection.js:69
 msgid "Could not load the AI provider."
-msgstr "AI teenusepakkujat ei õnnestunud laadida."
+msgstr "AI-teenusepakkujat ei õnnestunud laadida."
 
 #: admin/src/components/LlmSection.js:108
 msgid "Could not save the AI provider."
-msgstr "AI teenusepakkujat ei õnnestunud salvestada."
+msgstr "AI-teenusepakkujat ei õnnestunud salvestada."
 
 #: admin/src/components/LlmSection.js:122
 msgid ""
@@ -610,12 +610,12 @@ msgstr ""
 
 #: admin/src/components/LlmSection.js:133
 msgid "AI provider saved."
-msgstr "AI teenusepakkuja salvestatud."
+msgstr "AI-teenusepakkuja salvestatud."
 
 #: admin/src/components/LlmSection.js:139
 #: admin/src/components/SubscriptionTab.js:329
 msgid "AI provider"
-msgstr "AI teenusepakkuja"
+msgstr "AI-teenusepakkuja"
 
 #: admin/src/components/LlmSection.js:144
 msgid "Appinio AI (included in the plan)"
@@ -685,7 +685,7 @@ msgstr "Sinu Azure OpenAI ressursi https-aadress."
 
 #: admin/src/components/LlmSection.js:249
 msgid "API version"
-msgstr "API versioon"
+msgstr "API-versioon"
 
 #: admin/src/components/LlmSection.js:256
 msgid "Leave empty for the default version."
@@ -693,7 +693,7 @@ msgstr "Jäta tühjaks, et kasutada vaikimisi versiooni."
 
 #: admin/src/components/LlmSection.js:275
 msgid "Save AI provider"
-msgstr "Salvesta AI teenusepakkuja"
+msgstr "Salvesta AI-teenusepakkuja"
 
 #: admin/src/components/SearchAnalytics.js:37
 msgid "No comparison: search data is kept for 3 months."
@@ -1570,7 +1570,7 @@ msgid ""
 "Classic editor, widget areas and page builders: paste this shortcode where "
 "the button goes."
 msgstr ""
-"Klassikaline redaktor, vidinaalad ja lehekoostajad: kleebi see lühikood "
+"Klassikaline redaktor, moodulialad ja lehekoostajad: kleebi see lühikood "
 "sinna, kus nupp peab olema."
 
 #: admin/src/components/WidgetPanel.js:766
@@ -1676,7 +1676,7 @@ msgstr "Nupu tekst"
 
 #: admin/src/components/WidgetPanel.js:896
 msgid "Leave empty to show \"AI search\" in the language of the visitor."
-msgstr "Jäta tühjaks, et näidata külastaja keeles „AI search“."
+msgstr "Jäta tühjaks, et näidata külastaja keeles „AI-otsing“."
 
 #: admin/src/components/WidgetPanel.js:908
 msgid "Button colour"
@@ -1711,7 +1711,7 @@ msgstr ""
 
 #: admin/src/components/WidgetPanel.js:1042
 msgid "You have unsaved changes."
-msgstr "Teil on salvestamata muudatusi."
+msgstr "Sul on salvestamata muudatusi."
 
 #: admin/src/components/WidgetPanel.js:1055
 msgid "Preview"
