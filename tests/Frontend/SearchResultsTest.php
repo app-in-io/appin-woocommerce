@@ -132,6 +132,28 @@ class SearchResultsTest extends TestCase
         $this->searchResultsWithNative([])->takeover($query);
     }
 
+    public function test_show_all_link_shows_only_the_ai_products_on_the_product_results_page(): void
+    {
+        // The link of the AI search window is a product search (post_type=product).
+        Functions\when('get_option')->alias(static fn (string $key, mixed $default = false): mixed => match ($key) {
+            'appinio_show_all' => 'ai',
+            'appinio_api_key' => 'sk_test',
+            default => $default,
+        });
+        $this->stubSearchResponse('{"results":[{"id":"7"},{"id":"5"}]}');
+
+        $query = $this->passingQuery('warm hody for kids', fromWidget: true, postType: 'product');
+
+        // The native product query stays (WooCommerce visibility, filters, its template):
+        // only the AI products in AI order, no posts or pages merged, post_type kept.
+        $query->shouldReceive('set')->with('appinio_ai_used', true)->once();
+        $query->shouldReceive('set')->with('post__in', [7, 5])->once();
+        $query->shouldReceive('set')->with('orderby', 'post__in')->once();
+        $query->shouldNotReceive('set')->with('post_type', Mockery::any());
+
+        $this->searchResultsWithNative([99])->takeover($query);
+    }
+
     public function test_show_all_link_shows_standard_results_when_the_owner_chose_them(): void
     {
         // Search form: AI results. Show all results: standard results.
@@ -683,15 +705,15 @@ class SearchResultsTest extends TestCase
     /**
      * A WP_Query mock that clears every context guard, with the given search term.
      */
-    private function passingQuery(string $term, bool $fromWidget = false, int $paged = 0): Mockery\MockInterface
+    private function passingQuery(string $term, bool $fromWidget = false, int $paged = 0, string $postType = ''): Mockery\MockInterface
     {
         $query = Mockery::mock('WP_Query');
         $query->allows('is_main_query')->andReturn(true);
         $query->allows('is_search')->andReturn(true);
         $query->allows('get')->with(SearchResults::FROM_WIDGET)->andReturn($fromWidget ? '1' : '');
         $query->allows('get')->with('s')->andReturn($term);
-        // Generic (non-product) context.
-        $query->allows('get')->with('post_type')->andReturn('');
+        // '' = generic (non-product) context; 'product' = a product search.
+        $query->allows('get')->with('post_type')->andReturn($postType);
         $query->allows('get')->with('product_cat')->andReturn('');
         $query->allows('get')->with('product_tag')->andReturn('');
         $query->allows('get')->with('paged')->andReturn($paged);

@@ -232,9 +232,29 @@ class SearchWidgetTest extends TestCase
         $output = ob_get_clean();
 
         // Permalink-aware URL from get_search_link(), with the widget's {query} placeholder
-        // preserved (esc_url must not have encoded the braces), and the flag that tells the
-        // results page the visitor came from the AI search window.
-        self::assertStringContainsString('show-all-url="https://store.test/?s={query}&appinio_all=1"', $output);
+        // preserved (esc_url must not have encoded the braces), the product search, so
+        // WooCommerce renders its product results page, and the flag that tells the results
+        // page the visitor came from the AI search window.
+        self::assertStringContainsString('show-all-url="https://store.test/?s={query}&post_type=product&appinio_all=1"', $output);
+    }
+
+    public function test_render_element_show_all_url_keeps_pretty_search_permalinks(): void
+    {
+        Functions\when('get_option')->alias(fn ($key, $default = '') => match ($key) {
+            'appinio_public_key' => 'pk_live_abc123',
+            'appinio_search_selector' => '',
+            default => $default,
+        });
+
+        Functions\when('esc_attr')->returnArg();
+        Functions\when('is_product_category')->justReturn(false);
+        Functions\when('get_search_link')->alias(static fn ($query) => 'https://store.test/search/' . $query . '/');
+
+        ob_start();
+        (new SearchWidget)->renderElement();
+        $output = (string) ob_get_clean();
+
+        self::assertStringContainsString('show-all-url="https://store.test/search/{query}/?post_type=product&appinio_all=1"', $output);
     }
 
     public function test_render_element_show_all_url_falls_back_when_token_mangled(): void
@@ -258,7 +278,7 @@ class SearchWidgetTest extends TestCase
         $output = ob_get_clean();
 
         // Falls back to the always-valid plain ?s= form so {query} is never lost.
-        self::assertStringContainsString('show-all-url="https://store.test/?s={query}&appinio_all=1"', $output);
+        self::assertStringContainsString('show-all-url="https://store.test/?s={query}&post_type=product&appinio_all=1"', $output);
     }
 
     public function test_render_element_binds_no_search_field_when_the_owner_keeps_the_standard_search(): void
