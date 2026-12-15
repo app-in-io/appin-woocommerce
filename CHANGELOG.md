@@ -6,6 +6,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-16
+
+### Changed
+
+- **Demo video on the WordPress.org listing.** The Description in `readme.txt` gets the 46-second
+  demo (https://www.youtube.com/watch?v=Cih96MxnYpU) on a line of its own, so WordPress.org embeds
+  the player. WordPress.org reads the readme of the stable tag, so the video needs a release.
+  No code change.
+
 ## [1.7.0] - 2026-12-15
 
 ### Added

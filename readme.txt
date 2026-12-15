@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,10 @@ Found a bug or have an idea? Tell us on [GitHub](https://github.com/app-in-io/ap
 AppIn Search connects your WooCommerce store to AppIn AI Search — semantic, typo-tolerant product search that understands what shoppers *mean*, not just the keywords they type. It also speaks 100+ languages out of the box, including true cross-language search: a query typed in one language finds products described in another.
 
 Everything happens inside WordPress. Install the plugin, enter your email and the code we send you, and the setup wizard does the rest: it creates your free AppIn account, sets up the keys, sends your products and turns on the AI search. You do not have to visit another website.
+
+See it on a demo store (46 seconds):
+
+https://www.youtube.com/watch?v=Cih96MxnYpU
 
 The plugin does three things:
 
@@ -222,6 +226,9 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.7.1 =
+* Readme: a demo video.
+
 = 1.7.0 =
 * New: "Show all results" in the AI search window can show the number of products, for example "Show all results (8)", when the search is certain of it. It shows on stores with WPML or Polylang, with "AI results", when WooCommerce does not hide out-of-stock products.
 
@@ -300,6 +307,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Readme: a demo video.
 
 = 1.7.0 =
 "Show all results" can show the number of products.
