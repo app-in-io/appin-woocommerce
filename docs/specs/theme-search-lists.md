@@ -1,5 +1,5 @@
 # Spec: AI results in the theme's own search lists
-Status: Implemented
+Status: Implemented (1.6.0; Amendment 1 in 1.6.2)
 
 ## Context & Goal
 pedale.ch (theme Jupiter X) shows "no result found" for `kalo frida` on its search
@@ -30,8 +30,9 @@ FR-3: When the setting is on and the page's main query was taken over (the exist
       searchable types when it chose none or `any`) and its own size (`-1` = all
       matches, else 50).
       Left alone (review 2026-12-14):
-      - a query with `suppress_filters` (the default of `get_posts()`): `posts_search`
-        does not run for it, so its keyword match would cut the AI products down;
+      - ~~a query with `suppress_filters` (the default of `get_posts()`): `posts_search`
+        does not run for it, so its keyword match would cut the AI products down;~~
+        replaced by FR-7 (Amendment 1);
       - a list that cannot hold products (its post types name no `product`, `any` or
         none).
 FR-4: One AI call per page load: the products are kept in memory per term, language
@@ -63,7 +64,7 @@ AC-5: The native lookup query is not taken over.
 AC-6: An explicit `post_type` array of the theme is kept.
 AC-7: The setting is on by default, saved and read through REST; the admin toggle
       stores the option.
-AC-8: A query with `suppress_filters` → untouched.
+AC-8: ~~A query with `suppress_filters` → untouched.~~ Replaced by AC-14…AC-17 (Amendment 1).
 AC-9: A theme list without products → untouched.
 AC-10: A merged theme list looks up its own post types and size.
 AC-11: A category search page and a theme list without a category → one API call.
@@ -73,3 +74,51 @@ AC-13: The plugin's native lookup carries the marker (regression guard against r
 ## Open assumption
 Jupiter X passes the page's term to its own query. Its template could not be read in
 full. Check on pedale.ch after the release.
+
+## Amendment 1 (2026-12-15): theme lists from `get_posts()`
+
+### Context
+On pedale.ch, `/search/kalo/` shows the AI products in the theme's own product list, but the
+page has the "no results" layout: full width, no sidebar, no "New search" and no "Search
+results for", body class `search-no-results`, and the block "Whoops, no result found!".
+Jupiter X picks this layout with `jupiterx_search_has_result()`
+(`lib/templates/fragments/search.php:21`, Jupiter X Lite 2.0.9). That function is a
+`get_posts()` with the page term, the theme's post types and `posts_per_page => -1`.
+`get_posts()` sets `suppress_filters`, and FR-3 left such a query alone. So the keyword
+search finds nothing on a typo, and the theme picks the "no results" layout. The theme calls
+the function 4 times per page (body class, "New search", title, layout).
+
+### Functional requirements
+FR-7: Replaces the `suppress_filters` exception of FR-3. A theme search list with
+      `suppress_filters` and the page's term also gets the AI products, by the rules of FR-3
+      (post types kept; merged with the native non-product matches of its own post types and
+      size; product-scoped → only `post__in` and the order). `posts_search` does not run for
+      this query, so the plugin also sets its `s` to `''`: WordPress then builds no keyword
+      clause (`WP_Query::get_posts()` builds the search clause only when `s` is not empty
+      after `pre_get_posts`). A list without products, another term, the setting off or a
+      failed AI call → untouched, as before.
+FR-8: A theme list without `suppress_filters` keeps its `s`: the `posts_search` nullify
+      covers it (no change).
+FR-9: The native non-product lookup is kept in memory per term, post types and size for the
+      page load, so a list that the theme runs again does not search again.
+
+### Non-goals
+- No Jupiter X code.
+- No change to what the main query finds. Its native lookup goes through the memory of FR-9,
+  with the same term, post types and size.
+- No change to the admin text (it describes the setting in general terms) or translations.
+
+### Acceptance criteria
+AC-14: A `suppress_filters` list with the page term → `appinio_ai_used`, `post__in` = the AI
+       ids, `orderby` = `post__in`, `s` = `''`.
+AC-15: A `suppress_filters` list, setting off → untouched.
+AC-16: A `suppress_filters` list with another term → untouched.
+AC-17: A `suppress_filters` list after a failed AI call → untouched.
+AC-18: A `WP_Query` list (no `suppress_filters`) → `s` is not changed.
+AC-19: The same native lookup asked twice on one page → one native query.
+
+### Open assumption
+pedale.ch runs the paid Jupiter X, not Jupiter X Lite. The live markup matches the Lite hooks
+(`jupiterx_no_post`, layout `c` = `col-lg-12`, the "New search" block). Check on pedale.ch
+after the release: `/search/kalo/` has the body class `search-results`, the sidebar and
+"New search".
