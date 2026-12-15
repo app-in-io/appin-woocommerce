@@ -13,6 +13,25 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
   (`.github/scripts/compat-versions.py`). When one is newer, it pushes a branch with the new
   values and a CHANGELOG bullet and opens an issue with the link that opens the pull request.
   It releases nothing. No plugin code changes.
+- **Swiss German translation** (`languages/appinio-search-de_CH.po`, "Sie"). It is the
+  de_DE_formal text with the replacements of the de_CH team's converter: "ss" for "ß" and «»
+  for „“. The de_CH team does not translate by hand: it converts de_DE
+  (de-ch.wordpress.org, "de_CH PO Converter Update").
+
+### Fixed
+
+- **Translations follow the locale rules.** A check against the glossary and style guide of
+  each WordPress translation team found 56 strings to fix:
+  - nl_NL (18): "shopper" for shopper, "zoeken" and "AI-zoeken" for search, "verzenden" for
+    send, "widget gebieden", and "heeft een antwoord verzonden".
+  - de_DE (8) and de_DE_formal (9): a non-breaking space before "%", "und" in place of "&",
+    "Individueller CSS-Selektor". In de_DE_formal, the plugin description used "du"; it now
+    uses "Sie".
+  - et (19): "Sul" in place of the formal "Teil", "AI-otsing", "kirjuta aadressile",
+    "moodulialad", "Tühista" for Cancel, and hyphens in "AI-teenusepakkuja", "AI-vastuseid",
+    "API-versioon".
+  - uk (2): "Хедер" and "Вигляд" (the core name of the Appearance menu), and "товари в
+    кошику" for trashed products.
 
 ## [1.6.1] - 2026-12-15
 

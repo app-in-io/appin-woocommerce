@@ -34,8 +34,8 @@ msgid ""
 "Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk "
 "sync."
 msgstr ""
-"Synchronisiere WooCommerce-Produkte mit der Appinio-KI-Suche. Echtzeit-Hooks "
-"+ Massensynchronisierung."
+"Synchronisieren Sie WooCommerce-Produkte mit der Appinio-KI-Suche. Echtzeit-"
+"Hooks + Massensynchronisierung."
 
 #. Author of the plugin
 #: appinio-search.php
@@ -60,7 +60,7 @@ msgstr ""
 msgid ""
 "Appinio Search: your store has used more than 80% of its monthly allowance."
 msgstr ""
-"Appinio Search: Ihr Shop hat mehr als 80% seines monatlichen Kontingents "
+"Appinio Search: Ihr Shop hat mehr als 80 % seines monatlichen Kontingents "
 "verbraucht."
 
 #: src/Admin/QuotaNotice.php:52
@@ -286,7 +286,7 @@ msgstr "Sync-Einstellungen"
 
 #: admin/src/App.js:137
 msgid "Plan & account"
-msgstr "Tarif & Konto"
+msgstr "Tarif und Konto"
 
 #: admin/src/App.js:138
 msgid "Widget"
@@ -525,7 +525,7 @@ msgstr "Bestätigungscode"
 
 #: admin/src/components/ConnectForm.js:259
 msgid "Verify & connect"
-msgstr "Bestätigen & verbinden"
+msgstr "Bestätigen und verbinden"
 
 #. translators: %d: seconds until a new code can be requested.
 #: admin/src/components/ConnectForm.js:270
@@ -739,12 +739,12 @@ msgstr "In den vorherigen %d Tagen gab es keine Suchen zum Vergleich."
 #. translators: 1: percent, 2: number of days.
 #: admin/src/components/SearchAnalytics.js:66
 msgid "%1$s%% more searches than in the previous %2$d days"
-msgstr "%1$s %% mehr Suchen als in den vorherigen %2$d Tagen"
+msgstr "%1$s %% mehr Suchen als in den vorherigen %2$d Tagen"
 
 #. translators: 1: percent, 2: number of days.
 #: admin/src/components/SearchAnalytics.js:75
 msgid "%1$s%% fewer searches than in the previous %2$d days"
-msgstr "%1$s %% weniger Suchen als in den vorherigen %2$d Tagen"
+msgstr "%1$s %% weniger Suchen als in den vorherigen %2$d Tagen"
 
 #. translators: %d: number of days.
 #: admin/src/components/SearchAnalytics.js:84
@@ -1106,7 +1106,7 @@ msgstr "Die meisten Shops ändern diese Einstellungen nie."
 
 #: admin/src/components/SubscriptionTab.js:335
 msgid "Account & keys"
-msgstr "Konto & Schlüssel"
+msgstr "Konto und Schlüssel"
 
 #: admin/src/components/SubscriptionTab.js:342
 msgid "New keys are saved. The old keys no longer work."
@@ -1271,7 +1271,7 @@ msgstr "%1$s verbraucht, %2$s"
 #. translators: 1: amount used, 2: monthly limit, 3: percent used.
 #: admin/src/components/UsageBars.js:35
 msgid "%1$s of %2$s (%3$s%%)"
-msgstr "%1$s von %2$s (%3$s%%)"
+msgstr "%1$s von %2$s (%3$s %%)"
 
 #: admin/src/components/UsageBars.js:73 admin/src/components/UsageBars.js:93
 msgid "unlimited"
@@ -1528,7 +1528,7 @@ msgstr "Automatisch finden"
 
 #: admin/src/components/WidgetPanel.js:625
 msgid "Custom CSS selector"
-msgstr "Eigener CSS-Selektor"
+msgstr "Individueller CSS-Selektor"
 
 #: admin/src/components/WidgetPanel.js:637
 msgid "CSS selector"
