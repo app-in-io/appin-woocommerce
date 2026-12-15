@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,11 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.6.2 =
+* Fixed: with themes such as Jupiter X, the search results page keeps the theme's normal look (title, sidebar, "New search") when the AI search finds products that the exact words do not. Before, a small typo showed the AI products in the theme's "No results" layout.
+* Fixed: translations follow the rules of each WordPress translation team (Dutch, German, Estonian, Ukrainian).
+* New: Swiss German translation.
+
 = 1.6.1 =
 * Readme: plans and prices.
 
@@ -288,6 +293,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+The search results page of themes such as Jupiter X keeps its normal look after a typo. Translation fixes and Swiss German.
 
 = 1.6.1 =
 Readme: plans and prices.

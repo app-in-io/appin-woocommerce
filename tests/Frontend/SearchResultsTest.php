@@ -402,15 +402,109 @@ class SearchResultsTest extends TestCase
         $results->takeover($lookup);
     }
 
-    public function test_a_theme_list_from_get_posts_is_left_alone(): void
+    public function test_a_theme_list_from_get_posts_gets_the_ai_products_without_the_keyword_search(): void
     {
-        // get_posts() suppresses filters: posts_search never runs, so the keyword match would
-        // stay and cut the AI products down to those with the exact words.
+        // Jupiter X picks the layout of the page with a get_posts() of the page term. get_posts()
+        // suppresses filters, so posts_search never runs: the term is cleared instead.
+        $this->stubSearchResponse('{"results":[{"id":"5"},{"id":"3"}]}');
+        $results = $this->searchResultsWithNative([99]);
+        $results->takeover($this->decodableQuery('kalo'));
+
+        $list = $this->themeListQuery('kalo', ['post', 'page', 'portfolio', 'product'], suppressFilters: true, postsPerPage: -1);
+        $list->shouldReceive('set')->once()->with('appinio_ai_used', true);
+        $list->shouldReceive('set')->once()->with('post__in', [5, 3, 99]);
+        $list->shouldReceive('set')->once()->with('orderby', 'post__in');
+        $list->shouldReceive('set')->once()->with('s', '');
+
+        $results->takeover($list);
+    }
+
+    public function test_a_theme_list_from_get_posts_is_left_alone_when_the_owner_turned_the_option_off(): void
+    {
+        Functions\when('get_option')->alias(static fn (string $key, mixed $default = false): mixed => match ($key) {
+            'appinio_results_page' => true,
+            'appinio_api_key' => 'sk_test',
+            'appinio_theme_lists' => '0',
+            default => $default,
+        });
         $this->stubSearchResponse('{"results":[{"id":"5"}]}');
         $results = $this->searchResultsWithNative([]);
-        $results->takeover($this->decodableQuery('frida'));
+        $results->takeover($this->decodableQuery('kalo'));
 
-        $list = $this->themeListQuery('frida', 'product', suppressFilters: true);
+        $list = $this->themeListQuery('kalo', 'product', suppressFilters: true);
+        $list->shouldNotReceive('set');
+
+        $results->takeover($list);
+    }
+
+    public function test_a_theme_list_from_get_posts_with_another_term_is_left_alone(): void
+    {
+        $this->stubSearchResponse('{"results":[{"id":"5"}]}');
+        $results = $this->searchResultsWithNative([]);
+        $results->takeover($this->decodableQuery('kalo'));
+
+        $list = $this->themeListQuery('bestseller', 'product', suppressFilters: true);
+        $list->shouldNotReceive('set');
+
+        $results->takeover($list);
+    }
+
+    public function test_a_theme_list_from_get_posts_keeps_the_keyword_search_when_the_ai_search_failed(): void
+    {
+        $this->stubSearchResponse('{}', 500);
+        $results = $this->searchResultsWithNative([]);
+        $page = $this->passingQuery('kalo');
+        $page->shouldNotReceive('set');
+        $results->takeover($page);
+
+        $list = $this->themeListQuery('kalo', 'product', suppressFilters: true);
+        $list->shouldNotReceive('set');
+
+        $results->takeover($list);
+    }
+
+    public function test_a_theme_list_with_filters_keeps_its_term(): void
+    {
+        // posts_search runs for it, and nullifyNativeSql() removes the keyword clause.
+        $this->stubSearchResponse('{"results":[{"id":"5"}]}');
+        $results = $this->searchResultsWithNative([]);
+        $results->takeover($this->decodableQuery('kalo'));
+
+        // No catch-all: a set('s', ...) has no matching expectation and fails the test.
+        $list = $this->themeListQuery('kalo', 'product');
+        $list->shouldReceive('set')->once()->with('appinio_ai_used', true);
+        $list->shouldReceive('set')->once()->with('post__in', [5]);
+        $list->shouldReceive('set')->once()->with('orderby', 'post__in');
+
+        $results->takeover($list);
+    }
+
+    public function test_a_product_list_from_get_posts_gets_the_ai_products_without_the_keyword_search(): void
+    {
+        // Product-scoped: only the products and their order, no native lookup.
+        $this->stubSearchResponse('{"results":[{"id":"5"},{"id":"3"}]}');
+        $results = $this->searchResultsWithNative([99]);
+        $results->takeover($this->decodableQuery('kalo'));
+
+        $list = $this->themeListQuery('kalo', 'product', suppressFilters: true, postsPerPage: -1);
+        $list->shouldReceive('set')->once()->with('appinio_ai_used', true);
+        $list->shouldReceive('set')->once()->with('post__in', [5, 3]);
+        $list->shouldReceive('set')->once()->with('orderby', 'post__in');
+        $list->shouldReceive('set')->once()->with('s', '');
+
+        $results->takeover($list);
+
+        self::assertCount(1, $results->lookups);
+    }
+
+    public function test_a_default_get_posts_list_of_posts_is_left_alone(): void
+    {
+        // get_posts() lists posts unless told otherwise: the AI search has no products to add.
+        $this->stubSearchResponse('{"results":[{"id":"5"}]}');
+        $results = $this->searchResultsWithNative([99]);
+        $results->takeover($this->decodableQuery('kalo'));
+
+        $list = $this->themeListQuery('kalo', 'post', suppressFilters: true);
         $list->shouldNotReceive('set');
 
         $results->takeover($list);
@@ -439,6 +533,23 @@ class SearchResultsTest extends TestCase
         $results->takeover($list);
 
         self::assertSame([['post', 'portfolio'], -1], $results->lookups[1]);
+    }
+
+    public function test_a_theme_list_run_again_does_not_search_the_native_posts_again(): void
+    {
+        // Jupiter X runs the same get_posts() 4 times per results page.
+        $this->stubSearchResponse('{"results":[{"id":"5"}]}');
+        $results = $this->searchResultsWithNative([99]);
+        $results->takeover($this->decodableQuery('kalo'));
+
+        foreach ([1, 2] as $run) {
+            $list = $this->themeListQuery('kalo', ['post', 'product'], suppressFilters: true, postsPerPage: -1);
+            $list->shouldReceive('set')->once()->with('post__in', [5, 99]);
+            $list->allows('set');
+            $results->takeover($list);
+        }
+
+        self::assertSame([[null, 50], [['post'], -1]], $results->lookups);
     }
 
     public function test_a_theme_list_on_a_category_search_reuses_the_search_of_the_page(): void

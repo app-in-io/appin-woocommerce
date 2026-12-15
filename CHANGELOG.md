@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-15
+
 ### Added
 
 - **Weekly compatibility check** (`.github/workflows/compat-check.yml`, CI only). Every Monday
@@ -19,6 +21,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
   (de-ch.wordpress.org, "de_CH PO Converter Update").
 
 ### Fixed
+
+- **The results page keeps the theme's look when the AI search finds what the keywords do
+  not.** Jupiter X picks the layout of its search page with a `get_posts()` of the page's term
+  (`jupiterx_search_has_result()`). 1.6.0 left such a list to the keyword search, so a typo
+  (pedale.ch: `kalo`) showed the AI products in the theme's "no results" layout: full width,
+  no sidebar, no "New search", and "Whoops, no result found!". With "Show AI results in the
+  search lists of your theme" on, a theme list from `get_posts()` with the page's term now
+  also gets the page's AI products. Its search term is cleared, because `posts_search` does
+  not run for such a list and its keyword match would stay. A failed AI call, another term or
+  a list without products is left as before. The native matches of posts and pages are looked
+  up once per page load for each list (Jupiter X runs the same list 4 times). Spec:
+  `docs/specs/theme-search-lists.md`, Amendment 1.
 
 - **Translations follow the locale rules.** A check against the glossary and style guide of
   each WordPress translation team found 56 strings to fix:
