@@ -13,7 +13,7 @@ if (! defined('ABSPATH')) {
 
 /**
  * Disconnect the store: the API revokes the plugin's keys, then the plugin forgets them and
- * shows the wizard. The store, its index and its subscription stay on Appinio. The owner
+ * shows the wizard. The store, its index and its subscription stay on AppIn. The owner
  * reconnects with a code sent to the owner's email.
  */
 final class DisconnectController extends RestController

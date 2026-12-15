@@ -245,7 +245,7 @@ final class ProductSync
             // (WordPress.Security.EscapeOutput.ExceptionNotEscaped) and Plugin Check reports it
             // as an ERROR, which would stall the WordPress.org review. Escaping costs nothing.
             throw new \RuntimeException(esc_html(\sprintf(
-                'Appinio %s failed for product #%d after retries (HTTP %d)',
+                'AppIn %s failed for product #%d after retries (HTTP %d)',
                 $action,
                 $productId,
                 $status
@@ -276,7 +276,7 @@ final class ProductSync
 
         // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- gated behind WP_DEBUG above; this is the only diagnostic channel a store owner has.
         error_log(\sprintf(
-            '[Appinio Search] Failed to %s product #%d: HTTP %d — %s',
+            '[AppIn Search] Failed to %s product #%d: HTTP %d — %s',
             $action,
             $productId,
             $result['status'],

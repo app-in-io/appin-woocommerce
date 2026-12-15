@@ -7,7 +7,7 @@ namespace Appinio\Tests\Concerns;
 use Brain\Monkey\Functions;
 
 /**
- * In-memory options and transients, and an Appinio API stub that records every call.
+ * In-memory options and transients, and an AppIn API stub that records every call.
  * Call fakeWordPress() in setUp() after Monkey\setUp().
  */
 trait FakesWordPress

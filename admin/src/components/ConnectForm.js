@@ -123,7 +123,7 @@ export default function ConnectForm( {
 					{ ! reissue && (
 						<p className="appinio-lead">
 							{ __(
-								'Appinio adds an AI search to your store. Shoppers describe what they need in their own words, and the search finds the right products.',
+								'AppIn adds an AI search to your store. Shoppers describe what they need in their own words, and the search finds the right products.',
 								'appinio-search'
 							) }
 						</p>
@@ -131,11 +131,11 @@ export default function ConnectForm( {
 					<p>
 						{ reissue
 							? __(
-									'Enter the email address of the Appinio account that owns this store. We send it a code. The code gives this store a new key pair, and the old keys stop working.',
+									'Enter the email address of the AppIn account that owns this store. We send it a code. The code gives this store a new key pair, and the old keys stop working.',
 									'appinio-search'
 								)
 							: __(
-									'To start, enter your email address. We send you a 6-digit code. A new store gets a free Appinio account.',
+									'To start, enter your email address. We send you a 6-digit code. A new store gets a free AppIn account.',
 									'appinio-search'
 								) }
 					</p>
@@ -154,7 +154,7 @@ export default function ConnectForm( {
 							__nextHasNoMarginBottom
 							label={ __( 'Store name', 'appinio-search' ) }
 							help={ __(
-								'The name of your shop. It helps you find this store in your Appinio account.',
+								'The name of your shop. It helps you find this store in your AppIn account.',
 								'appinio-search'
 							) }
 							value={ name }
@@ -210,7 +210,7 @@ export default function ConnectForm( {
 					{ ! reissue && (
 						<p className="description">
 							{ __(
-								'Did Appinio support give you a secret key?',
+								'Did AppIn support give you a secret key?',
 								'appinio-search'
 							) }{ ' ' }
 							<Button
@@ -302,7 +302,7 @@ export default function ConnectForm( {
 				<div className="appinio-stack">
 					<p>
 						{ __(
-							'Paste the secret key that Appinio support gave you. It starts with "sk_". The public key is filled in for you.',
+							'Paste the secret key that AppIn support gave you. It starts with "sk_". The public key is filled in for you.',
 							'appinio-search'
 						) }
 					</p>

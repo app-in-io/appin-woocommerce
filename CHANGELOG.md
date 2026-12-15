@@ -6,6 +6,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The display name is "AppIn Search" again** (was "Appinio Search"). The brand is AppIn in
+  every shipped string: the plugin header and `readme.txt` title, the admin menu and screen, notices,
+  error messages, the admin app, the search button block, `README.md`, and the `.pot` and all
+  `.po` files (re-keyed; `msgfmt -c` passes). The Woo build (`build-woo.sh`, its CI check and
+  `changelog.txt` header) is "AppIn Search" too. Reason: "Appinio" is also another company
+  (Appinio GmbH), and AI answers and search engines saw several names for one product. The
+  release notes of earlier versions in `readme.txt` keep the name they shipped with. The
+  wordpress.org screenshots (`.wordpress-org/`) still show "Appinio Search" and need new
+  captures. On translate.wordpress.org the 43 changed strings fall back to English until they
+  are translated again.
+- **Unchanged:** the slug and text domain `appinio-search`, the namespace `Appinio`, the
+  `APPINIO_*` / `appinio_*` prefixes, the `X-Appinio-Distribution` header and every stored
+  option. WordPress.org refused only a code prefix starting with "app" (July 2026), not the
+  display name, so the code keeps the `Appinio` prefix. Stored settings survive the update.
+
 ## [1.6.2] - 2026-12-15
 
 ### Added

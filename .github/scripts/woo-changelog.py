@@ -124,7 +124,7 @@ def main() -> None:
 
     written = [r for r in releases if as_tuple(r[0]) >= as_tuple(FIRST_WOO_VERSION)] or releases[:1]
 
-    lines = ["*** Appinio Search Changelog ***"]
+    lines = ["*** AppIn Search Changelog ***"]
     for version, date, entries in written:
         lines += ["", f"{date} - version {version}", *entries]
 

@@ -1,5 +1,5 @@
 /**
- * Entry of the Appinio Search admin app (WooCommerce → Appinio Search).
+ * Entry of the AppIn Search admin app (WooCommerce → AppIn Search).
  */
 import { createElement, createRoot } from '@wordpress/element';
 import App from './App';

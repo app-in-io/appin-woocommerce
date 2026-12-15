@@ -15,7 +15,7 @@ if (! defined('ABSPATH')) {
 /**
  * The WooCommerce Marketplace build (sold on woocommerce.com). Woo customers pay only
  * through WooCommerce.com, so the plugin buys and shows the plan itself and never links
- * to the Appinio dashboard. Every API call carries the distribution header, so the API
+ * to the AppIn dashboard. Every API call carries the distribution header, so the API
  * keeps the account on WooCommerce.com billing.
  *
  * This file ships only in the Woo build (`.distignore` keeps it out of the wordpress.org

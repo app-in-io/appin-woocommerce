@@ -41,7 +41,7 @@ final class Client
     }
 
     /**
-     * Resolve the Appinio API base URL.
+     * Resolve the AppIn API base URL.
      *
      * The production default is baked in as DEFAULT_API_URL and passed through the
      * `appinio_api_url` filter — the sole override seam (used by the dev harness to

@@ -138,7 +138,7 @@ jobs:
           unzip -q appinio-search-woo.zip -d woo-check
           main=woo-check/appinio-search/appinio-search.php
           grep -q "boot(__FILE__, 'woo')" "$main"
-          grep -Eq '^ \* Plugin Name: +Appinio Search$' "$main"
+          grep -Eq '^ \* Plugin Name: +AppIn Search$' "$main"
           grep -Eq '^ \* Requires Plugins: +woocommerce$' "$main"
           grep -Eq '^ \* Tested up to: +[0-9]' "$main"
           grep -Eq '^ \* Update URI: +https://woocommerce\.com/$' "$main"
@@ -150,7 +150,7 @@ jobs:
           test "${top##* - version }" = "$version"
           test -f woo-check/appinio-search/readme.txt
           if grep -q "my\.app-in\.io" woo-check/appinio-search/readme.txt; then
-            echo "::error::the Woo readme.txt links to the Appinio dashboard"
+            echo "::error::the Woo readme.txt links to the AppIn dashboard"
             exit 1
           fi
           ls woo-check/appinio-search/languages/*.mo

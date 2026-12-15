@@ -76,12 +76,12 @@ final class BillingController extends RestController
 
         return match ($code) {
             'contract_live' => self::error($code, __('A Pro subscription is already active, or a purchase is in progress. Reload this page in a minute.', 'appinio-search'), 409, $extra),
-            'own_billing_source' => self::error($code, __('Your Appinio account already pays through another billing method. Please contact Appinio support.', 'appinio-search'), 409, $extra),
-            'invalid_return_url' => self::error($code, __('This store\'s address does not match your Appinio account. Please contact Appinio support.', 'appinio-search'), 409, $extra),
-            'verify_email' => self::error($code, __('Confirm your account email first: open the link in the email from Appinio.', 'appinio-search'), 403, $extra),
+            'own_billing_source' => self::error($code, __('Your AppIn account already pays through another billing method. Please contact AppIn support.', 'appinio-search'), 409, $extra),
+            'invalid_return_url' => self::error($code, __('This store\'s address does not match your AppIn account. Please contact AppIn support.', 'appinio-search'), 409, $extra),
+            'verify_email' => self::error($code, __('Confirm your account email first: open the link in the email from AppIn.', 'appinio-search'), 403, $extra),
             'unsupported' => self::error($code, __('This build manages payment on WooCommerce.com.', 'appinio-search'), 400, $extra),
             'unreachable' => self::error($code, __('Could not reach the payment page. Please try again in a few minutes.', 'appinio-search'), 502, $extra),
-            default => self::error('refused', __('Payment is not available for this store right now. Please contact Appinio support.', 'appinio-search'), 409, $extra),
+            default => self::error('refused', __('Payment is not available for this store right now. Please contact AppIn support.', 'appinio-search'), 409, $extra),
         };
     }
 

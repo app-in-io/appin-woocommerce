@@ -84,7 +84,7 @@ final class ConnectController extends RestController
                 return self::error('invalid', __('That email or store address looks invalid. Please check and try again.', 'appinio-search'), 422);
 
             default:
-                return self::error('unreachable', __('Could not reach Appinio. Please try again in a moment.', 'appinio-search'), 502);
+                return self::error('unreachable', __('Could not reach AppIn. Please try again in a moment.', 'appinio-search'), 502);
         }
     }
 
@@ -120,10 +120,10 @@ final class ConnectController extends RestController
         // Keep the code step, so the merchant can enter the code again or resend it.
         return match ($result['status']) {
             422 => self::error('invalid_code', __('That code is invalid or expired. Check the email or request a new code.', 'appinio-search'), 422),
-            402 => self::error('upgrade_required', __('Your Appinio account already has a store. Each subscription covers one store. Write to support@app-in.io to add more.', 'appinio-search'), 402),
+            402 => self::error('upgrade_required', __('Your AppIn account already has a store. Each subscription covers one store. Write to support@app-in.io to add more.', 'appinio-search'), 402),
             409 => self::domainTaken(),
             // 2xx without a key, network (0) or 5xx: a valid code must not be blamed.
-            default => self::error('unreachable', __('Could not reach Appinio to verify the code. Please try again in a moment.', 'appinio-search'), 502),
+            default => self::error('unreachable', __('Could not reach AppIn to verify the code. Please try again in a moment.', 'appinio-search'), 502),
         };
     }
 
@@ -153,7 +153,7 @@ final class ConnectController extends RestController
         $result = ($this->client ?? new Client(apiKey: $key))->pluginAccount(AccountCache::storeCountry());
 
         if (\in_array($result['status'], [401, 403], true)) {
-            return self::error('key_rejected', __('Appinio did not accept this key. Check that you copied the whole secret key.', 'appinio-search'), 400);
+            return self::error('key_rejected', __('AppIn did not accept this key. Check that you copied the whole secret key.', 'appinio-search'), 400);
         }
 
         if (! $result['ok']) {
@@ -187,7 +187,7 @@ final class ConnectController extends RestController
 
     private static function domainTaken(): \WP_Error
     {
-        return self::error('domain_taken', __('Another Appinio integration manages this store (for example the Shopify app). Write to support@app-in.io.', 'appinio-search'), 409);
+        return self::error('domain_taken', __('Another AppIn integration manages this store (for example the Shopify app). Write to support@app-in.io.', 'appinio-search'), 409);
     }
 
     /**

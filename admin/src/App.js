@@ -105,7 +105,7 @@ export default function App( { boot } ) {
 						onRemove={ () => setDisconnected( false ) }
 					>
 						{ __(
-							'The store is disconnected. To connect it again, use the email address of the Appinio account: you get new keys, and your index and plan stay.',
+							'The store is disconnected. To connect it again, use the email address of the AppIn account: you get new keys, and your index and plan stay.',
 							'appinio-search'
 						) }
 					</Notice>

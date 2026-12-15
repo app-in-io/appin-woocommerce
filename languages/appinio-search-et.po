@@ -1,12 +1,12 @@
-# Appinio Search translation.
+# AppIn Search translation.
 # Copyright (C) 2026 appinio
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Appinio Search 1.1.0\n"
+"Project-Id-Version: AppIn Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
 "POT-Creation-Date: 2026-12-14T20:48:15+00:00\n"
-"Last-Translator: Appinio <hello@app-in.io>\n"
+"Last-Translator: AppIn <hello@app-in.io>\n"
 "Language-Team: Eesti\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
@@ -18,9 +18,9 @@ msgstr ""
 #. Plugin Name of the plugin
 #: appinio-search.php
 msgid ""
-"Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
+"AppIn Search – AI Semantic & Multilingual Product Search for WooCommerce"
 msgstr ""
-"Appinio Search – AI-põhine semantiline ja mitmekeelne tooteotsing "
+"AppIn Search – AI-põhine semantiline ja mitmekeelne tooteotsing "
 "WooCommerce'ile"
 
 #. Plugin URI of the plugin
@@ -31,10 +31,10 @@ msgstr "https://app-in.io/woocommerce"
 #. Description of the plugin
 #: appinio-search.php
 msgid ""
-"Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk "
+"Sync WooCommerce products with AppIn AI Search. Real-time hooks + bulk "
 "sync."
 msgstr ""
-"Sünkrooni WooCommerce'i tooted Appinio AI otsinguga. Reaalajas konksud + "
+"Sünkrooni WooCommerce'i tooted AppIn AI otsinguga. Reaalajas konksud + "
 "hulgisünkroonimine."
 
 #. Author of the plugin
@@ -43,22 +43,22 @@ msgid "appinio"
 msgstr "appinio"
 
 #: inio-search.php:49
-msgid "Appinio Search requires WooCommerce to be installed and active."
+msgid "AppIn Search requires WooCommerce to be installed and active."
 msgstr ""
-"Appinio Search nõuab, et WooCommerce oleks paigaldatud ja aktiveeritud."
+"AppIn Search nõuab, et WooCommerce oleks paigaldatud ja aktiveeritud."
 
 #: src/Admin/QuotaNotice.php:44
 msgid ""
-"Appinio Search: your store has used its whole monthly allowance. Search can "
+"AppIn Search: your store has used its whole monthly allowance. Search can "
 "stop until the allowance resets. Upgrade the plan to keep it running."
 msgstr ""
-"Appinio Search: sinu pood on kasutanud ära kogu kuise mahu. Otsing võib "
+"AppIn Search: sinu pood on kasutanud ära kogu kuise mahu. Otsing võib "
 "peatuda, kuni maht lähtestatakse. Uuenda paketti, et otsing töötaks edasi."
 
 #: src/Admin/QuotaNotice.php:45
 msgid ""
-"Appinio Search: your store has used more than 80% of its monthly allowance."
-msgstr "Appinio Search: sinu pood on kasutanud üle 80% oma kuisest mahust."
+"AppIn Search: your store has used more than 80% of its monthly allowance."
+msgstr "AppIn Search: sinu pood on kasutanud üle 80% oma kuisest mahust."
 
 #: src/Admin/QuotaNotice.php:52
 msgid "See your plan"
@@ -70,19 +70,19 @@ msgstr "Seaded"
 
 #: src/Admin/SettingsPage.php:70 src/Admin/SettingsPage.php:71
 #: src/Admin/SettingsPage.php:83
-msgid "Appinio Search"
-msgstr "Appinio Search"
+msgid "AppIn Search"
+msgstr "AppIn Search"
 
 #: src/Admin/SettingsPage.php:138
-msgid "The admin app of Appinio Search is missing. Reinstall the plugin."
-msgstr "Appinio Searchi halduse rakendus puudub. Paigalda plugin uuesti."
+msgid "The admin app of AppIn Search is missing. Reinstall the plugin."
+msgstr "AppIn Searchi halduse rakendus puudub. Paigalda plugin uuesti."
 
 #: src/Rest/AnalyticsController.php:54
 msgid ""
-"Appinio sent an answer the plugin cannot read. Please try again or write to "
+"AppIn sent an answer the plugin cannot read. Please try again or write to "
 "support@app-in.io."
 msgstr ""
-"Appinio saatis vastuse, mida plugin ei suuda lugeda. Proovi uuesti või "
+"AppIn saatis vastuse, mida plugin ei suuda lugeda. Proovi uuesti või "
 "kirjuta aadressile support@app-in.io."
 
 #: src/Rest/BillingController.php:41
@@ -99,24 +99,24 @@ msgstr ""
 
 #: src/Rest/BillingController.php:79
 msgid ""
-"Your Appinio account already pays through another billing method. Please "
-"contact Appinio support."
+"Your AppIn account already pays through another billing method. Please "
+"contact AppIn support."
 msgstr ""
-"Sinu Appinio konto maksab juba teise makseviisi kaudu. Võta ühendust Appinio "
+"Sinu AppIni konto maksab juba teise makseviisi kaudu. Võta ühendust AppIni "
 "toega."
 
 #: src/Rest/BillingController.php:80
 msgid ""
-"This store's address does not match your Appinio account. Please contact "
-"Appinio support."
+"This store's address does not match your AppIn account. Please contact "
+"AppIn support."
 msgstr ""
-"Selle poe aadress ei vasta sinu Appinio kontole. Võta ühendust Appinio toega."
+"Selle poe aadress ei vasta sinu AppIni kontole. Võta ühendust AppIni toega."
 
 #: src/Rest/BillingController.php:81
 msgid ""
-"Confirm your account email first: open the link in the email from Appinio."
+"Confirm your account email first: open the link in the email from AppIn."
 msgstr ""
-"Kinnita esmalt oma konto e-posti aadress: ava link Appinio saadetud e-kirjas."
+"Kinnita esmalt oma konto e-posti aadress: ava link AppIni saadetud e-kirjas."
 
 #: src/Rest/BillingController.php:82
 msgid "This build manages payment on WooCommerce.com."
@@ -128,10 +128,10 @@ msgstr "Makselehte ei õnnestunud avada. Proovi mõne minuti pärast uuesti."
 
 #: src/Rest/BillingController.php:84
 msgid ""
-"Payment is not available for this store right now. Please contact Appinio "
+"Payment is not available for this store right now. Please contact AppIn "
 "support."
 msgstr ""
-"Maksmine pole selle poe jaoks praegu saadaval. Võta ühendust Appinio toega."
+"Maksmine pole selle poe jaoks praegu saadaval. Võta ühendust AppIni toega."
 
 #: src/Rest/ConnectController.php:54
 msgid ""
@@ -151,8 +151,8 @@ msgstr ""
 "See e-posti või poe aadress tundub kehtetu. Kontrolli ja proovi uuesti."
 
 #: src/Rest/ConnectController.php:87 src/Rest/RestController.php:87
-msgid "Could not reach Appinio. Please try again in a moment."
-msgstr "Appinioga ei õnnestunud ühendust saada. Proovi hetke pärast uuesti."
+msgid "Could not reach AppIn. Please try again in a moment."
+msgstr "AppIniga ei õnnestunud ühendust saada. Proovi hetke pärast uuesti."
 
 #: src/Rest/ConnectController.php:96
 msgid "Your code has expired. Please start again."
@@ -168,17 +168,17 @@ msgstr "See kood on kehtetu või aegunud. Kontrolli e-kirja või küsi uus kood.
 
 #: src/Rest/ConnectController.php:123
 msgid ""
-"Your Appinio account already has a store. Each subscription covers one "
+"Your AppIn account already has a store. Each subscription covers one "
 "store. Write to support@app-in.io to add more."
 msgstr ""
-"Sinu Appinio kontol on juba pood. Iga tellimus katab ühe poe. Rohkemate "
+"Sinu AppIni kontol on juba pood. Iga tellimus katab ühe poe. Rohkemate "
 "lisamiseks kirjuta aadressile support@app-in.io."
 
 #: src/Rest/ConnectController.php:126
 msgid ""
-"Could not reach Appinio to verify the code. Please try again in a moment."
+"Could not reach AppIn to verify the code. Please try again in a moment."
 msgstr ""
-"Koodi kontrollimiseks ei õnnestunud Appinioga ühendust saada. Proovi hetke "
+"Koodi kontrollimiseks ei õnnestunud AppIniga ühendust saada. Proovi hetke "
 "pärast uuesti."
 
 #: src/Rest/ConnectController.php:146
@@ -191,43 +191,43 @@ msgstr "Kleebi salajane võti: see algab „sk_“."
 
 #: src/Rest/ConnectController.php:156
 msgid ""
-"Appinio did not accept this key. Check that you copied the whole secret key."
+"AppIn did not accept this key. Check that you copied the whole secret key."
 msgstr ""
-"Appinio ei aktsepteerinud seda võtit. Kontrolli, et kopeerisid kogu salajase "
+"AppIn ei aktsepteerinud seda võtit. Kontrolli, et kopeerisid kogu salajase "
 "võtme."
 
 #: src/Rest/ConnectController.php:190
 msgid ""
-"Another Appinio integration manages this store (for example the Shopify "
+"Another AppIn integration manages this store (for example the Shopify "
 "app). Write to support@app-in.io."
 msgstr ""
-"Seda poodi haldab teine Appinio integratsioon (näiteks Shopify rakendus). "
+"Seda poodi haldab teine AppIni integratsioon (näiteks Shopify rakendus). "
 "Kirjuta aadressile support@app-in.io."
 
 #: src/Rest/RestController.php:73
 msgid ""
-"Appinio did not accept the saved key. Disconnect and connect the store again."
+"AppIn did not accept the saved key. Disconnect and connect the store again."
 msgstr ""
-"Appinio ei aktsepteerinud salvestatud võtit. Katkesta poe ühendus ja ühenda "
+"AppIn ei aktsepteerinud salvestatud võtit. Katkesta poe ühendus ja ühenda "
 "pood uuesti."
 
 #: src/Rest/RestController.php:77
 msgid ""
-"Your Appinio account or this store is paused. Write to support@app-in.io."
+"Your AppIn account or this store is paused. Write to support@app-in.io."
 msgstr ""
-"Sinu Appinio konto või see pood on peatatud. Kirjuta aadressile support@app-"
+"Sinu AppIni konto või see pood on peatatud. Kirjuta aadressile support@app-"
 "in.io."
 
 #: src/Rest/RestController.php:81
-msgid "Appinio did not accept these values. Check the fields and try again."
+msgid "AppIn did not accept these values. Check the fields and try again."
 msgstr ""
-"Appinio ei aktsepteerinud neid väärtusi. Kontrolli välju ja proovi uuesti."
+"AppIn ei aktsepteerinud neid väärtusi. Kontrolli välju ja proovi uuesti."
 
 #: src/Rest/RestController.php:90
 msgid ""
-"Appinio refused the request. Please try again or write to support@app-in.io."
+"AppIn refused the request. Please try again or write to support@app-in.io."
 msgstr ""
-"Appinio lükkas päringu tagasi. Proovi uuesti või kirjuta aadressile "
+"AppIn lükkas päringu tagasi. Proovi uuesti või kirjuta aadressile "
 "support@app-in.io."
 
 #: src/Rest/SyncController.php:49
@@ -249,9 +249,9 @@ msgstr "Seadeid ei õnnestunud salvestada."
 #: admin/src/App.js:107
 msgid ""
 "The store is disconnected. To connect it again, use the email address of the "
-"Appinio account: you get new keys, and your index and plan stay."
+"AppIn account: you get new keys, and your index and plan stay."
 msgstr ""
-"Poe ühendus on katkestatud. Uuesti ühendamiseks kasuta Appinio konto e-posti "
+"Poe ühendus on katkestatud. Uuesti ühendamiseks kasuta AppIni konto e-posti "
 "aadressi: saad uued võtmed, sinu indeks ja pakett jäävad alles."
 
 #: admin/src/App.js:135
@@ -329,9 +329,9 @@ msgstr ""
 
 #. translators: %s: support email address.
 #: admin/src/components/BillingSection.js:188
-msgid "Your plan is managed by Appinio support. Write to %s to change it."
+msgid "Your plan is managed by AppIn support. Write to %s to change it."
 msgstr ""
-"Sinu paketti haldab Appinio tugi. Selle muutmiseks kirjuta aadressile %s."
+"Sinu paketti haldab AppIni tugi. Selle muutmiseks kirjuta aadressile %s."
 
 #: admin/src/components/BillingSection.js:220
 msgid "Could not load your plan. Please reload the page in a moment."
@@ -408,29 +408,29 @@ msgstr "Midagi läks valesti. Proovi uuesti."
 
 #: admin/src/components/ConnectForm.js:125
 msgid ""
-"Appinio adds an AI search to your store. Shoppers describe what they need in "
+"AppIn adds an AI search to your store. Shoppers describe what they need in "
 "their own words, and the search finds the right products."
 msgstr ""
-"Appinio lisab sinu poodi tehisintellektil põhineva otsingu. Ostjad "
+"AppIn lisab sinu poodi tehisintellektil põhineva otsingu. Ostjad "
 "kirjeldavad oma sõnadega, mida nad vajavad, ja otsing leiab sobivad tooted."
 
 #: admin/src/components/ConnectForm.js:133
 msgid ""
-"Enter the email address of the Appinio account that owns this store. We send "
+"Enter the email address of the AppIn account that owns this store. We send "
 "it a code. The code gives this store a new key pair, and the old keys stop "
 "working."
 msgstr ""
-"Sisesta selle Appinio konto e-posti aadress, kellele see pood kuulub. "
+"Sisesta selle AppIni konto e-posti aadress, kellele see pood kuulub. "
 "Saadame sellele aadressile koodi. Kood annab poele uue võtmepaari ja vanad "
 "võtmed lakkavad töötamast."
 
 #: admin/src/components/ConnectForm.js:137
 msgid ""
 "To start, enter your email address. We send you a 6-digit code. A new store "
-"gets a free Appinio account."
+"gets a free AppIn account."
 msgstr ""
 "Alustamiseks sisesta oma e-posti aadress. Saadame sulle 6-kohalise koodi. "
-"Uus pood saab tasuta Appinio konto."
+"Uus pood saab tasuta AppIni konto."
 
 #: admin/src/components/ConnectForm.js:145
 msgid "Email"
@@ -442,8 +442,8 @@ msgstr "Poe nimi"
 
 #: admin/src/components/ConnectForm.js:156
 msgid ""
-"The name of your shop. It helps you find this store in your Appinio account."
-msgstr "Sinu poe nimi. Selle järgi leiad selle poe oma Appinio kontolt."
+"The name of your shop. It helps you find this store in your AppIn account."
+msgstr "Sinu poe nimi. Selle järgi leiad selle poe oma AppIni kontolt."
 
 #: admin/src/components/ConnectForm.js:169
 msgid ""
@@ -470,8 +470,8 @@ msgid "To send the code, agree to the terms above."
 msgstr "Koodi saatmiseks nõustu ülal olevate tingimustega."
 
 #: admin/src/components/ConnectForm.js:212
-msgid "Did Appinio support give you a secret key?"
-msgstr "Kas Appinio tugi andis sulle salajase võtme?"
+msgid "Did AppIn support give you a secret key?"
+msgstr "Kas AppIni tugi andis sulle salajase võtme?"
 
 #: admin/src/components/ConnectForm.js:221
 msgid "Enter the key"
@@ -516,10 +516,10 @@ msgstr "Koodi uuesti saatmiseks alusta uuesti ja nõustu uuesti tingimustega."
 
 #: admin/src/components/ConnectForm.js:304
 msgid ""
-"Paste the secret key that Appinio support gave you. It starts with \"sk_\". "
+"Paste the secret key that AppIn support gave you. It starts with \"sk_\". "
 "The public key is filled in for you."
 msgstr ""
-"Kleebi salajane võti, mille Appinio tugi sulle andis. See algab „sk_“. "
+"Kleebi salajane võti, mille AppIni tugi sulle andis. See algab „sk_“. "
 "Avalik võti täidetakse sinu eest."
 
 #: admin/src/components/ConnectForm.js:312
@@ -598,12 +598,12 @@ msgstr "AI-teenusepakkujat ei õnnestunud salvestada."
 
 #: admin/src/components/LlmSection.js:122
 msgid ""
-"The AI search uses Appinio AI, which your plan includes. Most stores keep "
+"The AI search uses AppIn AI, which your plan includes. Most stores keep "
 "it. To use your own AI account instead, choose its provider and enter its "
 "API key. Then your provider bills the AI costs, and the AI token limit no "
 "longer applies."
 msgstr ""
-"AI-otsing kasutab Appinio AI-d, mis on sinu paketis. Enamik poode jätab "
+"AI-otsing kasutab AppIn AI-d, mis on sinu paketis. Enamik poode jätab "
 "selle nii. Oma AI-konto kasutamiseks vali selle teenusepakkuja ja sisesta "
 "selle API-võti. Siis arveldab AI kulud sinu teenusepakkuja ja AI-tokenite "
 "piirang ei kehti."
@@ -618,8 +618,8 @@ msgid "AI provider"
 msgstr "AI-teenusepakkuja"
 
 #: admin/src/components/LlmSection.js:144
-msgid "Appinio AI (included in the plan)"
-msgstr "Appinio AI (sisaldub paketis)"
+msgid "AppIn AI (included in the plan)"
+msgstr "AppIn AI (sisaldub paketis)"
 
 #: admin/src/components/LlmSection.js:167
 msgid "API key (required)"
@@ -632,18 +632,18 @@ msgstr "API-võti"
 #. translators: %s: last four characters of the saved key.
 #: admin/src/components/LlmSection.js:179
 msgid ""
-"A key ending in …%s is saved. Leave empty to keep it. Appinio checks a new "
+"A key ending in …%s is saved. Leave empty to keep it. AppIn checks a new "
 "key before it saves it."
 msgstr ""
 "Salvestatud on võti, mis lõpeb …%s. Jäta tühjaks, et see alles jätta. "
-"Appinio kontrollib uut võtit enne salvestamist."
+"AppIn kontrollib uut võtit enne salvestamist."
 
 #: admin/src/components/LlmSection.js:185
 msgid ""
-"Appinio checks the key with your provider before it saves it. The key is "
+"AppIn checks the key with your provider before it saves it. The key is "
 "stored encrypted and is never shown again."
 msgstr ""
-"Appinio kontrollib võtit sinu teenusepakkuja juures enne salvestamist. Võti "
+"AppIn kontrollib võtit sinu teenusepakkuja juures enne salvestamist. Võti "
 "salvestatakse krüpteeritult ja seda ei näidata enam kunagi."
 
 #: admin/src/components/LlmSection.js:194
@@ -653,10 +653,10 @@ msgstr "Mudel"
 #. translators: %s: model name.
 #: admin/src/components/LlmSection.js:202
 msgid ""
-"Appinio recommends %s for this provider. Change it only when you need "
+"AppIn recommends %s for this provider. Change it only when you need "
 "another model of your provider."
 msgstr ""
-"Appinio soovitab selle teenusepakkuja jaoks mudelit %s. Muuda seda ainult "
+"AppIn soovitab selle teenusepakkuja jaoks mudelit %s. Muuda seda ainult "
 "siis, kui vajad oma teenusepakkuja teist mudelit."
 
 #: admin/src/components/LlmSection.js:208
@@ -912,12 +912,12 @@ msgid ""
 "The last full sync removed every product that is not published. The other "
 "old products were deleted from your store while the plugin or the setting "
 "\"Sync products automatically\" was off, so the plugin cannot find them any "
-"more. Appinio support can remove them."
+"more. AppIn support can remove them."
 msgstr ""
 "Viimane täielik sünkroonimine eemaldas kõik avaldamata tooted. Ülejäänud "
 "vanad tooted kustutati sinu poest ajal, kui plugin või seade „Sünkrooni "
 "tooted automaatselt“ oli välja lülitatud, seega ei leia plugin neid enam. "
-"Appinio tugi saab need eemaldada."
+"AppIni tugi saab need eemaldada."
 
 #. translators: %s: number of published products.
 #: admin/src/components/StatusLine.js:100
@@ -945,10 +945,10 @@ msgstr "Sinu tooteid eemaldatakse AI-otsingust."
 
 #: admin/src/components/StatusLine.js:133
 msgid ""
-"Appinio did not answer, so this page cannot show if the AI search works. Try "
+"AppIn did not answer, so this page cannot show if the AI search works. Try "
 "again in a few minutes."
 msgstr ""
-"Appinio ei vastanud, seega ei saa see leht näidata, kas AI-otsing töötab. "
+"AppIn ei vastanud, seega ei saa see leht näidata, kas AI-otsing töötab. "
 "Proovi mõne minuti pärast uuesti."
 
 #: admin/src/components/StatusLine.js:139
@@ -1127,11 +1127,11 @@ msgstr "Katkestada selle poe ühendus?"
 
 #: admin/src/components/SubscriptionTab.js:488
 msgid ""
-"Appinio revokes the keys of this store. Products stop syncing and the search "
+"AppIn revokes the keys of this store. Products stop syncing and the search "
 "widget stops working. Your index, plan and settings stay. To connect again, "
 "use the email address of the account."
 msgstr ""
-"Appinio tühistab selle poe võtmed. Toodete sünkroonimine peatub ja "
+"AppIn tühistab selle poe võtmed. Toodete sünkroonimine peatub ja "
 "otsinguvidin lakkab töötamast. Sinu indeks, pakett ja seaded jäävad alles. "
 "Uuesti ühendamiseks kasuta konto e-posti aadressi."
 
@@ -1158,10 +1158,10 @@ msgstr ""
 
 #: admin/src/components/SyncPanel.js:153
 msgid ""
-"The plugin sends your published products to Appinio, so shoppers can find "
+"The plugin sends your published products to AppIn, so shoppers can find "
 "them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
-"Plugin saadab sinu avaldatud tooted Appiniole, et ostjad leiaksid need AI-"
+"Plugin saadab sinu avaldatud tooted AppInile, et ostjad leiaksid need AI-"
 "otsinguga. Mustandeid, privaatseid ja prügikasti viidud tooteid ei saadeta "
 "kunagi."
 
@@ -1233,10 +1233,10 @@ msgstr "piiramatu"
 
 #: admin/src/components/UsageBars.js:76
 msgid ""
-"Each search a visitor runs counts as one. If you also use the Appinio chat, "
+"Each search a visitor runs counts as one. If you also use the AppIn chat, "
 "each chat message counts too. Syncing products does not count."
 msgstr ""
-"Iga külastaja tehtud otsing arvestatakse ühena. Kui kasutad ka Appinio "
+"Iga külastaja tehtud otsing arvestatakse ühena. Kui kasutad ka AppIni "
 "vestlust, arvestatakse ka iga vestlussõnumit. Toodete sünkroonimist ei "
 "arvestata."
 
@@ -1727,11 +1727,11 @@ msgstr "Sünkroonimist ei õnnestunud käivitada."
 
 #: admin/src/components/Wizard.js:69
 msgid ""
-"The plugin sends your published products to Appinio. Appinio builds the AI "
+"The plugin sends your published products to AppIn. AppIn builds the AI "
 "search index from them. A large catalogue takes a few minutes; you can go on "
 "while it runs."
 msgstr ""
-"Plugin saadab sinu avaldatud tooted Appiniole. Appinio loob nendest AI-"
+"Plugin saadab sinu avaldatud tooted AppInile. AppIn loob nendest AI-"
 "otsingu indeksi. Suure kataloogi puhul kulub paar minutit; võid samal ajal "
 "edasi minna."
 
@@ -1783,10 +1783,10 @@ msgstr "Tekst"
 
 #: blocks/search-button/index.js:74
 msgid ""
-"Leave empty to use the label from the Appinio Search settings, or \"AI "
+"Leave empty to use the label from the AppIn Search settings, or \"AI "
 "search\" in the visitor's language."
 msgstr ""
-"Jäta tühjaks, et kasutada Appinio Searchi seadete teksti või „AI-otsing“ "
+"Jäta tühjaks, et kasutada AppIn Searchi seadete teksti või „AI-otsing“ "
 "külastaja keeles."
 
 #: blocks/search-button/index.js:86
@@ -1803,10 +1803,10 @@ msgstr ""
 
 #: blocks/search-button/index.js:107
 msgid ""
-"Set the public search key in the Appinio Search settings. Until then, the "
+"Set the public search key in the AppIn Search settings. Until then, the "
 "button is not shown on the store."
 msgstr ""
-"Määra avalik otsinguvõti Appinio Searchi seadetes. Seni nuppu poes ei "
+"Määra avalik otsinguvõti AppIn Searchi seadetes. Seni nuppu poes ei "
 "näidata."
 
 #: blocks/search-button/index.js:112
@@ -1820,8 +1820,8 @@ msgstr "AI-otsingu nupp"
 
 #: blocks/search-button/block.json
 msgctxt "block description"
-msgid "A button that opens the Appinio AI search."
-msgstr "Nupp, mis avab Appinio AI-otsingu."
+msgid "A button that opens the AppIn AI search."
+msgstr "Nupp, mis avab AppIn AI-otsingu."
 
 #: blocks/search-button/block.json
 msgctxt "block keyword"

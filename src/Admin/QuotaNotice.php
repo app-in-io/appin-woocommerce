@@ -11,7 +11,7 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * A notice on WooCommerce and Appinio screens when the store has used 80% or 100% of its
+ * A notice on WooCommerce and AppIn screens when the store has used 80% or 100% of its
  * request or AI-token allowance. It reads only the cached account payload (1 hour, filled
  * by the Subscription tab), so it never makes an admin page wait for the API.
  */
@@ -41,8 +41,8 @@ final class QuotaNotice
 
         $full = $ratio >= 1.0;
         $message = $full
-            ? __('Appinio Search: your store has used its whole monthly allowance. Search can stop until the allowance resets. Upgrade the plan to keep it running.', 'appinio-search')
-            : __('Appinio Search: your store has used more than 80% of its monthly allowance.', 'appinio-search');
+            ? __('AppIn Search: your store has used its whole monthly allowance. Search can stop until the allowance resets. Upgrade the plan to keep it running.', 'appinio-search')
+            : __('AppIn Search: your store has used more than 80% of its monthly allowance.', 'appinio-search');
 
         printf(
             '<div class="notice notice-%s"><p>%s <a href="%s">%s</a></p></div>',

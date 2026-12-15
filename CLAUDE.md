@@ -1,6 +1,6 @@
 # appinio-search
 
-WordPress plugin: sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk sync + search widget. PHP 8.1+ | PSR-4 | PHPUnit 11 + Brain Monkey.
+WordPress plugin: sync WooCommerce products with AppIn AI Search. Real-time hooks + bulk sync + search widget. PHP 8.1+ | PSR-4 | PHPUnit 11 + Brain Monkey.
 
 Dev tools are pinned to PHP 8.2 (`config.platform.php` in `composer.json`, the lowest PHP in CI). Keep the pin: without it Dependabot proposes dev tools that need a newer PHP than CI runs. Raise it together with the CI matrix.
 
@@ -23,7 +23,7 @@ Dev tools are pinned to PHP 8.2 (`config.platform.php` in `composer.json`, the l
 ## Purpose
 
 WordPress/WooCommerce plugin that:
-1. Syncs products to Appinio API (`POST /v1/index/products`) on create/update/delete
+1. Syncs products to AppIn API (`POST /v1/index/products`) on create/update/delete
 2. Provides bulk sync and bulk delete via admin settings page
 3. Embeds the `<semantic-search>` Web Component from CDN for frontend search
    and the "AI search button" (`<semantic-search-button>`) as a block + shortcode, with admin settings (since 1.1.0)
@@ -92,7 +92,7 @@ WooCommerce + plugin settings). To reset:
 `docker compose -f compose.wordpress.yml down -v && make up-wp && make wp-setup`.
 
 Demo catalog: activate the **appin-demo-seeder** plugin
-(`wordpress-plugin/appin-demo-seeder`) and seed from wp-admin (Tools → Appinio Demo
+(`wordpress-plugin/appin-demo-seeder`) and seed from wp-admin (Tools → AppIn Demo
 Seeder) — it replaces the old `seed-products.php` WP-CLI seeder.
 
 ## Commands
@@ -160,7 +160,7 @@ npm run test:e2e                       # Playwright, needs make up-wp (see tests
 
 ## API Contract
 
-This plugin is an API client for the Appinio API:
+This plugin is an API client for the AppIn API:
 - `POST /v1/index/products` — index a product (with `X-Platform: woocommerce`)
 - `DELETE /v1/index/products` — remove a product
 - `POST /v1/search/products` — results-page takeover (`searchProducts()`, 20 s timeout, one attempt; the term is url-decoded like `WP_Query::parse_search()` does). A new search (page 1, no sort, no filter, no category: `SearchResults::isNewSearch()`) sends `X-Search-Source: results_page`, so the Dashboard counts it; a later page, a sort or a filter sends no header. The API stores the source only for the secret key
@@ -177,7 +177,7 @@ Field mapping is defined in `Mapper/ProductMapper.php` and must match the WooCom
 One codebase, two zips. Every difference lives in `src/Edition/`:
 
 - The main file calls `boot(__FILE__, 'wporg')`. `.github/scripts/build-woo.sh` rewrites it to
-  `'woo'`, renames the plugin to `Appinio Search` (WooCommerce trademark rules forbid "WooCommerce"
+  `'woo'`, renames the plugin to `AppIn Search` (WooCommerce trademark rules forbid "WooCommerce"
   in a product name), adds `Tested up to` (from `readme.txt`) and
   `Update URI: https://woocommerce.com/` after `Requires Plugins`, bundles compiled `.mo`, writes
   `changelog.txt` (top version must equal the header `Version`, or the build fails), replaces

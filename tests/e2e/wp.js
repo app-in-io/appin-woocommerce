@@ -44,7 +44,7 @@ function disconnect() {
 }
 
 /**
- * The store has keys (fake ones: every route that would send them to Appinio is mocked
+ * The store has keys (fake ones: every route that would send them to AppIn is mocked
  * in the browser) and the first run is finished.
  */
 function connect() {

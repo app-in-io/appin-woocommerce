@@ -4,11 +4,11 @@
 #
 # The Woo build is the same plugin with these differences:
 #   1. The main file boots the `woo` edition (WooCommerce.com billing, no dashboard links).
-#   2. The header: the name "Appinio Search" (no "WooCommerce", a trademark rule), a
+#   2. The header: the name "AppIn Search" (no "WooCommerce", a trademark rule), a
 #      `Tested up to` line, and an `Update URI` that stops WordPress from offering the
 #      wordpress.org release as an "update" over it (both builds keep the folder
 #      `appinio-search`, because the text domain must match the folder).
-#   3. A short `readme.txt` (QIT Validation needs one; no links to the Appinio dashboard).
+#   3. A short `readme.txt` (QIT Validation needs one; no links to the AppIn dashboard).
 #   4. WooCommerce.com serves no language packs, so the compiled `.mo` files and the JSON
 #      translations of the admin app ship in `languages/`, and a `changelog.txt`
 #      (WooCommerce.com requires it) lists the releases.
@@ -54,14 +54,14 @@ grep -q "boot(__FILE__, 'woo')" "$main" || { echo "::error::could not switch the
 # 2. The plugin header. awk, not sed: BSD sed (macOS) writes a literal `n` for `\n` in a
 #    replacement. Three changes:
 #    - Plugin Name: the WooCommerce trademark rules forbid "WooCommerce" in a product name
-#      (https://woocommerce.com/trademark-guidelines/), so the Woo build is "Appinio Search".
+#      (https://woocommerce.com/trademark-guidelines/), so the Woo build is "AppIn Search".
 #    - Tested up to: QIT Validation reads it from the main file too
 #      (https://qit.woo.com/docs/managed-tests/validation/); the value comes from readme.txt.
 #    - Update URI: stops WordPress from offering the wordpress.org release over this build.
 tested="$(sed -nE 's/^Tested up to: *([0-9][0-9.]*) *$/\1/p' readme.txt)"
 [ -n "$tested" ] || { echo "::error::readme.txt has no 'Tested up to:' value" >&2; exit 1; }
 awk -v tested="$tested" '
-    /^ \* Plugin Name:/ { print " * Plugin Name:       Appinio Search"; next }
+    /^ \* Plugin Name:/ { print " * Plugin Name:       AppIn Search"; next }
     { print }
     /^ \* Requires Plugins:/ {
         print " * Tested up to:      " tested
@@ -71,7 +71,7 @@ awk -v tested="$tested" '
 mv "${main}.new" "$main"
 
 for header in \
-    '^ \* Plugin Name: +Appinio Search$' \
+    '^ \* Plugin Name: +AppIn Search$' \
     '^ \* Requires Plugins: +woocommerce$' \
     "^ \\* Tested up to: +${tested//./\\.}$" \
     '^ \* Update URI: +https://woocommerce\.com/$'; do
@@ -79,10 +79,10 @@ for header in \
 done
 
 # 3. readme.txt: QIT Validation fails without one. The wordpress.org readme links to the
-#    Appinio dashboard, which WooCommerce.com forbids, so the Woo build gets a short readme:
+#    AppIn dashboard, which WooCommerce.com forbids, so the Woo build gets a short readme:
 #    the wordpress.org header block and short description, under the Woo name.
 awk '
-    NR == 1 { print "=== Appinio Search ==="; next }
+    NR == 1 { print "=== AppIn Search ==="; next }
     /^== / { exit }
     { print }
 ' readme.txt > "${dest}/readme.txt"
@@ -90,7 +90,7 @@ printf '%s\n' '== Description ==' '' \
     'AI semantic, multilingual product search for your store. Documentation and support are on WooCommerce.com.' '' \
     '== Changelog ==' '' 'See changelog.txt.' >> "${dest}/readme.txt"
 if grep -q "my\.app-in\.io" "${dest}/readme.txt"; then
-    echo "::error::the Woo readme.txt must not link to the Appinio dashboard" >&2
+    echo "::error::the Woo readme.txt must not link to the AppIn dashboard" >&2
     exit 1
 fi
 

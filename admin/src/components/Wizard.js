@@ -67,7 +67,7 @@ function FirstSync( { onNext } ) {
 			/>
 			<p>
 				{ __(
-					'The plugin sends your published products to Appinio. Appinio builds the AI search index from them. A large catalogue takes a few minutes; you can go on while it runs.',
+					'The plugin sends your published products to AppIn. AppIn builds the AI search index from them. A large catalogue takes a few minutes; you can go on while it runs.',
 					'appinio-search'
 				) }
 			</p>

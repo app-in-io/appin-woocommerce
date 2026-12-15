@@ -1,6 +1,6 @@
 # E2E tests of the admin app
 
-Playwright tests for WooCommerce → Appinio Search, against the WordPress dev harness of the
+Playwright tests for WooCommerce → AppIn Search, against the WordPress dev harness of the
 monorepo. They are not part of CI: CI has no WordPress harness.
 
 ## Run
@@ -25,8 +25,8 @@ npm run test:e2e
 - **Sign-in without a password.** `global-setup.js` asks WP-CLI (in the `wp-cli` container)
   to mint the auth cookies of the user `admin` (`APPINIO_E2E_USER` changes it). The tests
   start with these cookies.
-- **No call reaches Appinio.** The dev harness points the plugin to a remote sandbox API, so
-  every plugin route that calls Appinio (`connect/request-otp`, `connect/verify`, `status`,
+- **No call reaches AppIn.** The dev harness points the plugin to a remote sandbox API, so
+  every plugin route that calls AppIn (`connect/request-otp`, `connect/verify`, `status`,
   `sync`, `account`, `llm`) is answered in the browser. The routes that stay in WordPress run
   for real: `settings`, `onboarding/complete` and a refused public key.
 - **State through WP-CLI.** `wp.js` removes or sets the plugin's options before each test.

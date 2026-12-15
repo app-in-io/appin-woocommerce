@@ -11,7 +11,7 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * The store's connection to Appinio: the two keys in the options, and the first-run flag.
+ * The store's connection to AppIn: the two keys in the options, and the first-run flag.
  *
  * The wizard shows while there is no secret key, or while `appinio_onboarding_pending` is
  * set. The flag is set only for a new store (and for a pasted key), so an existing install
@@ -54,7 +54,7 @@ final class Connection
     }
 
     /**
-     * Forget both keys. The products stay marked as indexed: the index on Appinio stays too,
+     * Forget both keys. The products stay marked as indexed: the index on AppIn stays too,
      * and a reconnect to the same store finds it.
      */
     public function clear(): void

@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
 
 /**
  * Base of the plugin's REST routes (`appinio/v1`). The admin app calls only these routes:
- * the browser never talks to the Appinio API and never sees the secret key. Every route
+ * the browser never talks to the AppIn API and never sees the secret key. Every route
  * needs `manage_woocommerce`, the capability of the admin page, so a Shop Manager can use
  * it. WordPress checks the REST nonce (`X-WP-Nonce`) before the permission callback runs.
  *
@@ -60,7 +60,7 @@ abstract class RestController
     }
 
     /**
-     * A failed Appinio API call as a REST error. A rejected key is not the merchant's typo
+     * A failed AppIn API call as a REST error. A rejected key is not the merchant's typo
      * here (the key comes from the options), so it says to reconnect.
      *
      * @param  array{ok: bool, status: int, body: array<string, mixed>}  $result
@@ -70,24 +70,24 @@ abstract class RestController
         $status = $result['status'];
 
         if ($status === 401) {
-            return self::error('key_rejected', __('Appinio did not accept the saved key. Disconnect and connect the store again.', 'appinio-search'), 409);
+            return self::error('key_rejected', __('AppIn did not accept the saved key. Disconnect and connect the store again.', 'appinio-search'), 409);
         }
 
         if ($status === 403) {
-            return self::error('account_blocked', __('Your Appinio account or this store is paused. Write to support@app-in.io.', 'appinio-search'), 403);
+            return self::error('account_blocked', __('Your AppIn account or this store is paused. Write to support@app-in.io.', 'appinio-search'), 403);
         }
 
         if ($status === 422) {
-            return self::error('invalid', __('Appinio did not accept these values. Check the fields and try again.', 'appinio-search'), 422, [
+            return self::error('invalid', __('AppIn did not accept these values. Check the fields and try again.', 'appinio-search'), 422, [
                 'errors' => self::fieldErrors($result['body']),
             ]);
         }
 
         if (Client::isRetryable($status)) {
-            return self::error('unreachable', __('Could not reach Appinio. Please try again in a moment.', 'appinio-search'), 502);
+            return self::error('unreachable', __('Could not reach AppIn. Please try again in a moment.', 'appinio-search'), 502);
         }
 
-        return self::error('refused', __('Appinio refused the request. Please try again or write to support@app-in.io.', 'appinio-search'), 409);
+        return self::error('refused', __('AppIn refused the request. Please try again or write to support@app-in.io.', 'appinio-search'), 409);
     }
 
     /**

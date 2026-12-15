@@ -72,7 +72,7 @@
 							__next40pxDefaultSize: true,
 							label: __( 'Label', 'appinio-search' ),
 							help: __(
-								'Leave empty to use the label from the Appinio Search settings, or "AI search" in the visitor\'s language.',
+								'Leave empty to use the label from the AppIn Search settings, or "AI search" in the visitor\'s language.',
 								'appinio-search'
 							),
 							value: attributes.label,
@@ -105,7 +105,7 @@
 							components.Notice,
 							{ status: 'warning', isDismissible: false },
 							__(
-								'Set the public search key in the Appinio Search settings. Until then, the button is not shown on the store.',
+								'Set the public search key in the AppIn Search settings. Until then, the button is not shown on the store.',
 								'appinio-search'
 							),
 							' ',
