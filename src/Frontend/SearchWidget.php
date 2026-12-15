@@ -207,6 +207,15 @@ final class SearchWidget
             : esc_url(home_url('/')) . '?s={query}&post_type=product&' . SearchResults::FROM_WIDGET . '=1';
         $attrs .= \sprintf(' show-all-url="%s"', $showAllUrl);
 
+        // "Show all results (N)": the widget shows its search total only when the link opens
+        // the AI results of the same search, so the page lists the same products. With the
+        // standard results, or when WooCommerce hides out-of-stock products (the index counts
+        // them), the page can list fewer: no number then. Without a known language the window
+        // filters by the page's <html lang> and the results page by none: no number either.
+        if (self::showAllCountsMatch($lang)) {
+            $attrs .= ' show-all-count=""';
+        }
+
         // Widget appearance chosen by the store owner (the widget honors an explicit
         // `theme`, but which theme the store wants is the plugin's decision). `auto` is
         // resolved client-side from the host background — see themeScript().
@@ -218,12 +227,26 @@ final class SearchWidget
 
         echo wp_kses(
             \sprintf('<semantic-search %s></semantic-search>', $attrs),
-            ['semantic-search' => ['api-key' => true, 'platform' => true, 'category-id' => true, 'input-selector' => true, 'input-binding' => true, 'show-all-url' => true, 'theme' => true, 'lang' => true]]
+            ['semantic-search' => ['api-key' => true, 'platform' => true, 'category-id' => true, 'input-selector' => true, 'input-binding' => true, 'show-all-url' => true, 'show-all-count' => true, 'theme' => true, 'lang' => true]]
         );
 
         if ($theme === 'auto') {
             wp_print_inline_script_tag($this->themeScript());
         }
+    }
+
+    /**
+     * True when "Show all results" opens a page that lists the products the AI search counts:
+     * the AI results, a store that does not hide out-of-stock products, and a known language
+     * (WPML / Polylang) that both the window and the results page search with.
+     */
+    private static function showAllCountsMatch(?string $lang): bool
+    {
+        $opensAiResults = WidgetSettings::sanitizeShowAll(get_option(WidgetSettings::SHOW_ALL, WidgetSettings::SHOW_ALL_AI)) === WidgetSettings::SHOW_ALL_AI;
+
+        return $lang !== null
+            && $opensAiResults
+            && get_option('woocommerce_hide_out_of_stock_items', 'no') !== 'yes';
     }
 
     /**

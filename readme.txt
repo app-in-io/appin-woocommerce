@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.3
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -222,6 +222,9 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.7.0 =
+* New: "Show all results" in the AI search window can show the number of products, for example "Show all results (8)", when the search is certain of it. It shows on stores with WPML or Polylang, with "AI results", when WooCommerce does not hide out-of-stock products.
+
 = 1.6.3 =
 * Fixed: "Show all results" in the AI search window opens the WooCommerce product results page, with prices, Add to cart, filters and sorting. Before, some themes showed the products as blog posts.
 * Changed: the plugin is called "AppIn Search" again. Your settings do not change.
@@ -297,6 +300,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+"Show all results" can show the number of products.
 
 = 1.6.3 =
 "Show all results" opens the WooCommerce product results page. The plugin name is "AppIn Search".

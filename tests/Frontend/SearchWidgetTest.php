@@ -257,6 +257,77 @@ class SearchWidgetTest extends TestCase
         self::assertStringContainsString('show-all-url="https://store.test/search/{query}/?post_type=product&appinio_all=1"', $output);
     }
 
+    /**
+     * @param  array<string, string>  $options
+     */
+    private function renderWithOptions(array $options, ?string $lang = 'de'): string
+    {
+        Functions\when('get_option')->alias(fn ($key, $default = '') => $options[$key] ?? match ($key) {
+            'appinio_public_key' => 'pk_live_abc123',
+            'appinio_search_selector' => '',
+            default => $default,
+        });
+        Functions\when('esc_attr')->returnArg();
+        Functions\when('is_product_category')->justReturn(false);
+
+        $resolver = new class($lang) extends LanguageResolver
+        {
+            public function __construct(private ?string $language) {}
+
+            public function currentLanguage(): ?string
+            {
+                return $this->language;
+            }
+        };
+
+        ob_start();
+        (new SearchWidget($resolver))->renderElement();
+
+        return (string) ob_get_clean();
+    }
+
+    public function test_render_element_hides_the_count_without_a_known_language(): void
+    {
+        // A single-language store: the window filters by <html lang>, the results page by
+        // no language, so the two can find different products.
+        self::assertStringNotContainsString('show-all-count', $this->renderWithOptions([], null));
+    }
+
+    public function test_render_element_allows_show_all_count_through_wp_kses(): void
+    {
+        $allowed = null;
+        Functions\when('wp_kses')->alias(function (string $html, array $allowedHtml) use (&$allowed): string {
+            $allowed = $allowedHtml;
+
+            return $html;
+        });
+
+        $this->renderWithOptions([]);
+
+        self::assertTrue($allowed['semantic-search']['show-all-count'] ?? false);
+    }
+
+    public function test_render_element_lets_the_widget_count_when_the_link_opens_ai_results(): void
+    {
+        self::assertStringContainsString('show-all-count=""', $this->renderWithOptions([]));
+    }
+
+    public function test_render_element_hides_the_count_when_the_link_opens_standard_results(): void
+    {
+        // The standard WooCommerce search can find a different number of products.
+        $output = $this->renderWithOptions(['appinio_show_all' => 'standard']);
+
+        self::assertStringNotContainsString('show-all-count', $output);
+    }
+
+    public function test_render_element_hides_the_count_when_out_of_stock_products_are_hidden(): void
+    {
+        // The index counts out-of-stock products; the product results page would not list them.
+        $output = $this->renderWithOptions(['woocommerce_hide_out_of_stock_items' => 'yes']);
+
+        self::assertStringNotContainsString('show-all-count', $output);
+    }
+
     public function test_render_element_show_all_url_falls_back_when_token_mangled(): void
     {
         Functions\when('get_option')->alias(fn ($key, $default = '') => match ($key) {

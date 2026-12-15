@@ -6,6 +6,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-15
+
+### Added
+
+- **"Show all results (N)" shows the number of AI results.** The search window gets the new
+  attribute `show-all-count`, so it shows the search total next to the link (AppIn Search widget
+  with `total` in the search response). The plugin sets it only when all of these are true:
+  - "Show all results" opens the AI results (not "Standard results").
+  - WooCommerce does not hide out-of-stock products (`woocommerce_hide_out_of_stock_items`).
+    The AI search counts those products, and the results page would list fewer.
+  - WPML or Polylang gives the language. Without them the search window filters by the page
+    language and the results page by none, so the two can find different products.
+
+  A search on a category page shows no number either (the widget's own rule: the link opens the
+  whole store).
+
 ## [1.6.3] - 2026-12-15
 
 ### Fixed
