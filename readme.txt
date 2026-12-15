@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,7 +56,7 @@ You upgrade, pay and download invoices on the **Plan & account** tab in WP admin
 * Variable and grouped products — the parent is indexed with min/max variation price and aggregated attributes; grouped products include their children.
 * Product Bundles — bundles are indexed with the bundle price range and the products they contain.
 * AI search window — opens from your store's search field. The plugin finds the search field of most themes by itself.
-* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If AppIn does not answer, the page shows your standard results. This also works with themes that make their own product lists on the search page, for example Jupiter X.
+* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. After a search from the search field, pages and posts still come from your standard search. "Show all results" opens the product results page of WooCommerce, with prices and Add to cart. When the AI search finds one product, WooCommerce opens that product. If AppIn does not answer, the page shows your standard results. This also works with themes that make their own product lists on the search page, for example Jupiter X.
 * Keep your standard search — choose "Only the AI search button", and your search field works as before.
 * AI search button — add it with a block or the `[appinio_search_button]` shortcode. Set its label (translatable with Polylang or WPML), colours and icon on the **Widget** tab, with a live preview.
 * Light / Dark / Auto — pick a widget theme, or let Auto match your store's background.
@@ -222,6 +222,10 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.6.3 =
+* Fixed: "Show all results" in the AI search window opens the WooCommerce product results page, with prices, Add to cart, filters and sorting. Before, some themes showed the products as blog posts.
+* Changed: the plugin is called "AppIn Search" again. Your settings do not change.
+
 = 1.6.2 =
 * Fixed: with themes such as Jupiter X, the search results page keeps the theme's normal look (title, sidebar, "New search") when the AI search finds products that the exact words do not. Before, a small typo showed the AI products in the theme's "No results" layout.
 * Fixed: translations follow the rules of each WordPress translation team (Dutch, German, Estonian, Ukrainian).
@@ -293,6 +297,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.6.3 =
+"Show all results" opens the WooCommerce product results page. The plugin name is "AppIn Search".
 
 = 1.6.2 =
 The search results page of themes such as Jupiter X keeps its normal look after a typo. Translation fixes and Swiss German.

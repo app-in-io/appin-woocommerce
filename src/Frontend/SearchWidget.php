@@ -192,16 +192,19 @@ final class SearchWidget
         // plugin's job. Built via get_search_link() so it honors both plain (?s=) and
         // pretty (/search/term/) permalinks, matching the results-page takeover, which
         // hooks is_search() + the `s` var for either form.
+        // The link is a product search (`post_type=product`): WooCommerce then renders its
+        // product results page (prices, Add to cart, sorting), not the theme's generic search
+        // template, and SearchResults keeps the native product query (AI products only).
         // The link carries SearchResults::FROM_WIDGET, so that results page follows the
         // owner's "Show all results" choice, apart from the store's own search form.
         $token = '__APPINIO_Q__';
-        $searchUrl = esc_url(add_query_arg(SearchResults::FROM_WIDGET, '1', get_search_link($token)));
+        $searchUrl = esc_url(add_query_arg(SearchResults::FROM_WIDGET, '1', add_query_arg('post_type', 'product', get_search_link($token))));
         // If a permalink/search filter mangled the token (slug-sanitized, lowercased, …)
         // it won't be found — fall back to the always-valid plain ?s= form so the
         // {query} placeholder is never lost.
         $showAllUrl = str_contains($searchUrl, $token)
             ? str_replace($token, '{query}', $searchUrl)
-            : esc_url(home_url('/')) . '?s={query}&' . SearchResults::FROM_WIDGET . '=1';
+            : esc_url(home_url('/')) . '?s={query}&post_type=product&' . SearchResults::FROM_WIDGET . '=1';
         $attrs .= \sprintf(' show-all-url="%s"', $showAllUrl);
 
         // Widget appearance chosen by the store owner (the widget honors an explicit

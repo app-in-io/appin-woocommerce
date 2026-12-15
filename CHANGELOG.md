@@ -6,6 +6,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-15
+
+### Fixed
+
+- **"Show all results" opens the product results page of WooCommerce.** The link of the AI
+  search window opened the theme's generic search page. There the products showed as blog
+  posts, with a date and an author, and without a price or Add to cart (woo.app-in.io:
+  `/search/warm hody for kids/?appinio_all=1`). The link is now a product search
+  (`post_type=product`), with plain (`/?s=`) and pretty (`/search/…/`) permalinks. With "AI
+  results" the page shows the AI products in the WooCommerce product grid, with its filters
+  and its price, popularity and rating sorts (the AI order replaces the date and name sorts).
+  When the AI search finds one product, WooCommerce opens that product's page. With
+  "Standard results" it is the standard WooCommerce product search. The link no longer lists
+  posts or pages. A search from the store's own search field does not change.
+
 ### Changed
 
 - **The display name is "AppIn Search" again** (was "Appinio Search"). The brand is AppIn in
