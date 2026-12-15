@@ -12,7 +12,7 @@ if (! defined('ABSPATH')) {
 
 /**
  * Billing of the wordpress.org build: Stripe Checkout and the Stripe Customer Portal.
- * The Appinio API makes the Stripe session and answers with its URL. Stripe Checkout
+ * The AppIn API makes the Stripe session and answers with its URL. Stripe Checkout
  * collects the address, the VAT ID and the Terms consent, so the plugin asks for none.
  * Cancelling happens in the Customer Portal (at the end of the paid period).
  *
@@ -68,7 +68,7 @@ final class StripeBilling implements BillingUpstream
     }
 
     /**
-     * The Appinio page, opened on the plan tab. `appinio_return` tells the admin app to read
+     * The AppIn page, opened on the plan tab. `appinio_return` tells the admin app to read
      * the plan again (it may have changed on Stripe) and where the merchant comes from:
      * `checkout` (paid), `cancelled` (left the checkout) or `1` (the customer portal).
      */

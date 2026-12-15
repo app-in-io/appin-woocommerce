@@ -9,9 +9,9 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * Announces to the Appinio API that the store just connected, whenever the merchant
+ * Announces to the AppIn API that the store just connected, whenever the merchant
  * saves (or first sets) their API key. In the wordpress.org build this lets a
- * dashboard-first account — one created on the Appinio website and sitting on the Free
+ * dashboard-first account — one created on the AppIn website and sitting on the Free
  * plan — claim the founding trial after wiring up the plugin. In the Woo Marketplace
  * build it marks the account as a WooCommerce.com-billed account.
  *

@@ -86,7 +86,7 @@ class SearchButtonTest extends TestCase
 
         Functions\expect('pll_register_string')
             ->once()
-            ->with('appinio_button_label', 'Search with AI', 'Appinio Search');
+            ->with('appinio_button_label', 'Search with AI', 'AppIn Search');
 
         SearchButton::registerPolylangStrings();
 

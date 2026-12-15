@@ -30,7 +30,7 @@ interface Edition
     /** The API endpoint the plugin calls when the store connects (the API key is saved). */
     public function connectedEndpoint(): string;
 
-    /** The Appinio dashboard, or null when the build must not link outside WordPress. */
+    /** The AppIn dashboard, or null when the build must not link outside WordPress. */
     public function dashboardUrl(): ?string;
 
     /** Hooks only this build needs. Called once on boot. */

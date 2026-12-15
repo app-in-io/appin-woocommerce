@@ -110,7 +110,7 @@ export function storeHealth( status ) {
  *   stayed in the search.
  * - `not_cleaned`: no "Sync all products" removed the unpublished products yet.
  * - `unknown_products`: a sync removed them, so the rest are products the store no
- *   longer has. The plugin cannot know them; Appinio support can remove them.
+ *   longer has. The plugin cannot know them; AppIn support can remove them.
  *
  * @param {?Object} status `GET /status`.
  * @return {('auto_sync_off'|'not_cleaned'|'unknown_products')} Cause.

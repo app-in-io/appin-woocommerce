@@ -90,7 +90,7 @@ final class SearchButton
                 continue;
             }
 
-            pll_register_string($option, $value, 'Appinio Search');
+            pll_register_string($option, $value, 'AppIn Search');
         }
     }
 

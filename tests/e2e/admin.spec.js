@@ -1,8 +1,8 @@
 /**
- * The admin app on WooCommerce → Appinio Search.
+ * The admin app on WooCommerce → AppIn Search.
  *
  * The dev harness sends plugin API calls to a remote sandbox, so every plugin route that
- * would call Appinio is answered in the browser (`mockRoute`). Routes that stay inside
+ * would call AppIn is answered in the browser (`mockRoute`). Routes that stay inside
  * WordPress (settings, onboarding, a refused key) run for real.
  */
 const { test, expect } = require( '@playwright/test' );
@@ -118,7 +118,7 @@ test.describe( 'not connected: the wizard', () => {
 		await expect( page.getByRole( 'heading', { name: 'Product sync' } ) ).toBeVisible();
 	} );
 
-	test( 'refuses a public key without calling Appinio', async ( { page } ) => {
+	test( 'refuses a public key without calling AppIn', async ( { page } ) => {
 		await page.goto( PAGE );
 		await page.getByRole( 'button', { name: 'Enter the key' } ).click();
 		await page.getByLabel( 'Secret key' ).fill( 'pk_live_abc' );
@@ -224,7 +224,7 @@ test.describe( 'connected: the tabs', () => {
 				return request.fulfill( {
 					status: 502,
 					contentType: 'application/json',
-					body: JSON.stringify( { code: 'appinio_upstream', message: 'Appinio did not answer.' } ),
+					body: JSON.stringify( { code: 'appinio_upstream', message: 'AppIn did not answer.' } ),
 				} );
 			}
 			return request.fulfill( {
@@ -310,7 +310,7 @@ test.describe( 'connected: the tabs', () => {
 		await expect( notice( page, 'Payment received. Your plan is being activated.' ) ).toBeVisible();
 		await expect( page.getByText( 'Activating', { exact: true } ) ).toBeVisible();
 		await expect( page.getByRole( 'button', { name: 'Upgrade to Pro' } ) ).toHaveCount( 0 );
-		await expect( page.getByText( 'managed by Appinio support' ) ).toHaveCount( 0 );
+		await expect( page.getByText( 'managed by AppIn support' ) ).toHaveCount( 0 );
 
 		await expect( notice( page, 'Payment done. Your Pro plan is active.' ) ).toBeVisible( { timeout: 20000 } );
 		await expect( page.getByRole( 'button', { name: 'Manage payment and invoices' } ) ).toBeVisible();
@@ -327,7 +327,7 @@ test.describe( 'connected: the tabs', () => {
 		await page.getByLabel( 'AI provider' ).selectOption( 'anthropic' );
 
 		await expect( page.getByLabel( 'Model' ) ).toHaveValue( 'claude-haiku-e2e' );
-		await expect( page.getByText( 'Appinio recommends claude-haiku-e2e for this provider.' ) ).toBeVisible();
+		await expect( page.getByText( 'AppIn recommends claude-haiku-e2e for this provider.' ) ).toBeVisible();
 	} );
 
 	test( 'old products in the search: auto-sync is off', async ( { page } ) => {
@@ -359,7 +359,7 @@ test.describe( 'connected: the tabs', () => {
 		await page.goto( PAGE );
 
 		await expect( notice( page, 'The AI search has 240 products, but your store has 12 published products.' ) ).toBeVisible();
-		await expect( notice( page, 'the plugin cannot find them any more. Appinio support can remove them.' ) ).toBeVisible();
+		await expect( notice( page, 'the plugin cannot find them any more. AppIn support can remove them.' ) ).toBeVisible();
 		await expect( page.locator( '.appinio-status' ).getByRole( 'link', { name: 'Write to support' } ) ).toHaveAttribute( 'href', 'mailto:support@app-in.io' );
 	} );
 

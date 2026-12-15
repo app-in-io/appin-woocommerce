@@ -51,7 +51,7 @@ final class AnalyticsController extends RestController
         // A 2xx answer without the counts (a proxy page, an older API) must not read as "no
         // searches yet".
         if (! \is_int($result['body']['searches'] ?? null)) {
-            return self::error('unreadable', __('Appinio sent an answer the plugin cannot read. Please try again or write to support@app-in.io.', 'appinio-search'), 502);
+            return self::error('unreadable', __('AppIn sent an answer the plugin cannot read. Please try again or write to support@app-in.io.', 'appinio-search'), 502);
         }
 
         return self::ok($this->withStandardResults($result['body']));

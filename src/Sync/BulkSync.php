@@ -182,7 +182,7 @@ class BulkSync
                 if (defined('WP_DEBUG') && WP_DEBUG) {
                     // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- gated behind WP_DEBUG above; this is the only diagnostic channel a store owner has.
                     error_log(\sprintf(
-                        '[Appinio Search] Bulk sync batch failed (page %d): HTTP %d — %s',
+                        '[AppIn Search] Bulk sync batch failed (page %d): HTTP %d — %s',
                         $page,
                         $result['status'],
                         $result['body']['error'] ?? $result['body']['message'] ?? 'unknown'
@@ -310,7 +310,7 @@ class BulkSync
                 if (defined('WP_DEBUG') && WP_DEBUG) {
                     // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- gated behind WP_DEBUG above; this is the only diagnostic channel a store owner has.
                     error_log(\sprintf(
-                        '[Appinio Search] Bulk delete failed for #%d: HTTP %d',
+                        '[AppIn Search] Bulk delete failed for #%d: HTTP %d',
                         $productId,
                         $result['status']
                     ));

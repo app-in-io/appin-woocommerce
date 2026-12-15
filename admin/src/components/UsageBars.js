@@ -74,7 +74,7 @@ export default function UsageBars( { usage, byok, searchesOnly = false } ) {
 			/>
 			<p className="description">
 				{ __(
-					'Each search a visitor runs counts as one. If you also use the Appinio chat, each chat message counts too. Syncing products does not count.',
+					'Each search a visitor runs counts as one. If you also use the AppIn chat, each chat message counts too. Syncing products does not count.',
 					'appinio-search'
 				) }
 			</p>

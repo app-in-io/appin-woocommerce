@@ -15,9 +15,9 @@ if (! defined('ABSPATH')) {
  * Billing of the WooCommerce Marketplace build: the plan, the WooCommerce.com subscription,
  * and the hand-offs to buy or cancel Pro. The admin app shows it on the Subscription tab.
  *
- * A purchase starts on the Appinio API (it holds the WooCommerce.com API secret), which
+ * A purchase starts on the AppIn API (it holds the WooCommerce.com API secret), which
  * answers with a woocommerce.com page where the merchant confirms and pays. WooCommerce.com
- * then sends the merchant back to the Appinio page. The plan changes only once the API
+ * then sends the merchant back to the AppIn page. The plan changes only once the API
  * reads the paid contract, so the state says "payment pending" until then. The open
  * checkout lives in a per-user transient, never in the URL: a URL arg would survive reloads.
  *

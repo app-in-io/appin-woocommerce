@@ -5,7 +5,7 @@
 	"title": "AI search button",
 	"category": "widgets",
 	"icon": "search",
-	"description": "A button that opens the Appinio AI search.",
+	"description": "A button that opens the AppIn AI search.",
 	"keywords": [ "search", "ai", "appinio" ],
 	"textdomain": "appinio-search",
 	"attributes": {

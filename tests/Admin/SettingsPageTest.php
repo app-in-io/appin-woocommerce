@@ -40,7 +40,7 @@ class SettingsPageTest extends TestCase
         Functions\when('esc_html__')->returnArg();
         Functions\when('esc_html')->returnArg();
         Functions\when('esc_url')->returnArg();
-        Functions\when('get_admin_page_title')->justReturn('Appinio Search');
+        Functions\when('get_admin_page_title')->justReturn('AppIn Search');
         Functions\when('get_bloginfo')->justReturn('My <Shop>');
         Functions\when('wp_get_current_user')->justReturn((object) ['user_email' => 'admin@shop.test']);
         Functions\when('plugins_url')->alias(static fn (string $path) => 'https://shop.test/wp-content/plugins/appinio-search/' . $path);
@@ -73,7 +73,7 @@ class SettingsPageTest extends TestCase
         $this->page()->render();
         $html = (string) ob_get_clean();
 
-        self::assertSame('<div class="wrap"><h1>Appinio Search</h1><div id="appinio-admin-root"></div></div>', $html);
+        self::assertSame('<div class="wrap"><h1>AppIn Search</h1><div id="appinio-admin-root"></div></div>', $html);
     }
 
     public function test_render_says_so_when_the_build_is_missing(): void
@@ -82,7 +82,7 @@ class SettingsPageTest extends TestCase
         $this->page(pluginDir: $this->pluginDir . '/nowhere')->render();
         $html = (string) ob_get_clean();
 
-        self::assertStringContainsString('The admin app of Appinio Search is missing', $html);
+        self::assertStringContainsString('The admin app of AppIn Search is missing', $html);
         self::assertStringContainsString('id="appinio-admin-root"', $html);
     }
 
@@ -225,7 +225,7 @@ class SettingsPageTest extends TestCase
         $this->page()->render();
         $html = (string) ob_get_clean();
 
-        self::assertSame(['id' => 'appinio-search', 'screen_id' => 'woocommerce_page_appinio-search', 'title' => 'Appinio Search'], $connected);
-        self::assertStringContainsString('<h1 class="screen-reader-text">Appinio Search</h1>', $html, 'the header shows the title');
+        self::assertSame(['id' => 'appinio-search', 'screen_id' => 'woocommerce_page_appinio-search', 'title' => 'AppIn Search'], $connected);
+        self::assertStringContainsString('<h1 class="screen-reader-text">AppIn Search</h1>', $html, 'the header shows the title');
     }
 }

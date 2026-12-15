@@ -41,7 +41,7 @@ export function endpointRequired( form, saved ) {
 }
 
 /**
- * The model Appinio recommends for a provider: `default_models` from `GET /llm`, else
+ * The model AppIn recommends for a provider: `default_models` from `GET /llm`, else
  * `default_model` when it is the saved provider, else ''.
  *
  * @param {string}  provider
@@ -77,7 +77,7 @@ export function initialModel( provider, saved ) {
 }
 
 /**
- * The model to send: '' while it is the recommended one, so the store follows Appinio's
+ * The model to send: '' while it is the recommended one, so the store follows AppIn's
  * recommendation when it changes.
  *
  * @param {Object}  form

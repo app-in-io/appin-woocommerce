@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce 1.5.0\n"
+"Project-Id-Version: AppIn Search – AI Semantic & Multilingual Product Search for WooCommerce 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: appinio-search.php
-msgid "Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce"
+msgid "AppIn Search – AI Semantic & Multilingual Product Search for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: appinio-search.php
-msgid "Sync WooCommerce products with Appinio AI Search. Real-time hooks + bulk sync."
+msgid "Sync WooCommerce products with AppIn AI Search. Real-time hooks + bulk sync."
 msgstr ""
 
 #. Author of the plugin
@@ -35,15 +35,15 @@ msgid "appinio"
 msgstr ""
 
 #: inio-search.php:49
-msgid "Appinio Search requires WooCommerce to be installed and active."
+msgid "AppIn Search requires WooCommerce to be installed and active."
 msgstr ""
 
 #: src/Admin/QuotaNotice.php:44
-msgid "Appinio Search: your store has used its whole monthly allowance. Search can stop until the allowance resets. Upgrade the plan to keep it running."
+msgid "AppIn Search: your store has used its whole monthly allowance. Search can stop until the allowance resets. Upgrade the plan to keep it running."
 msgstr ""
 
 #: src/Admin/QuotaNotice.php:45
-msgid "Appinio Search: your store has used more than 80% of its monthly allowance."
+msgid "AppIn Search: your store has used more than 80% of its monthly allowance."
 msgstr ""
 
 #: src/Admin/QuotaNotice.php:52
@@ -57,15 +57,15 @@ msgstr ""
 #: src/Admin/SettingsPage.php:70
 #: src/Admin/SettingsPage.php:71
 #: src/Admin/SettingsPage.php:83
-msgid "Appinio Search"
+msgid "AppIn Search"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:138
-msgid "The admin app of Appinio Search is missing. Reinstall the plugin."
+msgid "The admin app of AppIn Search is missing. Reinstall the plugin."
 msgstr ""
 
 #: src/Rest/AnalyticsController.php:54
-msgid "Appinio sent an answer the plugin cannot read. Please try again or write to support@app-in.io."
+msgid "AppIn sent an answer the plugin cannot read. Please try again or write to support@app-in.io."
 msgstr ""
 
 #: src/Rest/BillingController.php:41
@@ -77,15 +77,15 @@ msgid "A Pro subscription is already active, or a purchase is in progress. Reloa
 msgstr ""
 
 #: src/Rest/BillingController.php:79
-msgid "Your Appinio account already pays through another billing method. Please contact Appinio support."
+msgid "Your AppIn account already pays through another billing method. Please contact AppIn support."
 msgstr ""
 
 #: src/Rest/BillingController.php:80
-msgid "This store's address does not match your Appinio account. Please contact Appinio support."
+msgid "This store's address does not match your AppIn account. Please contact AppIn support."
 msgstr ""
 
 #: src/Rest/BillingController.php:81
-msgid "Confirm your account email first: open the link in the email from Appinio."
+msgid "Confirm your account email first: open the link in the email from AppIn."
 msgstr ""
 
 #: src/Rest/BillingController.php:82
@@ -98,7 +98,7 @@ msgid "Could not reach the payment page. Please try again in a few minutes."
 msgstr ""
 
 #: src/Rest/BillingController.php:84
-msgid "Payment is not available for this store right now. Please contact Appinio support."
+msgid "Payment is not available for this store right now. Please contact AppIn support."
 msgstr ""
 
 #: src/Rest/ConnectController.php:54
@@ -115,7 +115,7 @@ msgstr ""
 
 #: src/Rest/ConnectController.php:87
 #: src/Rest/RestController.php:87
-msgid "Could not reach Appinio. Please try again in a moment."
+msgid "Could not reach AppIn. Please try again in a moment."
 msgstr ""
 
 #: src/Rest/ConnectController.php:96
@@ -131,11 +131,11 @@ msgid "That code is invalid or expired. Check the email or request a new code."
 msgstr ""
 
 #: src/Rest/ConnectController.php:123
-msgid "Your Appinio account already has a store. Each subscription covers one store. Write to support@app-in.io to add more."
+msgid "Your AppIn account already has a store. Each subscription covers one store. Write to support@app-in.io to add more."
 msgstr ""
 
 #: src/Rest/ConnectController.php:126
-msgid "Could not reach Appinio to verify the code. Please try again in a moment."
+msgid "Could not reach AppIn to verify the code. Please try again in a moment."
 msgstr ""
 
 #: src/Rest/ConnectController.php:146
@@ -147,27 +147,27 @@ msgid "Paste the secret key: it starts with \"sk_\"."
 msgstr ""
 
 #: src/Rest/ConnectController.php:156
-msgid "Appinio did not accept this key. Check that you copied the whole secret key."
+msgid "AppIn did not accept this key. Check that you copied the whole secret key."
 msgstr ""
 
 #: src/Rest/ConnectController.php:190
-msgid "Another Appinio integration manages this store (for example the Shopify app). Write to support@app-in.io."
+msgid "Another AppIn integration manages this store (for example the Shopify app). Write to support@app-in.io."
 msgstr ""
 
 #: src/Rest/RestController.php:73
-msgid "Appinio did not accept the saved key. Disconnect and connect the store again."
+msgid "AppIn did not accept the saved key. Disconnect and connect the store again."
 msgstr ""
 
 #: src/Rest/RestController.php:77
-msgid "Your Appinio account or this store is paused. Write to support@app-in.io."
+msgid "Your AppIn account or this store is paused. Write to support@app-in.io."
 msgstr ""
 
 #: src/Rest/RestController.php:81
-msgid "Appinio did not accept these values. Check the fields and try again."
+msgid "AppIn did not accept these values. Check the fields and try again."
 msgstr ""
 
 #: src/Rest/RestController.php:90
-msgid "Appinio refused the request. Please try again or write to support@app-in.io."
+msgid "AppIn refused the request. Please try again or write to support@app-in.io."
 msgstr ""
 
 #: src/Rest/SyncController.php:49
@@ -188,7 +188,7 @@ msgid "Could not save the settings."
 msgstr ""
 
 #: admin/src/App.js:107
-msgid "The store is disconnected. To connect it again, use the email address of the Appinio account: you get new keys, and your index and plan stay."
+msgid "The store is disconnected. To connect it again, use the email address of the AppIn account: you get new keys, and your index and plan stay."
 msgstr ""
 
 #: admin/src/App.js:135
@@ -258,7 +258,7 @@ msgstr ""
 #. translators: %s: support email address.
 #: admin/src/components/BillingSection.js:188
 #, js-format
-msgid "Your plan is managed by Appinio support. Write to %s to change it."
+msgid "Your plan is managed by AppIn support. Write to %s to change it."
 msgstr ""
 
 #: admin/src/components/BillingSection.js:220
@@ -323,15 +323,15 @@ msgid "Something went wrong. Please try again."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:125
-msgid "Appinio adds an AI search to your store. Shoppers describe what they need in their own words, and the search finds the right products."
+msgid "AppIn adds an AI search to your store. Shoppers describe what they need in their own words, and the search finds the right products."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:133
-msgid "Enter the email address of the Appinio account that owns this store. We send it a code. The code gives this store a new key pair, and the old keys stop working."
+msgid "Enter the email address of the AppIn account that owns this store. We send it a code. The code gives this store a new key pair, and the old keys stop working."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:137
-msgid "To start, enter your email address. We send you a 6-digit code. A new store gets a free Appinio account."
+msgid "To start, enter your email address. We send you a 6-digit code. A new store gets a free AppIn account."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:145
@@ -343,7 +343,7 @@ msgid "Store name"
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:156
-msgid "The name of your shop. It helps you find this store in your Appinio account."
+msgid "The name of your shop. It helps you find this store in your AppIn account."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:169
@@ -365,7 +365,7 @@ msgid "To send the code, agree to the terms above."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:212
-msgid "Did Appinio support give you a secret key?"
+msgid "Did AppIn support give you a secret key?"
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:221
@@ -405,7 +405,7 @@ msgid "To resend the code, start over and agree to the terms again."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:304
-msgid "Paste the secret key that Appinio support gave you. It starts with \"sk_\". The public key is filled in for you."
+msgid "Paste the secret key that AppIn support gave you. It starts with \"sk_\". The public key is filled in for you."
 msgstr ""
 
 #: admin/src/components/ConnectForm.js:312
@@ -487,7 +487,7 @@ msgid "Could not save the AI provider."
 msgstr ""
 
 #: admin/src/components/LlmSection.js:122
-msgid "The AI search uses Appinio AI, which your plan includes. Most stores keep it. To use your own AI account instead, choose its provider and enter its API key. Then your provider bills the AI costs, and the AI token limit no longer applies."
+msgid "The AI search uses AppIn AI, which your plan includes. Most stores keep it. To use your own AI account instead, choose its provider and enter its API key. Then your provider bills the AI costs, and the AI token limit no longer applies."
 msgstr ""
 
 #: admin/src/components/LlmSection.js:133
@@ -500,7 +500,7 @@ msgid "AI provider"
 msgstr ""
 
 #: admin/src/components/LlmSection.js:144
-msgid "Appinio AI (included in the plan)"
+msgid "AppIn AI (included in the plan)"
 msgstr ""
 
 #: admin/src/components/LlmSection.js:167
@@ -514,11 +514,11 @@ msgstr ""
 #. translators: %s: last four characters of the saved key.
 #: admin/src/components/LlmSection.js:179
 #, js-format
-msgid "A key ending in …%s is saved. Leave empty to keep it. Appinio checks a new key before it saves it."
+msgid "A key ending in …%s is saved. Leave empty to keep it. AppIn checks a new key before it saves it."
 msgstr ""
 
 #: admin/src/components/LlmSection.js:185
-msgid "Appinio checks the key with your provider before it saves it. The key is stored encrypted and is never shown again."
+msgid "AppIn checks the key with your provider before it saves it. The key is stored encrypted and is never shown again."
 msgstr ""
 
 #: admin/src/components/LlmSection.js:194
@@ -528,7 +528,7 @@ msgstr ""
 #. translators: %s: model name.
 #: admin/src/components/LlmSection.js:202
 #, js-format
-msgid "Appinio recommends %s for this provider. Change it only when you need another model of your provider."
+msgid "AppIn recommends %s for this provider. Change it only when you need another model of your provider."
 msgstr ""
 
 #: admin/src/components/LlmSection.js:208
@@ -743,7 +743,7 @@ msgid "Shoppers can still find products that are no longer published. Sync all p
 msgstr ""
 
 #: admin/src/components/StatusLine.js:86
-msgid "The last full sync removed every product that is not published. The other old products were deleted from your store while the plugin or the setting \"Sync products automatically\" was off, so the plugin cannot find them any more. Appinio support can remove them."
+msgid "The last full sync removed every product that is not published. The other old products were deleted from your store while the plugin or the setting \"Sync products automatically\" was off, so the plugin cannot find them any more. AppIn support can remove them."
 msgstr ""
 
 #. translators: %s: number of published products.
@@ -765,7 +765,7 @@ msgid "Your products are being removed from the AI search."
 msgstr ""
 
 #: admin/src/components/StatusLine.js:133
-msgid "Appinio did not answer, so this page cannot show if the AI search works. Try again in a few minutes."
+msgid "AppIn did not answer, so this page cannot show if the AI search works. Try again in a few minutes."
 msgstr ""
 
 #: admin/src/components/StatusLine.js:139
@@ -913,7 +913,7 @@ msgid "Disconnect this store?"
 msgstr ""
 
 #: admin/src/components/SubscriptionTab.js:488
-msgid "Appinio revokes the keys of this store. Products stop syncing and the search widget stops working. Your index, plan and settings stay. To connect again, use the email address of the account."
+msgid "AppIn revokes the keys of this store. Products stop syncing and the search widget stops working. Your index, plan and settings stay. To connect again, use the email address of the account."
 msgstr ""
 
 #: admin/src/components/SyncPanel.js:38
@@ -935,7 +935,7 @@ msgid "Sending products: %1$s of %2$s. Then the sync removes products that are n
 msgstr ""
 
 #: admin/src/components/SyncPanel.js:153
-msgid "The plugin sends your published products to Appinio, so shoppers can find them with the AI search. Draft, private and trashed products are never sent."
+msgid "The plugin sends your published products to AppIn, so shoppers can find them with the AI search. Draft, private and trashed products are never sent."
 msgstr ""
 
 #. translators: %s: number of products.
@@ -991,7 +991,7 @@ msgid "unlimited"
 msgstr ""
 
 #: admin/src/components/UsageBars.js:76
-msgid "Each search a visitor runs counts as one. If you also use the Appinio chat, each chat message counts too. Syncing products does not count."
+msgid "Each search a visitor runs counts as one. If you also use the AppIn chat, each chat message counts too. Syncing products does not count."
 msgstr ""
 
 #: admin/src/components/UsageBars.js:83
@@ -1384,7 +1384,7 @@ msgid "Could not start the sync."
 msgstr ""
 
 #: admin/src/components/Wizard.js:69
-msgid "The plugin sends your published products to Appinio. Appinio builds the AI search index from them. A large catalogue takes a few minutes; you can go on while it runs."
+msgid "The plugin sends your published products to AppIn. AppIn builds the AI search index from them. A large catalogue takes a few minutes; you can go on while it runs."
 msgstr ""
 
 #. translators: 1: products sent, 2: published products.
@@ -1436,7 +1436,7 @@ msgid "Label"
 msgstr ""
 
 #: blocks/search-button/index.js:74
-msgid "Leave empty to use the label from the Appinio Search settings, or \"AI search\" in the visitor's language."
+msgid "Leave empty to use the label from the AppIn Search settings, or \"AI search\" in the visitor's language."
 msgstr ""
 
 #: blocks/search-button/index.js:86
@@ -1448,7 +1448,7 @@ msgid "Icon only: a small button with the icon. Visitors see the label when they
 msgstr ""
 
 #: blocks/search-button/index.js:107
-msgid "Set the public search key in the Appinio Search settings. Until then, the button is not shown on the store."
+msgid "Set the public search key in the AppIn Search settings. Until then, the button is not shown on the store."
 msgstr ""
 
 #: blocks/search-button/index.js:112
@@ -1462,7 +1462,7 @@ msgstr ""
 
 #: blocks/search-button/block.json
 msgctxt "block description"
-msgid "A button that opens the Appinio AI search."
+msgid "A button that opens the AppIn AI search."
 msgstr ""
 
 #: blocks/search-button/block.json

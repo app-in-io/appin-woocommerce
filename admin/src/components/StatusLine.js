@@ -84,7 +84,7 @@ export default function StatusLine( { sync, storeUrl, onSettingsChange } ) {
 				return [
 					'warning',
 					`${ counts } ${ __(
-						'The last full sync removed every product that is not published. The other old products were deleted from your store while the plugin or the setting "Sync products automatically" was off, so the plugin cannot find them any more. Appinio support can remove them.',
+						'The last full sync removed every product that is not published. The other old products were deleted from your store while the plugin or the setting "Sync products automatically" was off, so the plugin cannot find them any more. AppIn support can remove them.',
 						'appinio-search'
 					) }`,
 					[ support, { ...syncAll, variant: 'secondary' } ],
@@ -131,7 +131,7 @@ export default function StatusLine( { sync, storeUrl, onSettingsChange } ) {
 		unknown: [
 			'warning',
 			__(
-				'Appinio did not answer, so this page cannot show if the AI search works. Try again in a few minutes.',
+				'AppIn did not answer, so this page cannot show if the AI search works. Try again in a few minutes.',
 				'appinio-search'
 			),
 			[

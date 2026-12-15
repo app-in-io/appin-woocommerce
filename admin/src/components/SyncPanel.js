@@ -151,7 +151,7 @@ export default function SyncPanel( { sync, settings, onSettingsChange } ) {
 		<div className="appinio-panel appinio-stack">
 			<p className="description">
 				{ __(
-					'The plugin sends your published products to Appinio, so shoppers can find them with the AI search. Draft, private and trashed products are never sent.',
+					'The plugin sends your published products to AppIn, so shoppers can find them with the AI search. Draft, private and trashed products are never sent.',
 					'appinio-search'
 				) }
 			</p>

@@ -1,4 +1,4 @@
-=== Appinio Search – AI Semantic & Multilingual Product Search for WooCommerce ===
+=== AppIn Search – AI Semantic & Multilingual Product Search for WooCommerce ===
 Contributors: appinio
 Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
@@ -14,17 +14,17 @@ AI product search for WooCommerce that understands meaning, typos and 100+ langu
 
 Found a bug or have an idea? Tell us on [GitHub](https://github.com/app-in-io/appin-woocommerce/issues).
 
-Appinio Search connects your WooCommerce store to Appinio AI Search — semantic, typo-tolerant product search that understands what shoppers *mean*, not just the keywords they type. It also speaks 100+ languages out of the box, including true cross-language search: a query typed in one language finds products described in another.
+AppIn Search connects your WooCommerce store to AppIn AI Search — semantic, typo-tolerant product search that understands what shoppers *mean*, not just the keywords they type. It also speaks 100+ languages out of the box, including true cross-language search: a query typed in one language finds products described in another.
 
-Everything happens inside WordPress. Install the plugin, enter your email and the code we send you, and the setup wizard does the rest: it creates your free Appinio account, sets up the keys, sends your products and turns on the AI search. You do not have to visit another website.
+Everything happens inside WordPress. Install the plugin, enter your email and the code we send you, and the setup wizard does the rest: it creates your free AppIn account, sets up the keys, sends your products and turns on the AI search. You do not have to visit another website.
 
 The plugin does three things:
 
-1. **Keeps your catalog in sync.** Every product create, update, stock change, trash and restore goes to Appinio automatically. "Sync all products" sends the whole catalog in background batches and removes products that are no longer published.
+1. **Keeps your catalog in sync.** Every product create, update, stock change, trash and restore goes to AppIn automatically. "Sync all products" sends the whole catalog in background batches and removes products that are no longer published.
 2. **Adds AI search to your storefront.** A click in your store's search field opens the AI search window. You can also add an AI search button, or keep your standard search and use only the button.
 3. **Shows your plan and usage in WP admin.** On the **Plan & account** tab you see your plan, this month's searches and your keys. You upgrade, manage payment or use your own AI provider key from there.
 
-The AI, indexing and ranking run on the Appinio cloud service. The plugin connects your store to it.
+The AI, indexing and ranking run on the AppIn cloud service. The plugin connects your store to it.
 
 = At a glance =
 
@@ -40,7 +40,7 @@ The AI, indexing and ranking run on the Appinio cloud service. The plugin connec
 * **Pro** — €49 a month in the EU, CHF 49 in Switzerland, $49 elsewhere, excluding VAT. 100,000 search requests and 10 million AI tokens a month for one store.
 * **Pro trial** — while our founding programme is open, a new store gets Pro free for 2 months, without a card. When the trial ends, the store moves to the Free plan. Nothing is deleted.
 
-You upgrade, pay and download invoices on the **Plan & account** tab in WP admin. Payment goes through Stripe. Plans and limits apply to the Appinio cloud service, not to the plugin code: the plugin itself is free and complete.
+You upgrade, pay and download invoices on the **Plan & account** tab in WP admin. Payment goes through Stripe. Plans and limits apply to the AppIn cloud service, not to the plugin code: the plugin itself is free and complete.
 
 = Features =
 
@@ -56,7 +56,7 @@ You upgrade, pay and download invoices on the **Plan & account** tab in WP admin
 * Variable and grouped products — the parent is indexed with min/max variation price and aggregated attributes; grouped products include their children.
 * Product Bundles — bundles are indexed with the bundle price range and the products they contain.
 * AI search window — opens from your store's search field. The plugin finds the search field of most themes by itself.
-* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If Appinio does not answer, the page shows your standard results. This also works with themes that make their own product lists on the search page, for example Jupiter X.
+* AI results page — a search from the search field (Enter) and "Show all results" show AI results on your store's search page. Pages and posts still come from your standard search. If AppIn does not answer, the page shows your standard results. This also works with themes that make their own product lists on the search page, for example Jupiter X.
 * Keep your standard search — choose "Only the AI search button", and your search field works as before.
 * AI search button — add it with a block or the `[appinio_search_button]` shortcode. Set its label (translatable with Polylang or WPML), colours and icon on the **Widget** tab, with a live preview.
 * Light / Dark / Auto — pick a widget theme, or let Auto match your store's background.
@@ -72,22 +72,22 @@ You upgrade, pay and download invoices on the **Plan & account** tab in WP admin
 * WordPress 6.3+
 * WooCommerce 8.0+
 * PHP 8.1+
-* An Appinio account. The setup wizard creates one for free; you only need an email address.
+* An AppIn account. The setup wizard creates one for free; you only need an email address.
 
 == External services ==
 
-This plugin relies on the Appinio cloud service to provide AI search. It is **not** self-hosted.
+This plugin relies on the AppIn cloud service to provide AI search. It is **not** self-hosted.
 
 **What is sent and when:**
 
-1. When a product is created, updated, or its stock changes — and during "Sync all products" — the plugin sends that product's data (title, description, price, currency, image URL, stock status, SKU, categories, tags, rating, review count, brand, attributes, and the product's language when Polylang or WPML sets one) to the Appinio API (`https://api.app-in.io`), authenticated with your secret API key. Appinio indexes it for search. Each request to the Appinio API also carries your site language (the default language of Polylang or WPML when one is active, otherwise the WordPress Site Language setting; for example `nl`). Appinio uses it as your store's default search language.
+1. When a product is created, updated, or its stock changes — and during "Sync all products" — the plugin sends that product's data (title, description, price, currency, image URL, stock status, SKU, categories, tags, rating, review count, brand, attributes, and the product's language when Polylang or WPML sets one) to the AppIn API (`https://api.app-in.io`), authenticated with your secret API key. AppIn indexes it for search. Each request to the AppIn API also carries your site language (the default language of Polylang or WPML when one is active, otherwise the WordPress Site Language setting; for example `nl`). AppIn uses it as your store's default search language.
 2. When a product is trashed or unpublished, the plugin sends a delete request containing the product ID.
-3. On every storefront page load (once a Public Key is configured), the plugin loads the Appinio search widget JavaScript from `https://cdn.app-in.io/v1/search.js`. The visitor's browser fetches this file directly from Appinio's CDN, which receives standard HTTP request metadata (IP address, user agent, referrer).
-4. When a shopper searches, the widget sends the query text and your Public Key to the Appinio API, which returns ranked results. With each search it also sends a random id for that search, and the id of the search it replaces when the shopper typed on, so the search analytics can skip searches cut short by typing or by clearing the field. The ids identify a search, never the shopper. When the shopper clicks a result, a suggested product or "Show all results", the widget reports that click with the product, its position and the path of the page (without the part after `?`).
-5. When you connect the store, your email address, store name, store URL and admin language are sent to the Appinio API (`https://api.app-in.io`). Appinio creates your account, or finds the account of a store that was connected before, and emails a one-time verification code. When you paste a secret key instead, the plugin sends it to the Appinio API to check it.
-6. On the plugin's settings screen, the plugin reads your plan, usage and keys from the Appinio API, and sends your store's base country so Appinio can show prices in your currency. When you save an own AI provider key on the **Plan & account** tab (under **Advanced → AI provider**), the plugin sends that key to the Appinio API, which stores it encrypted and uses it for your store's AI requests. On the **Dashboard** tab, the plugin reads the search counts, the queries that found nothing, the queries without a click and the top search queries of your store for the chosen period from the Appinio API. For each top query it runs the standard WooCommerce search of your store in WordPress, which sends nothing to Appinio. When you disconnect the store, the plugin asks the Appinio API to revoke the store's keys.
-7. Payment: when you click **Upgrade** or **Manage payment and invoices**, the plugin asks the Appinio API for a payment page and opens it. Payment runs on Stripe (`https://checkout.stripe.com`, `https://billing.stripe.com`), which collects your card, billing address and VAT number. The plugin never sees your card details. Stripe's terms: [https://stripe.com/legal](https://stripe.com/legal); privacy: [https://stripe.com/privacy](https://stripe.com/privacy).
-8. Results page: when a shopper opens the first page of a new search on your store's search results page (not a later page, a sort or a filter of it), the plugin tells the Appinio API that the search came from the results page, so the Dashboard can count those searches.
+3. On every storefront page load (once a Public Key is configured), the plugin loads the AppIn search widget JavaScript from `https://cdn.app-in.io/v1/search.js`. The visitor's browser fetches this file directly from AppIn's CDN, which receives standard HTTP request metadata (IP address, user agent, referrer).
+4. When a shopper searches, the widget sends the query text and your Public Key to the AppIn API, which returns ranked results. With each search it also sends a random id for that search, and the id of the search it replaces when the shopper typed on, so the search analytics can skip searches cut short by typing or by clearing the field. The ids identify a search, never the shopper. When the shopper clicks a result, a suggested product or "Show all results", the widget reports that click with the product, its position and the path of the page (without the part after `?`).
+5. When you connect the store, your email address, store name, store URL and admin language are sent to the AppIn API (`https://api.app-in.io`). AppIn creates your account, or finds the account of a store that was connected before, and emails a one-time verification code. When you paste a secret key instead, the plugin sends it to the AppIn API to check it.
+6. On the plugin's settings screen, the plugin reads your plan, usage and keys from the AppIn API, and sends your store's base country so AppIn can show prices in your currency. When you save an own AI provider key on the **Plan & account** tab (under **Advanced → AI provider**), the plugin sends that key to the AppIn API, which stores it encrypted and uses it for your store's AI requests. On the **Dashboard** tab, the plugin reads the search counts, the queries that found nothing, the queries without a click and the top search queries of your store for the chosen period from the AppIn API. For each top query it runs the standard WooCommerce search of your store in WordPress, which sends nothing to AppIn. When you disconnect the store, the plugin asks the AppIn API to revoke the store's keys.
+7. Payment: when you click **Upgrade** or **Manage payment and invoices**, the plugin asks the AppIn API for a payment page and opens it. Payment runs on Stripe (`https://checkout.stripe.com`, `https://billing.stripe.com`), which collects your card, billing address and VAT number. The plugin never sees your card details. Stripe's terms: [https://stripe.com/legal](https://stripe.com/legal); privacy: [https://stripe.com/privacy](https://stripe.com/privacy).
+8. Results page: when a shopper opens the first page of a new search on your store's search results page (not a later page, a sort or a filter of it), the plugin tells the AppIn API that the search came from the results page, so the Dashboard can count those searches.
 
 No customer personal data is sent — only your store's product catalog, shoppers' search queries, and your own account email.
 
@@ -98,16 +98,16 @@ No customer personal data is sent — only your store's product catalog, shopper
 * Privacy Policy: [https://app-in.io/privacy](https://app-in.io/privacy)
 * Data Processing Agreement (GDPR): [https://app-in.io/dpa](https://app-in.io/dpa)
 
-Using this plugin means the search widget script runs in visitors' browsers and product data is transmitted to Appinio. Please update your own site's privacy notice accordingly.
+Using this plugin means the search widget script runs in visitors' browsers and product data is transmitted to AppIn. Please update your own site's privacy notice accordingly.
 
 == Installation ==
 
 1. Upload the plugin via **Plugins → Add New → Upload Plugin**, or install it from the WordPress.org plugin directory.
 2. Activate the plugin (WooCommerce must be active).
-3. Go to **WooCommerce → Appinio Search**. A short setup wizard opens.
-4. **Connect**: enter your email and store name, agree to the terms, then enter the 6-digit code we email you. A new store gets a free Appinio account, and both keys are set up for you. You do not have to visit another website.
-   Did Appinio support give you a secret key (`sk_live_...`)? Click **Enter the key** and paste it. The public key is filled in for you.
-5. **First sync**: the wizard sends your published products to Appinio and shows the progress. You can go on while it runs.
+3. Go to **WooCommerce → AppIn Search**. A short setup wizard opens.
+4. **Connect**: enter your email and store name, agree to the terms, then enter the 6-digit code we email you. A new store gets a free AppIn account, and both keys are set up for you. You do not have to visit another website.
+   Did AppIn support give you a secret key (`sk_live_...`)? Click **Enter the key** and paste it. The public key is filled in for you.
+5. **First sync**: the wizard sends your published products to AppIn and shows the progress. You can go on while it runs.
 6. **Search widget**: choose how visitors open the AI search and the widget theme, then click **Finish**.
 
 After the wizard, the settings screen has four tabs: **Dashboard**, **Sync settings**, **Widget** and **Plan & account**.
@@ -123,17 +123,17 @@ After the wizard, the settings screen has four tabs: **Dashboard**, **Sync setti
 
 The Free plan costs nothing and includes 200 search requests a month. Pro costs €49 / CHF 49 / $49 a month, excluding VAT. While our founding programme is open, a new store can try Pro free for 2 months, without a card. See "Plans" above.
 
-= Do I need an Appinio account? =
+= Do I need an AppIn account? =
 
 Yes, but you create it inside the plugin. The setup wizard asks for your email, sends you a 6-digit code and creates a free account. You do not have to visit another website. Your plan, usage and keys are on the **Plan & account** tab.
 
 = Does it support multiple languages and cross-language search? =
 
-Yes. Appinio Search understands 100+ languages out of the box, including true cross-language search — a query typed in one language can find products described in another. No per-language setup required.
+Yes. AppIn Search understands 100+ languages out of the box, including true cross-language search — a query typed in one language can find products described in another. No per-language setup required.
 
 = How is this different from a keyword search plugin? =
 
-Keyword plugins match the literal words a shopper types, so typos, synonyms, or descriptive phrasing ("warm winter jacket") often return nothing. Appinio Search uses semantic AI embeddings to understand intent and meaning, so it finds relevant products even when the query doesn't share exact words with the product title or description.
+Keyword plugins match the literal words a shopper types, so typos, synonyms, or descriptive phrasing ("warm winter jacket") often return nothing. AppIn Search uses semantic AI embeddings to understand intent and meaning, so it finds relevant products even when the query doesn't share exact words with the product title or description.
 
 = Where do I find my API Key and Public Key? =
 
@@ -141,7 +141,7 @@ On the **Plan & account** tab, under **Advanced → Account & keys**. The public
 
 = Will it slow down my store? =
 
-No. Syncing happens in the background via Action Scheduler. The search widget loads as a deferred ES module from the Appinio CDN.
+No. Syncing happens in the background via Action Scheduler. The search widget loads as a deferred ES module from the AppIn CDN.
 
 = Does it handle variable and grouped products? =
 
@@ -153,7 +153,7 @@ WooCommerce saves a product several times per edit. The plugin debounces these t
 
 = What happens when I unpublish or trash a product? =
 
-It is removed from the Appinio index automatically. Only published products stay indexed.
+It is removed from the AppIn index automatically. Only published products stay indexed.
 
 = Can I re-index everything from scratch? =
 
@@ -178,31 +178,31 @@ Add the **AI search button** block (in the Widgets category) to a page or a post
 
 = How do I change the button's label, colours or icon? =
 
-Go to **WooCommerce → Appinio Search → Widget**. The label, the button colour, the text colour and the icon apply to every button. Leave the label empty to show "AI search" in the visitor's language. With Polylang or WPML, translate your own label under their string translations. A label set on a single block or shortcode wins over the settings. For other styles, your theme's CSS can target `semantic-search-button::part(button)`.
+Go to **WooCommerce → AppIn Search → Widget**. The label, the button colour, the text colour and the icon apply to every button. Leave the label empty to show "AI search" in the visitor's language. With Polylang or WPML, translate your own label under their string translations. A label set on a single block or shortcode wins over the settings. For other styles, your theme's CSS can target `semantic-search-button::part(button)`.
 
 = How do I give the search window the colours of my brand? =
 
-Go to **WooCommerce → Appinio Search → Widget**, card **Search window look**. Set the **Accent colour** (prices, links and the product under the pointer), the **Background colour** and the **Text colour** of the search window. The preview shows the result before you save. The colours apply to the light and the dark theme. Clear a colour to go back to the default. Make sure that the text and the accent are easy to read on the background.
+Go to **WooCommerce → AppIn Search → Widget**, card **Search window look**. Set the **Accent colour** (prices, links and the product under the pointer), the **Background colour** and the **Text colour** of the search window. The preview shows the result before you save. The colours apply to the light and the dark theme. Clear a colour to go back to the default. Make sure that the text and the accent are easy to read on the background.
 
 = I lost the key, or I reinstalled the plugin. How do I connect again? =
 
-Run the wizard again and enter the email address the store was registered with. Appinio emails that address a code. The store gets a new key pair, and the old keys stop working. Your index, plan and settings stay. For a store that is already registered, only that email address gets a code; the plugin does not say which address it is. If no code arrives, write to support@app-in.io.
+Run the wizard again and enter the email address the store was registered with. AppIn emails that address a code. The store gets a new key pair, and the old keys stop working. Your index, plan and settings stay. For a store that is already registered, only that email address gets a code; the plugin does not say which address it is. If no code arrives, write to support@app-in.io.
 
 = What does "Disconnect store" do? =
 
-On the **Plan & account** tab, under **Advanced → Account & keys**, **Disconnect store** asks Appinio to revoke the store's keys and removes them from the plugin. Products stop syncing and the search widget stops working. Your index, plan and settings stay, so you can connect again later with the account email. **Issue new keys** in the same place replaces both keys without disconnecting (use it when a key may have leaked).
+On the **Plan & account** tab, under **Advanced → Account & keys**, **Disconnect store** asks AppIn to revoke the store's keys and removes them from the plugin. Products stop syncing and the search widget stops working. Your index, plan and settings stay, so you can connect again later with the account email. **Issue new keys** in the same place replaces both keys without disconnecting (use it when a key may have leaked).
 
 = Can I use my own AI provider key? =
 
-Yes. On the **Plan & account** tab, under **Advanced → AI provider**, choose OpenAI, Azure OpenAI, Anthropic, Google Gemini or Mistral and paste your key. Appinio checks the key with the provider before it saves it, and stores it encrypted. With your own key, AI costs go to your provider account and the monthly AI token limit no longer applies. The request limit of your plan still applies. Choose **Appinio AI** to go back to the AI included in your plan.
+Yes. On the **Plan & account** tab, under **Advanced → AI provider**, choose OpenAI, Azure OpenAI, Anthropic, Google Gemini or Mistral and paste your key. AppIn checks the key with the provider before it saves it, and stores it encrypted. With your own key, AI costs go to your provider account and the monthly AI token limit no longer applies. The request limit of your plan still applies. Choose **AppIn AI** to go back to the AI included in your plan.
 
 = How do I upgrade or cancel my plan? =
 
-On the **Plan & account** tab. **Upgrade to Pro** opens Stripe Checkout, which collects your card, billing address and VAT number and shows the price in your store's currency. **Manage payment and invoices** opens the Stripe customer portal: change the card, download invoices or cancel. A canceled plan stays active until the end of the paid month. To change the billing address or VAT number after payment, write to support@app-in.io. A plan from another source (an invoice, or the Shopify app) is managed by Appinio support.
+On the **Plan & account** tab. **Upgrade to Pro** opens Stripe Checkout, which collects your card, billing address and VAT number and shows the price in your store's currency. **Manage payment and invoices** opens the Stripe customer portal: change the card, download invoices or cancel. A canceled plan stays active until the end of the paid month. To change the billing address or VAT number after payment, write to support@app-in.io. A plan from another source (an invoice, or the Shopify app) is managed by AppIn support.
 
 = What happens when I reach my monthly limit? =
 
-At 80% and at 100% of the request or AI token allowance, WordPress shows a notice on the WooCommerce and Appinio Search screens. The **Plan & account** tab shows the usage and the date the allowance starts again.
+At 80% and at 100% of the request or AI token allowance, WordPress shows a notice on the WooCommerce and AppIn Search screens. The **Plan & account** tab shows the usage and the date the allowance starts again.
 
 = Can my theme open the AI search from its own code? =
 

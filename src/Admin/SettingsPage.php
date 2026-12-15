@@ -14,7 +14,7 @@ if (! defined('ABSPATH')) {
 }
 
 /**
- * The Appinio page under WooCommerce. PHP renders only the mount point; the admin app
+ * The AppIn page under WooCommerce. PHP renders only the mount point; the admin app
  * (React on WordPress components, built from admin/src into admin/build) does the rest
  * and talks to the plugin's REST routes (`appinio/v1`). WordPress's own `wp-api-fetch`
  * setup adds the REST root and the nonce.
@@ -67,8 +67,8 @@ final class SettingsPage
     {
         add_submenu_page(
             'woocommerce',
-            __('Appinio Search', 'appinio-search'),
-            __('Appinio Search', 'appinio-search'),
+            __('AppIn Search', 'appinio-search'),
+            __('AppIn Search', 'appinio-search'),
             self::CAPABILITY,
             self::SLUG,
             [$this, 'render'],
@@ -80,13 +80,13 @@ final class SettingsPage
             wc_admin_connect_page([
                 'id' => self::SLUG,
                 'screen_id' => self::SCREEN,
-                'title' => __('Appinio Search', 'appinio-search'),
+                'title' => __('AppIn Search', 'appinio-search'),
             ]);
         }
     }
 
     /**
-     * Load the admin app on the Appinio page only. The dependencies and the version come
+     * Load the admin app on the AppIn page only. The dependencies and the version come
      * from the build's `index.asset.php`.
      */
     public function enqueueScripts(string $hook): void
@@ -135,7 +135,7 @@ final class SettingsPage
 
         if ($this->asset() === null) {
             echo '<div class="notice notice-error"><p>'
-                . esc_html__('The admin app of Appinio Search is missing. Reinstall the plugin.', 'appinio-search')
+                . esc_html__('The admin app of AppIn Search is missing. Reinstall the plugin.', 'appinio-search')
                 . '</p></div>';
         }
 

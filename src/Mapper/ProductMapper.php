@@ -20,7 +20,7 @@ final class ProductMapper
     ) {}
 
     /**
-     * Map a WC_Product to the Appinio API index format.
+     * Map a WC_Product to the AppIn API index format.
      *
      * @return array<string, mixed>
      */
@@ -124,7 +124,7 @@ final class ProductMapper
 
     /**
      * WordPress stores taxonomy/term text HTML-entity-encoded (e.g. "Drinkware &amp; Bottles").
-     * The Appinio index is plain text, so decode entities before sending — otherwise the escaped
+     * The AppIn index is plain text, so decode entities before sending — otherwise the escaped
      * literal shows up in the search widget. Term names never contain markup, so this plain
      * decode is enough for category/tag/brand/attribute fields (rich text goes through cleanText).
      */

@@ -1,19 +1,19 @@
-# Appinio Search for WooCommerce
+# AppIn Search for WooCommerce
 
-Sync WooCommerce products with [Appinio AI Search](https://app-in.io) automatically. Real-time hooks on create/update/delete + bulk sync.
+Sync WooCommerce products with [AppIn AI Search](https://app-in.io) automatically. Real-time hooks on create/update/delete + bulk sync.
 
 ## Requirements
 
 - WordPress 6.3+
 - WooCommerce 8.0+
 - PHP 8.1+
-- Appinio API key ([get one here](https://my.app-in.io))
+- AppIn API key ([get one here](https://my.app-in.io))
 
 ## Installation
 
 1. Download the plugin zip or clone this repo into `wp-content/plugins/appinio-search/`
 2. Activate in WordPress Admin > Plugins
-3. Go to WooCommerce > Appinio Search
+3. Go to WooCommerce > AppIn Search
 4. Enter your API key and save
 
 ## Features
@@ -30,11 +30,11 @@ Hooks are debounced via Action Scheduler (5-second coalesce) to avoid duplicate 
 ### Bulk Sync
 
 - **Sync All Products** — indexes all published products in background batches
-- **Delete All from Index** — removes everything from Appinio index
+- **Delete All from Index** — removes everything from AppIn index
 
 ### Field Mapping
 
-| WooCommerce | Appinio |
+| WooCommerce | AppIn |
 |---|---|
 | Product name | `title` |
 | Description + short description | `content` |
@@ -66,9 +66,9 @@ Only `publish` products are indexed. Draft, pending, or private products are aut
 
 ## Configuration
 
-### Settings (WooCommerce > Appinio Search)
+### Settings (WooCommerce > AppIn Search)
 
-- **API Key** — your `sk_live_...` key from Appinio dashboard
+- **API Key** — your `sk_live_...` key from AppIn dashboard
 - **Auto Sync** — toggle real-time hooks on/off
 
 ### Local Development
@@ -90,12 +90,12 @@ One codebase ships as two zips. `src/Edition/` holds every difference.
 |---|---|---|
 | Zip | `appinio-search.zip` (`release.yml`, wordpress.org SVN) | `appinio-search-woo.zip` (`.github/scripts/build-woo.sh`, release asset only) |
 | Edition | `wporg` | `woo` (the script rewrites the `boot()` call in the main file) |
-| Billing | Appinio dashboard (Stripe) | WooCommerce.com, from the plugin's billing panel (`Admin/WooBilling.php`) |
+| Billing | AppIn dashboard (Stripe) | WooCommerce.com, from the plugin's billing panel (`Admin/WooBilling.php`) |
 | API calls | — | every request carries `X-Appinio-Distribution: woo-marketplace` |
 | Dashboard links | yes | none |
 | Translations | language packs from translate.wordpress.org | compiled `.mo` bundled in `languages/` |
 | Updates | wordpress.org | WooCommerce.com (`Update URI` header stops wordpress.org updates) |
-| Plugin name | full wordpress.org name | `Appinio Search` (no "WooCommerce": trademark rule) |
+| Plugin name | full wordpress.org name | `AppIn Search` (no "WooCommerce": trademark rule) |
 | Extra files | `readme.txt` | short `readme.txt` (no dashboard links) + `changelog.txt` (generated from `CHANGELOG.md`; its top version must equal the header) |
 
 The wordpress.org build never contains `src/Edition/WooMarketplaceEdition.php` or

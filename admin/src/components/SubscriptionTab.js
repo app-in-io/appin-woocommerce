@@ -486,7 +486,7 @@ export default function SubscriptionTab( { boot, onDisconnected } ) {
 				>
 					<p>
 						{ __(
-							'Appinio revokes the keys of this store. Products stop syncing and the search widget stops working. Your index, plan and settings stay. To connect again, use the email address of the account.',
+							'AppIn revokes the keys of this store. Products stop syncing and the search widget stops working. Your index, plan and settings stay. To connect again, use the email address of the account.',
 							'appinio-search'
 						) }
 					</p>

@@ -186,7 +186,7 @@ function StripeBilling( { account, onChanged } ) {
 						{ sprintf(
 							/* translators: %s: support email address. */
 							__(
-								'Your plan is managed by Appinio support. Write to %s to change it.',
+								'Your plan is managed by AppIn support. Write to %s to change it.',
 								'appinio-search'
 							),
 							SUPPORT_EMAIL

@@ -120,7 +120,7 @@ export default function LlmSection( { onChanged } ) {
 		<div className="appinio-llm appinio-stack">
 			<p className="description">
 				{ __(
-					'The AI search uses Appinio AI, which your plan includes. Most stores keep it. To use your own AI account instead, choose its provider and enter its API key. Then your provider bills the AI costs, and the AI token limit no longer applies.',
+					'The AI search uses AppIn AI, which your plan includes. Most stores keep it. To use your own AI account instead, choose its provider and enter its API key. Then your provider bills the AI costs, and the AI token limit no longer applies.',
 					'appinio-search'
 				) }
 			</p>
@@ -142,7 +142,7 @@ export default function LlmSection( { onChanged } ) {
 					{
 						value: PLATFORM_PROVIDER,
 						label: __(
-							'Appinio AI (included in the plan)',
+							'AppIn AI (included in the plan)',
 							'appinio-search'
 						),
 					},
@@ -177,13 +177,13 @@ export default function LlmSection( { onChanged } ) {
 								? sprintf(
 										/* translators: %s: last four characters of the saved key. */
 										__(
-											'A key ending in …%s is saved. Leave empty to keep it. Appinio checks a new key before it saves it.',
+											'A key ending in …%s is saved. Leave empty to keep it. AppIn checks a new key before it saves it.',
 											'appinio-search'
 										),
 										saved.key_last4
 									)
 								: __(
-										'Appinio checks the key with your provider before it saves it. The key is stored encrypted and is never shown again.',
+										'AppIn checks the key with your provider before it saves it. The key is stored encrypted and is never shown again.',
 										'appinio-search'
 									) )
 						}
@@ -200,7 +200,7 @@ export default function LlmSection( { onChanged } ) {
 								? sprintf(
 										/* translators: %s: model name. */
 										__(
-											'Appinio recommends %s for this provider. Change it only when you need another model of your provider.',
+											'AppIn recommends %s for this provider. Change it only when you need another model of your provider.',
 											'appinio-search'
 										),
 										recommendedModel( form.provider, saved )
