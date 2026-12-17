@@ -6,6 +6,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **The plugin tells AppIn when it is activated, deactivated or deleted.** A connected store (a
+  saved secret key) sends `POST /v1/plugin/lifecycle {event}` with `activated`, `deactivated` or
+  `uninstalled` and the store's `home_url` (`Api\LifecycleSignal`, `Client::pluginLifecycle()`: one attempt, 5 s timeout,
+  every error swallowed, so the plugin change never fails). The main file registers the
+  activation and deactivation hooks. `uninstall.php` now loads `autoload.php` and reports the
+  removal before it deletes the key; the API then revokes the plugin's keys. Saving a key
+  (`ConnectionSignal`) also reports `activated`. A network-wide change on multisite reports from
+  every blog with a key. A store without a key sends nothing. The API ignores a report whose
+  `home_url` is not the store's domain, so deleting the plugin on a staging copy does not revoke
+  the live keys. Tests run the main file and `uninstall.php` themselves, each in its own process; the `uninstall.php` test loads the plugin classes only through the plugin's `autoload.php`, as WordPress does. `readme.txt` External
+  services item 9 documents the request.
+
 ## [1.7.1] - 2026-12-16
 
 ### Changed

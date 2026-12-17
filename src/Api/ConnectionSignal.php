@@ -58,5 +58,8 @@ final class ConnectionSignal
         } catch (\Throwable) {
             // Swallow — the claim is control-plane, not critical to the save.
         }
+
+        // A store that connects, or reconnects after a removal, has the plugin active again.
+        LifecycleSignal::send(LifecycleSignal::ACTIVATED);
     }
 }

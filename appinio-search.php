@@ -26,6 +26,11 @@ if (! defined('ABSPATH')) {
 
 require_once __DIR__ . '/autoload.php';
 
+// Top level, not in plugins_loaded: WordPress includes the file and fires the activation hook
+// in the same request, after plugins_loaded has run.
+register_activation_hook(__FILE__, [Appinio\Api\LifecycleSignal::class, 'activated']);
+register_deactivation_hook(__FILE__, [Appinio\Api\LifecycleSignal::class, 'deactivated']);
+
 add_action('before_woocommerce_init', function (): void {
     if (class_exists(Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
         Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
