@@ -284,6 +284,21 @@ final class Client
     }
 
     /**
+     * Tell the API that the plugin was activated, deactivated or removed (`activated`,
+     * `deactivated`, `uninstalled`). A removal also revokes the plugin's keys. WordPress waits
+     * for it while it changes the plugin, so one attempt and a short timeout (5 s).
+     *
+     * `home_url` lets the API ignore a staging copy of the store that holds the same key, so
+     * removing the plugin there does not revoke the live store's keys.
+     *
+     * @return array{ok: bool, status: int, body: array<string, mixed>}
+     */
+    public function pluginLifecycle(string $event): array
+    {
+        return $this->request('POST', '/plugin/lifecycle', ['event' => $event, 'home_url' => home_url()], 5, 1);
+    }
+
+    /**
      * The store's AI provider. The API never returns the key, only its last four characters.
      *
      * @return array{ok: bool, status: int, body: array<string, mixed>}

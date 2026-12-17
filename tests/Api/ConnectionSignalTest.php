@@ -8,7 +8,6 @@ use Appinio\Api\ConnectionSignal;
 use Brain\Monkey;
 use Brain\Monkey\Actions;
 use Brain\Monkey\Functions;
-use Mockery;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\TestCase;
 
@@ -47,19 +46,42 @@ class ConnectionSignalTest extends TestCase
         (new ConnectionSignal)->register();
     }
 
-    public function test_it_announces_the_connection_when_a_key_is_saved(): void
+    public function test_it_announces_the_connection_and_the_activation_when_a_key_is_saved(): void
     {
         Functions\when('get_option')->justReturn('sk_live_abc123');
 
-        Functions\expect('wp_remote_request')
-            ->once()
-            ->with(
-                Mockery::on(static fn (string $url): bool => str_contains($url, '/plugin/connected')),
-                Mockery::type('array'),
-            )
-            ->andReturn(['response' => ['code' => 200]]);
+        $calls = [];
+        Functions\when('wp_remote_request')->alias(static function (string $url, array $args) use (&$calls): array {
+            $calls[] = [$url, json_decode($args['body'], true)['event'] ?? null];
+
+            return ['response' => ['code' => 200]];
+        });
 
         (new ConnectionSignal)->onUpdate('', 'sk_live_abc123');
+
+        self::assertCount(2, $calls);
+        self::assertStringEndsWith('/plugin/connected', $calls[0][0]);
+        self::assertSame(['https://api.app-in.io/v1/plugin/lifecycle', 'activated'], $calls[1]);
+    }
+
+    public function test_a_failing_connection_ping_still_reports_the_activation(): void
+    {
+        Functions\when('get_option')->justReturn('sk_live_abc123');
+
+        $urls = [];
+        Functions\when('wp_remote_request')->alias(static function (string $url) use (&$urls): array {
+            $urls[] = $url;
+
+            if (str_contains($url, '/plugin/connected')) {
+                throw new \RuntimeException('network down');
+            }
+
+            return ['response' => ['code' => 200]];
+        });
+
+        (new ConnectionSignal)->onAdd('appinio_api_key', 'sk_live_abc123');
+
+        self::assertSame('https://api.app-in.io/v1/plugin/lifecycle', $urls[1] ?? null);
     }
 
     public function test_it_does_not_announce_when_the_key_is_cleared(): void
