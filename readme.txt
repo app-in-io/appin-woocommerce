@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.1
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -227,6 +227,9 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.8.0 =
+* New: a connected store tells AppIn when the plugin is activated, deactivated or deleted. When you delete the plugin, AppIn revokes the store's keys, the same as "Disconnect". See "External services", item 9.
+
 = 1.7.1 =
 * Readme: a demo video.
 
@@ -308,6 +311,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+The plugin tells AppIn when it is activated, deactivated or deleted.
 
 = 1.7.1 =
 Readme: a demo video.
