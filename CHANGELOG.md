@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-18
+
 ### Added
 
 - **The plugin tells AppIn when it is activated, deactivated or deleted.** A connected store (a
