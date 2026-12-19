@@ -6,6 +6,25 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The Dashboard counts every search and leaves bots out.** The analytics now ask the API for
+  `sources=all`: Searches, Searches with results, Top searches and Searches with no results count
+  the searches in the AI search window and on the store's results page together. The
+  click-through rate stays a rate of the window searches (`window_searches`), because only the
+  window records clicks; the tile says so ("N of M searches in the AI search window led to a
+  product click"), and the rate of a top search divides by its window searches. An API without
+  `window_searches` falls back to `searches`. The note under the period reads "Counts searches in
+  the AI search window and on your results page. Bots are not counted." and replaces the line
+  "Your results page also served N searches". A results-page search now sends the visitor's user
+  agent as `X-Visitor-User-Agent` (`Client::searchProducts()`, sanitized, up to 512 characters,
+  only for a counted search), so the API can leave crawler searches out. The results page that
+  the "Show all results" link of the AI search window opens (`appinio_all`) is no longer sent as
+  a results-page search: the window already counted that search, so with `sources=all` it would
+  count twice (`SearchResults::isNewSearch()`). Texts in de_DE, de_DE_formal, de_CH, et, nl_NL
+  and uk. Needs the API release with `sources=all`; an older API ignores the parameter and the
+  header.
+
 ## [1.8.0] - 2026-12-18
 
 ### Added

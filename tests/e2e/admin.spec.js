@@ -247,10 +247,13 @@ test.describe( 'connected: the tabs', () => {
 					missed_queries: [ { query: 'unicorn boots', searches: 7 } ],
 					no_click_queries: [],
 					results_page_searches: 12,
+					// `sources=all`: 1,240 searches in all, 1,228 of them in the window.
+					window_searches: 1228,
+					previous_window_searches: 975,
 					top_queries: [
-						{ query: '<img src=x onerror=alert(1)>', searches: 40, avg_results: 6, zero_results: false, product_clicks: 9, searches_with_click: 8, results_page_results: 24, standard_results: 3 },
-						{ query: 'unicorn boots', searches: 7, avg_results: 0, zero_results: true, product_clicks: 0, searches_with_click: 0, results_page_results: null, standard_results: 0 },
-						{ query: 'hoodie', searches: 5, avg_results: 6, zero_results: false, product_clicks: 1, searches_with_click: 1, results_page_results: null, standard_results: 2 },
+						{ query: '<img src=x onerror=alert(1)>', searches: 40, window_searches: 30, avg_results: 6, zero_results: false, product_clicks: 9, searches_with_click: 8, results_page_results: 24, standard_results: 3 },
+						{ query: 'unicorn boots', searches: 7, window_searches: 7, avg_results: 0, zero_results: true, product_clicks: 0, searches_with_click: 0, results_page_results: null, standard_results: 0 },
+						{ query: 'hoodie', searches: 5, window_searches: 5, avg_results: 6, zero_results: false, product_clicks: 1, searches_with_click: 1, results_page_results: null, standard_results: 2 },
 					],
 				} ),
 			} );
@@ -264,7 +267,8 @@ test.describe( 'connected: the tabs', () => {
 		await expect( page.getByText( '1,240', { exact: true } ) ).toBeVisible();
 		// A share is the big number, the count is the line under it.
 		await expect( page.getByText( '21.2%', { exact: true } ) ).toBeVisible();
-		await expect( page.getByText( '263 of 1,240 searches led to a product click' ) ).toBeVisible();
+		// The rate is of the window: only the window records clicks.
+		await expect( page.getByText( '263 of 1,228 searches in the AI search window led to a product click' ) ).toBeVisible();
 		await expect( page.getByText( 'Previous 30 days: 18.5%' ) ).toBeVisible();
 		// 1,240 against 980 searches: 27% more. The arrow is hidden from screen readers.
 		await expect( page.locator( '.appinio-tile__trend--up' ).first() ).toHaveText( '▲ 27% more searches than in the previous 30 days' );
@@ -278,10 +282,12 @@ test.describe( 'connected: the tabs', () => {
 		await expect( page.locator( '#appinio-admin-root img[src="x"]' ) ).toHaveCount( 0 );
 		// Searches and rate first, then the products found: by the AI search (the results-page count
 		// when there is one, else the window count, "6+" at the window limit), then by WooCommerce.
-		await expect( page.getByRole( 'row', { name: /<img src=x onerror=alert\(1\)>\s*40\s*20%\s*24\s*3/ } ) ).toBeVisible();
+		// 40 searches in all; 8 of the 30 in the window got a click: 26.7%.
+		await expect( page.getByRole( 'row', { name: /<img src=x onerror=alert\(1\)>\s*40\s*26\.7%\s*24\s*3/ } ) ).toBeVisible();
 		await expect( page.getByRole( 'row', { name: /hoodie\s*5\s*20%\s*(6\+|At least 6)\s*2/ } ) ).toBeVisible();
 		await expect( page.locator( 'abbr[title="At least 6"]' ) ).toHaveText( '6+' );
-		await expect( page.getByText( 'Your results page also served 12 searches. They are not in the figures below, because clicks there are not tracked.' ) ).toBeVisible();
+		await expect( page.getByText( 'Counts searches in the AI search window and on your results page. Bots are not counted.', { exact: false } ) ).toBeVisible();
+		await expect( page.getByText( 'Your results page also served', { exact: false } ) ).toHaveCount( 0 );
 		await expect( page.getByRole( 'table', { name: 'Searches with no results' } ).getByRole( 'rowheader', { name: 'unicorn boots' } ) ).toBeVisible();
 		await expect( page.getByText( 'The search found no matching products for these queries. Shoppers may have seen suggested products instead.' ) ).toBeVisible();
 		// A report without rows is not shown.
@@ -289,7 +295,7 @@ test.describe( 'connected: the tabs', () => {
 
 		await page.getByLabel( 'Period' ).selectOption( '7' );
 		await expect.poll( () => periods.some( ( url ) => /days(=|%3D)7/.test( url ) ) ).toBe( true );
-		await expect( page.getByText( '263 of 1,240 searches led to a product click' ) ).toHaveCount( 0 );
+		await expect( page.getByText( '263 of 1,228 searches in the AI search window led to a product click' ) ).toHaveCount( 0 );
 	} );
 
 	test( 'waits for a paid plan to activate after Stripe Checkout', async ( { page } ) => {

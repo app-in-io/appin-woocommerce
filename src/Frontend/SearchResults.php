@@ -307,11 +307,13 @@ class SearchResults
     /**
      * Whether this results page is a new search the Dashboard counts. A later page, a sort, a
      * filter or a category run the same search again on a smaller or reordered list, so they
-     * are not counted: the count and the product number stay those of the plain search.
+     * are not counted: the count and the product number stay those of the plain search. The
+     * "Show all results" link of the AI search window (FROM_WIDGET) is not counted either: the
+     * window already counted that search.
      */
     private function isNewSearch(\WP_Query $query, ?int $categoryId): bool
     {
-        if (absint($query->get('paged')) > 1 || $categoryId !== null) {
+        if (absint($query->get('paged')) > 1 || $categoryId !== null || (string) $query->get(self::FROM_WIDGET) !== '') {
             return false;
         }
 

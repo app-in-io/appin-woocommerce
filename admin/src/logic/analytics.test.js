@@ -10,6 +10,7 @@ import {
 	periodDays,
 	trendTone,
 	trendPercent,
+	windowSearches,
 } from './analytics';
 
 describe( 'periodDays', () => {
@@ -162,6 +163,37 @@ describe( 'clickRate', () => {
 		expect(
 			clickRate( { searches: 0, searches_with_click: 0 } )
 		).toBeNull();
+	} );
+
+	it( 'divides by the window searches: the results page records no clicks', () => {
+		// 10 searches in all, 4 of them in the window, 1 with a click: 25%.
+		expect(
+			clickRate( {
+				searches: 10,
+				window_searches: 4,
+				searches_with_click: 1,
+			} )
+		).toBe( 0.25 );
+	} );
+
+	it( 'has no rate when only the results page searched', () => {
+		expect(
+			clickRate( {
+				searches: 3,
+				window_searches: 0,
+				searches_with_click: 0,
+			} )
+		).toBeNull();
+	} );
+} );
+
+describe( 'windowSearches', () => {
+	it( 'takes the window searches, or the searches of an API before them', () => {
+		expect( windowSearches( { searches: 9, window_searches: 2 } ) ).toBe(
+			2
+		);
+		expect( windowSearches( { searches: 9 } ) ).toBe( 9 );
+		expect( windowSearches( null ) ).toBe( 0 );
 	} );
 } );
 

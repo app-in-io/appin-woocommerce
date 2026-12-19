@@ -5,7 +5,7 @@ import {
 	useState,
 } from '@wordpress/element';
 import { SelectControl, Spinner } from '@wordpress/components';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { api } from '../api';
 import { errorMessage, formatNumber } from '../logic/format';
 import {
@@ -19,6 +19,7 @@ import {
 	hasNoSearches,
 	trendPercent,
 	trendTone,
+	windowSearches,
 } from '../logic/analytics';
 import ErrorNotice from './ErrorNotice';
 import Section from './Section';
@@ -171,19 +172,20 @@ function KeyFigures( { analytics } ) {
 			>
 				<span className="appinio-tile__note">
 					{ sprintf(
-						/* translators: 1: searches with a product click, 2: all searches. */
+						/* translators: 1: searches with a product click, 2: searches in the AI search window. */
 						__(
-							'%1$s of %2$s searches led to a product click',
+							'%1$s of %2$s searches in the AI search window led to a product click',
 							'appinio-search'
 						),
 						formatNumber( analytics.searches_with_click ?? 0 ),
-						formatNumber( searches )
+						formatNumber( windowSearches( analytics ) )
 					) }
 				</span>
 				<PreviousRate
 					current={ analytics.click_through_rate }
 					previous={
-						analytics.previous_searches
+						( analytics.previous_window_searches ??
+						analytics.previous_searches )
 							? analytics.previous_click_through_rate
 							: null
 					}
@@ -389,45 +391,29 @@ function QueryReport( { id, title, note, rows, extra } ) {
 }
 
 /**
- * What the figures count: the period's dates, the searches that count, and the searches of the
- * results page that are counted apart.
+ * What the figures count: the period's dates and the searches that count.
  *
  * @param {{analytics: ?Object}} props
  */
 function Scope( { analytics } ) {
 	const period = formatPeriod( analytics?.from, analytics?.to );
-	const resultsPage = analytics?.results_page_searches ?? 0;
 
 	return (
 		<Fragment>
 			{ period && <p className="appinio-muted">{ period }</p> }
 			<p className="appinio-muted">
 				{ __(
-					'Only searches in the AI search window count. A search the visitor replaced while still typing is not counted.',
+					'Counts searches in the AI search window and on your results page. Bots are not counted. A search the visitor replaced while still typing is not counted.',
 					'appinio-search'
 				) }
 			</p>
-			{ resultsPage > 0 && (
-				<p className="appinio-muted">
-					{ sprintf(
-						/* translators: %s: the number of searches on the store's results page. */
-						_n(
-							'Your results page also served %s search. It is not in the figures below, because clicks there are not tracked.',
-							'Your results page also served %s searches. They are not in the figures below, because clicks there are not tracked.',
-							resultsPage,
-							'appinio-search'
-						),
-						formatNumber( resultsPage )
-					) }
-				</p>
-			) }
 		</Fragment>
 	);
 }
 
 /**
- * The search analytics of the Dashboard: what visitors searched in the AI search window and
- * what they clicked, for the last 7, 30 or 90 days. Read from the API on every visit (the
+ * The search analytics of the Dashboard: what visitors searched in the AI search window and on
+ * the results page, and what they clicked in the window, for the last 7, 30 or 90 days. Read from the API on every visit (the
  * WooCommerce search counts are kept for an hour).
  */
 export default function SearchAnalytics() {
@@ -512,7 +498,7 @@ export default function SearchAnalytics() {
 				{ ! loading && analytics && hasNoSearches( analytics ) && (
 					<p>
 						{ __(
-							'No searches in this period yet. Searches in the AI search window show up here.',
+							'No searches in this period yet. Searches in the AI search window and on your results page show up here.',
 							'appinio-search'
 						) }
 					</p>
