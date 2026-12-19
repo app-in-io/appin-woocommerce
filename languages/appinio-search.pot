@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AppIn Search – AI Semantic & Multilingual Product Search for WooCommerce 1.5.0\n"
+"Project-Id-Version: AppIn Search – AI Semantic & Multilingual Product Search for WooCommerce 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T20:48:15+00:00\n"
+"POT-Creation-Date: 2026-12-19T12:07:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: appinio-search\n"
@@ -34,7 +34,12 @@ msgstr ""
 msgid "appinio"
 msgstr ""
 
-#: inio-search.php:49
+#. Author URI of the plugin
+#: appinio-search.php
+msgid "https://app-in.io"
+msgstr ""
+
+#: inio-search.php:55
 msgid "AppIn Search requires WooCommerce to be installed and active."
 msgstr ""
 
@@ -563,160 +568,152 @@ msgstr ""
 msgid "Save AI provider"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:37
+#: admin/src/components/SearchAnalytics.js:38
 msgid "No comparison: search data is kept for 3 months."
 msgstr ""
 
 #. translators: %d: number of days.
-#: admin/src/components/SearchAnalytics.js:53
+#: admin/src/components/SearchAnalytics.js:54
 #, js-format
 msgid "No searches in the previous %d days to compare with."
 msgstr ""
 
 #. translators: 1: percent, 2: number of days.
-#: admin/src/components/SearchAnalytics.js:66
+#: admin/src/components/SearchAnalytics.js:67
 #, js-format
 msgid "%1$s%% more searches than in the previous %2$d days"
 msgstr ""
 
 #. translators: 1: percent, 2: number of days.
-#: admin/src/components/SearchAnalytics.js:75
+#: admin/src/components/SearchAnalytics.js:76
 #, js-format
 msgid "%1$s%% fewer searches than in the previous %2$d days"
 msgstr ""
 
 #. translators: %d: number of days.
-#: admin/src/components/SearchAnalytics.js:84
+#: admin/src/components/SearchAnalytics.js:85
 #, js-format
 msgid "As many searches as in the previous %d days"
 msgstr ""
 
 #. translators: 1: number of days, 2: percent, e.g. "18.5%".
-#: admin/src/components/SearchAnalytics.js:137
+#: admin/src/components/SearchAnalytics.js:138
 #, js-format
 msgid "Previous %1$d days: %2$s"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:159
-#: admin/src/components/SearchAnalytics.js:264
-#: admin/src/components/SearchAnalytics.js:356
+#: admin/src/components/SearchAnalytics.js:160
+#: admin/src/components/SearchAnalytics.js:266
+#: admin/src/components/SearchAnalytics.js:358
 #: admin/src/components/UsageBars.js:71
 msgid "Searches"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:169
-#: admin/src/components/SearchAnalytics.js:267
+#: admin/src/components/SearchAnalytics.js:170
+#: admin/src/components/SearchAnalytics.js:269
 msgid "Click-through rate"
 msgstr ""
 
-#. translators: 1: searches with a product click, 2: all searches.
-#: admin/src/components/SearchAnalytics.js:175
+#. translators: 1: searches with a product click, 2: searches in the AI search window.
+#: admin/src/components/SearchAnalytics.js:176
 #, js-format
-msgid "%1$s of %2$s searches led to a product click"
+msgid "%1$s of %2$s searches in the AI search window led to a product click"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:194
+#: admin/src/components/SearchAnalytics.js:196
 msgid "Searches with results"
 msgstr ""
 
 #. translators: 1: searches that found products, 2: all searches.
-#: admin/src/components/SearchAnalytics.js:200
+#: admin/src/components/SearchAnalytics.js:202
 #, js-format
 msgid "%1$s of %2$s searches"
 msgstr ""
 
 #. translators: %s: a number of products.
-#: admin/src/components/SearchAnalytics.js:223
+#: admin/src/components/SearchAnalytics.js:225
 #, js-format
 msgid "At least %s"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:245
+#: admin/src/components/SearchAnalytics.js:247
 msgid "Top searches"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:248
+#: admin/src/components/SearchAnalytics.js:250
 msgid "Found by AI search: the products on your results page, or in the search window (up to 6) when nobody opened the results page. Found by WooCommerce search: what the standard search of your store finds today."
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:261
-#: admin/src/components/SearchAnalytics.js:353
+#: admin/src/components/SearchAnalytics.js:263
+#: admin/src/components/SearchAnalytics.js:355
 msgid "Query"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:270
+#: admin/src/components/SearchAnalytics.js:272
 msgid "Found by AI search"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:273
+#: admin/src/components/SearchAnalytics.js:275
 msgid "Found by WooCommerce search"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:319
+#: admin/src/components/SearchAnalytics.js:321
 msgid "A search with no products can still get clicks: the search window then suggests other products."
 msgstr ""
 
 #: admin/src/components/SearchAnalytics.js:405
-msgid "Only searches in the AI search window count. A search the visitor replaced while still typing is not counted."
+msgid "Counts searches in the AI search window and on your results page. Bots are not counted. A search the visitor replaced while still typing is not counted."
 msgstr ""
 
-#. translators: %s: the number of searches on the store's results page.
-#: admin/src/components/SearchAnalytics.js:414
-#, js-format
-msgid "Your results page also served %s search. It is not in the figures below, because clicks there are not tracked."
-msgid_plural "Your results page also served %s searches. They are not in the figures below, because clicks there are not tracked."
-msgstr[0] ""
-msgstr[1] ""
-
-#: admin/src/components/SearchAnalytics.js:454
+#: admin/src/components/SearchAnalytics.js:440
 msgid "Could not load the search analytics."
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:470
+#: admin/src/components/SearchAnalytics.js:456
 msgid "Search analytics"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:474
+#: admin/src/components/SearchAnalytics.js:460
 msgid "Period"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:479
+#: admin/src/components/SearchAnalytics.js:465
 msgid "Last 7 days"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:483
+#: admin/src/components/SearchAnalytics.js:469
 msgid "Last 30 days"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:487
+#: admin/src/components/SearchAnalytics.js:473
 msgid "Last 90 days"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:505
+#: admin/src/components/SearchAnalytics.js:491
 msgid "Loading the search analytics…"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:514
-msgid "No searches in this period yet. Searches in the AI search window show up here."
+#: admin/src/components/SearchAnalytics.js:500
+msgid "No searches in this period yet. Searches in the AI search window and on your results page show up here."
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:526
+#: admin/src/components/SearchAnalytics.js:512
 msgid "Searches with no results"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:530
+#: admin/src/components/SearchAnalytics.js:516
 msgid "The search found no matching products for these queries. Shoppers may have seen suggested products instead."
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:538
+#: admin/src/components/SearchAnalytics.js:524
 msgid "Searches without a click"
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:542
+#: admin/src/components/SearchAnalytics.js:528
 msgid "These searches showed products, but no shopper clicked one."
 msgstr ""
 
-#: admin/src/components/SearchAnalytics.js:548
+#: admin/src/components/SearchAnalytics.js:534
 msgid "Products shown"
 msgstr ""
 

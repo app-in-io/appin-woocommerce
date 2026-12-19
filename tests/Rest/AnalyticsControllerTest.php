@@ -50,7 +50,7 @@ class AnalyticsControllerTest extends TestCase
         $expected['top_queries'][0]['standard_results'] = 0;
         self::assertSame($expected, $response->get_data());
         self::assertSame('GET', $this->calls[0]['method']);
-        self::assertStringEndsWith('/plugin/search-analytics?days=7', $this->calls[0]['url']);
+        self::assertStringEndsWith('/plugin/search-analytics?days=7&sources=all', $this->calls[0]['url']);
         self::assertSame(10, $this->calls[0]['timeout']);
         self::assertCount(1, $this->calls, 'one attempt only');
     }
@@ -62,7 +62,7 @@ class AnalyticsControllerTest extends TestCase
 
         (new AnalyticsController)->show(new \WP_REST_Request($days === null ? [] : ['days' => $days]));
 
-        self::assertStringEndsWith('/plugin/search-analytics?days=30', $this->calls[0]['url']);
+        self::assertStringEndsWith('/plugin/search-analytics?days=30&sources=all', $this->calls[0]['url']);
     }
 
     /**

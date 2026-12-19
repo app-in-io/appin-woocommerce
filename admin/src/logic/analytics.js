@@ -146,18 +146,32 @@ export function formatPeriod( from, to ) {
 }
 
 /**
- * The share of the searches of a query with at least one click on a product: the same rule as
- * the click-through rate of the whole period.
+ * The searches in the AI search window: the base of a click-through rate, because only the
+ * window records clicks. An API before `window_searches` counted the window only, so its
+ * `searches` is the same number.
  *
- * @param {{searches: number, searches_with_click: number}} row
- * @return {?number} Share, or null without searches.
+ * @param {?{searches: number, window_searches: ?number}} counts The answer or a query row.
+ * @return {number} Searches in the window.
+ */
+export function windowSearches( counts ) {
+	return counts?.window_searches ?? counts?.searches ?? 0;
+}
+
+/**
+ * The share of the window searches of a query with at least one click on a product: the same
+ * rule as the click-through rate of the whole period.
+ *
+ * @param {{searches: number, window_searches: ?number, searches_with_click: number}} row
+ * @return {?number} Share, or null without window searches.
  */
 export function clickRate( row ) {
-	if ( ! row?.searches ) {
+	const searches = windowSearches( row );
+
+	if ( ! searches ) {
 		return null;
 	}
 
-	return ( row.searches_with_click ?? 0 ) / row.searches;
+	return ( row.searches_with_click ?? 0 ) / searches;
 }
 
 /**

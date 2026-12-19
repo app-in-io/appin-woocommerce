@@ -21,6 +21,16 @@ final class Client
 
     private const RESULTS_PAGE_SOURCE = 'results_page';
 
+    /**
+     * The visitor's browser name for a results-page search. This plugin searches from the
+     * store's server, so the request's own User-Agent names WordPress, not the visitor.
+     * The API uses it to leave crawler searches out of the Dashboard.
+     */
+    private const VISITOR_USER_AGENT_HEADER = 'X-Visitor-User-Agent';
+
+    /** The most characters of the visitor's user agent the API stores. */
+    private const USER_AGENT_LENGTH = 512;
+
     private const DEFAULT_API_URL = 'https://api.app-in.io/v1';
 
     private string $apiUrl;
@@ -112,7 +122,9 @@ final class Client
      *
      * $countAsSearch marks the search as one of the store's results page
      * (`X-Search-Source: results_page`), so the Dashboard counts it. The caller passes false
-     * for a later page of the same results: paging is not a new search.
+     * for a later page of the same results: paging is not a new search. A counted search
+     * also carries the visitor's user agent (`X-Visitor-User-Agent`), so the API can tell a
+     * crawler's search apart.
      *
      * @return list<int>|null
      */
@@ -129,6 +141,11 @@ final class Client
         }
 
         $headers = $countAsSearch ? [self::SEARCH_SOURCE_HEADER => self::RESULTS_PAGE_SOURCE] : [];
+        $userAgent = $countAsSearch ? $this->visitorUserAgent() : '';
+
+        if ($userAgent !== '') {
+            $headers[self::VISITOR_USER_AGENT_HEADER] = $userAgent;
+        }
 
         $result = $this->request('POST', '/search/products', $body, 20, 1, $headers);
 
@@ -264,13 +281,15 @@ final class Client
 
     /**
      * The store's search analytics for the last `$days` days (7, 30 or 90): searches, clicks
-     * and the top queries. The admin page waits for it, so one attempt and a short timeout.
+     * and the top queries. `sources=all` counts the searches of the AI search window and of the
+     * results page together; the clicks stay of the window, with `window_searches` as their
+     * base. The admin page waits for it, so one attempt and a short timeout.
      *
      * @return array{ok: bool, status: int, body: array<string, mixed>}
      */
     public function pluginSearchAnalytics(int $days): array
     {
-        return $this->request('GET', '/plugin/search-analytics?days=' . $days, [], 10, 1);
+        return $this->request('GET', '/plugin/search-analytics?days=' . $days . '&sources=all', [], 10, 1);
     }
 
     /**
@@ -353,6 +372,19 @@ final class Client
     public static function isRetryable(int $status): bool
     {
         return $status === 0 || $status === 429 || $status >= 500;
+    }
+
+    /**
+     * The user agent of the visitor whose request runs now, sanitized and cut to the length
+     * the API stores; empty when the request has none (WP-CLI, cron).
+     */
+    private function visitorUserAgent(): string
+    {
+        if (! isset($_SERVER['HTTP_USER_AGENT']) || ! \is_string($_SERVER['HTTP_USER_AGENT'])) {
+            return '';
+        }
+
+        return mb_substr(sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])), 0, self::USER_AGENT_LENGTH);
     }
 
     /**

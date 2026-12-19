@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AppIn Search 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/app\n"
-"POT-Creation-Date: 2026-12-14T20:48:15+00:00\n"
+"POT-Creation-Date: 2026-12-19T12:07:26+00:00\n"
 "Last-Translator: AppIn <hello@app-in.io>\n"
 "Language-Team: Nederlands\n"
 "Language: nl_NL\n"
@@ -759,10 +759,12 @@ msgstr "Zoekopdrachten"
 msgid "Click-through rate"
 msgstr "Doorklikratio"
 
-#. translators: 1: searches with a product click, 2: all searches.
+#. translators: 1: searches with a product click, 2: searches in the AI search window.
 #: admin/src/components/SearchAnalytics.js:175
-msgid "%1$s of %2$s searches led to a product click"
-msgstr "%1$s van %2$s zoekopdrachten leidden tot een productklik"
+msgid "%1$s of %2$s searches in the AI search window led to a product click"
+msgstr ""
+"%1$s van %2$s zoekopdrachten in het AI-zoekvenster leidden tot een "
+"productklik"
 
 #: admin/src/components/SearchAnalytics.js:194
 msgid "Searches with results"
@@ -815,26 +817,13 @@ msgstr ""
 
 #: admin/src/components/SearchAnalytics.js:405
 msgid ""
-"Only searches in the AI search window count. A search the visitor replaced "
-"while still typing is not counted."
+"Counts searches in the AI search window and on your results page. Bots are "
+"not counted. A search the visitor replaced while still typing is not "
+"counted."
 msgstr ""
-"Alleen zoekopdrachten in het AI-zoekvenster tellen mee. Een zoekopdracht die "
-"de bezoeker tijdens het typen nog verving, telt niet mee."
-
-#. translators: %s: the number of searches on the store's results page.
-#: admin/src/components/SearchAnalytics.js:414
-msgid ""
-"Your results page also served %s search. It is not in the figures below, "
-"because clicks there are not tracked."
-msgid_plural ""
-"Your results page also served %s searches. They are not in the figures "
-"below, because clicks there are not tracked."
-msgstr[0] ""
-"Op je resultatenpagina was er ook %s zoekopdracht. Die telt niet mee in de "
-"cijfers hieronder, omdat klikken daar niet worden bijgehouden."
-msgstr[1] ""
-"Op je resultatenpagina waren er ook %s zoekopdrachten. Die tellen niet mee "
-"in de cijfers hieronder, omdat klikken daar niet worden bijgehouden."
+"Zoekopdrachten in het AI-zoekvenster en op je resultatenpagina tellen mee. "
+"Bots tellen niet mee. Een zoekopdracht die de bezoeker tijdens het typen "
+"nog verving, telt niet mee."
 
 #: admin/src/components/SearchAnalytics.js:454
 msgid "Could not load the search analytics."
@@ -866,11 +855,11 @@ msgstr "De zoekanalyse wordt geladen…"
 
 #: admin/src/components/SearchAnalytics.js:514
 msgid ""
-"No searches in this period yet. Searches in the AI search window show up "
-"here."
+"No searches in this period yet. Searches in the AI search window and on "
+"your results page show up here."
 msgstr ""
-"Nog geen zoekopdrachten in deze periode. Zoekopdrachten in het AI-"
-"zoekvenster verschijnen hier."
+"Nog geen zoekopdrachten in deze periode. Zoekopdrachten in het "
+"AI-zoekvenster en op je resultatenpagina verschijnen hier."
 
 #: admin/src/components/SearchAnalytics.js:526
 msgid "Searches with no results"

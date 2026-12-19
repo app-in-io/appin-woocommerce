@@ -31,6 +31,7 @@ class SearchResultsTest extends TestCase
         Functions\when('wp_doing_ajax')->justReturn(false);
         Functions\when('wp_doing_cron')->justReturn(false);
         Functions\when('wp_unslash')->alias(static fn ($value) => \is_string($value) ? stripslashes($value) : $value);
+        Functions\when('sanitize_text_field')->alias(static fn ($value) => trim(strip_tags((string) $value)));
         Functions\when('get_option')->alias(static function (string $key, mixed $default = false): mixed {
             return match ($key) {
                 'appinio_results_page' => true,
@@ -43,6 +44,7 @@ class SearchResultsTest extends TestCase
     protected function tearDown(): void
     {
         $_GET = [];
+        unset($_SERVER['HTTP_USER_AGENT']);
         Monkey\tearDown();
         parent::tearDown();
     }
@@ -644,6 +646,63 @@ class SearchResultsTest extends TestCase
         $this->searchResultsWithNative([])->takeover($query);
     }
 
+    public function test_a_new_search_forwards_the_visitor_user_agent(): void
+    {
+        $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
+        $this->expectVisitorUserAgentHeader('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)');
+
+        $this->searchResultsWithNative([])->takeover($this->decodableQuery('boots'));
+    }
+
+    public function test_a_long_visitor_user_agent_is_cut_to_what_the_api_stores(): void
+    {
+        $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 ' . str_repeat('a', 600);
+        $this->expectVisitorUserAgentHeader('Mozilla/5.0 ' . str_repeat('a', 500));
+
+        $this->searchResultsWithNative([])->takeover($this->decodableQuery('boots'));
+    }
+
+    public function test_a_search_without_a_user_agent_sends_no_visitor_header(): void
+    {
+        $this->expectVisitorUserAgentHeader(null);
+
+        $this->searchResultsWithNative([])->takeover($this->decodableQuery('boots'));
+    }
+
+    public function test_the_show_all_link_of_the_search_window_is_not_a_new_search(): void
+    {
+        // The AI search window already counted this search; the link must not count it again.
+        $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (X11; Linux x86_64) Firefox/133.0';
+        Functions\expect('wp_remote_request')
+            ->once()
+            ->with(Mockery::any(), Mockery::on(function (array $args): bool {
+                self::assertArrayNotHasKey('X-Search-Source', $args['headers']);
+                self::assertArrayNotHasKey('X-Visitor-User-Agent', $args['headers']);
+
+                return true;
+            }))
+            ->andReturn('RESP');
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{"results":[{"id":"5"}]}');
+
+        $query = $this->passingQuery('boots', fromWidget: true);
+        $query->allows('set');
+
+        $this->searchResultsWithNative([])->takeover($query);
+    }
+
+    public function test_a_later_page_sends_no_visitor_user_agent(): void
+    {
+        $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 (X11; Linux x86_64) Firefox/133.0';
+        $this->expectVisitorUserAgentHeader(null);
+
+        $query = $this->passingQuery('boots', paged: 2);
+        $query->allows('set');
+
+        $this->searchResultsWithNative([])->takeover($query);
+    }
+
     /**
      * @return array<string, array{0: string}>
      */
@@ -670,6 +729,21 @@ class SearchResultsTest extends TestCase
             ->once()
             ->with(Mockery::any(), Mockery::on(function (array $args) use ($expected): bool {
                 self::assertSame($expected, $args['headers']['X-Search-Source'] ?? null);
+
+                return true;
+            }))
+            ->andReturn('RESP');
+        Functions\when('is_wp_error')->justReturn(false);
+        Functions\when('wp_remote_retrieve_response_code')->justReturn(200);
+        Functions\when('wp_remote_retrieve_body')->justReturn('{"results":[{"id":"5"}]}');
+    }
+
+    private function expectVisitorUserAgentHeader(?string $expected): void
+    {
+        Functions\expect('wp_remote_request')
+            ->once()
+            ->with(Mockery::any(), Mockery::on(function (array $args) use ($expected): bool {
+                self::assertSame($expected, $args['headers']['X-Visitor-User-Agent'] ?? null);
 
                 return true;
             }))
