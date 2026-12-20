@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-20
+
 ### Changed
 
 - **The Dashboard counts every search and leaves bots out.** The analytics now ask the API for
