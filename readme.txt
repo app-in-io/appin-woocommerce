@@ -4,7 +4,7 @@ Tags: woocommerce, semantic search, ai search, product search, multilingual
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -227,6 +227,9 @@ This works on every page where the search widget loads (a Public Key is set).
 
 == Changelog ==
 
+= 1.9.0 =
+* Changed: the Dashboard counts the searches in the AI search window and on your results page together, and leaves search engine robots and other crawlers out. The click-through rate stays a rate of the AI search window searches, because only the window records clicks. A results-page search now sends the visitor's browser name (user agent) to AppIn, so AppIn can recognise crawlers. See "External services", item 8.
+
 = 1.8.0 =
 * New: a connected store tells AppIn when the plugin is activated, deactivated or deleted. When you delete the plugin, AppIn revokes the store's keys, the same as "Disconnect". See "External services", item 9.
 
@@ -311,6 +314,9 @@ This works on every page where the search widget loads (a Public Key is set).
 * HPOS compatibility.
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+The Dashboard counts every search, on the results page too, and leaves bots out.
 
 = 1.8.0 =
 The plugin tells AppIn when it is activated, deactivated or deleted.
