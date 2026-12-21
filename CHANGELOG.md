@@ -6,6 +6,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **`WC tested up to` bumped to WooCommerce 11.4.** Bumped by the weekly compatibility check. No code changes.
+
 ## [1.9.0] - 2026-12-20
 
 ### Changed

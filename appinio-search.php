@@ -14,7 +14,7 @@
  * Requires at least: 6.3
  * Requires PHP:      8.1
  * WC requires at least: 8.0
- * WC tested up to:   10.6
+ * WC tested up to:   11.4
  * Requires Plugins:  woocommerce
  */
 
