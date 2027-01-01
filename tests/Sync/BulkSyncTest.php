@@ -90,7 +90,10 @@ class BulkSyncTest extends TestCase
 
     public function test_start_recovers_from_a_stale_run(): void
     {
-        Functions\when('as_unschedule_all_actions')->justReturn(0);
+        $cancelled = [];
+        Functions\when('as_unschedule_all_actions')->alias(function (string $hook, ?array $args, string $group) use (&$cancelled): void {
+            $cancelled[$hook] = $args;
+        });
         $this->captureOptions();
         $this->options['appinio_bulk_sync_running'] = true;
         $this->options['appinio_bulk_heartbeat'] = time() - 3600; // stale → crashed run
@@ -101,6 +104,8 @@ class BulkSyncTest extends TestCase
             ->with(Mockery::type('int'), 'appinio_bulk_sync_batch', [1], 'appinio-search');
 
         self::assertTrue((new BulkSync)->start(BulkSync::OPERATION_SYNC));
+        // null cancels the batch of any page; [] would leave it, and two runs would go side by side.
+        self::assertSame(['appinio_bulk_sync_batch' => null, 'appinio_bulk_cleanup_batch' => []], $cancelled);
     }
 
     public function test_start_delete_schedules_the_first_delete_batch(): void

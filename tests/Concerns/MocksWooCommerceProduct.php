@@ -52,6 +52,7 @@ trait MocksWooCommerceProduct
             'get_attributes' => [],
             'get_catalog_visibility' => 'visible',
             'get_status' => 'publish',
+            'get_children' => [],
         ], $overrides);
 
         foreach ($values as $method => $return) {
@@ -59,6 +60,7 @@ trait MocksWooCommerceProduct
         }
         $product->allows('get_attribute')->with('brand')->andReturn($brand);
 
+        Functions\when('_prime_post_caches')->justReturn(null);
         Functions\when('get_permalink')->justReturn('https://shop.test/product/test');
         Functions\when('get_woocommerce_currency')->justReturn('EUR');
         Functions\when('wp_strip_all_tags')->returnArg();

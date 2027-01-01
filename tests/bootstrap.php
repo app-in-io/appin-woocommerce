@@ -20,6 +20,14 @@ if (! interface_exists('WC_Product')) {
     interface WC_Product {}
 }
 
+// WooCommerce 9.1+: the mapper asks method_exists(), which does not see a stubbed method.
+if (! interface_exists('WC_Product_With_Gtin')) {
+    interface WC_Product_With_Gtin extends WC_Product
+    {
+        public function get_global_unique_id(string $context = 'view'): string;
+    }
+}
+
 if (! interface_exists('WC_Product_Variable')) {
     interface WC_Product_Variable extends WC_Product {}
 }

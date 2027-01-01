@@ -44,6 +44,7 @@ Hooks are debounced via Action Scheduler (5-second coalesce) to avoid duplicate 
 | Featured image | `image_url` |
 | Stock status | `in_stock` |
 | SKU | `sku` |
+| GTIN, UPC, EAN or ISBN; SKU and GTIN of the variations | `codes` |
 | Categories (deepest) | `category` |
 | Tags | `tags` |
 | Average rating | `rating` |
@@ -57,6 +58,7 @@ Parent product is indexed with:
 - **Price** = minimum variation price
 - **In stock** = true if any variation is in stock
 - **Attributes** = all options from all variations
+- **Codes** = SKU and GTIN of each published variation, so a search by such a code finds the product
 
 Variations are not indexed separately.
 

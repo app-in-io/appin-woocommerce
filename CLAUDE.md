@@ -40,6 +40,7 @@ src/
   Mapper/ProductMapper.php      ← WC_Product → API payload (17+ fields)
   Sync/ProductSync.php          ← Real-time hooks + Action Scheduler debounce (5s)
   Sync/BulkSync.php             ← Background batch sync/delete (20/batch); a sync ends by removing products sent earlier that are no longer published; start() from the REST route
+  Sync/CatalogResync.php        ← One full sync within 24 h after an update that sends new product data (raise VERSION when the mapper does)
   Sync/SyncStatus.php           ← Counts + drift for GET /status
   Account/Connection.php        ← The keys + appinio_onboarding_pending; save()/clear() flush the caches
   Account/AccountCache.php      ← GET /v1/plugin/account, cached 1 h (transient appinio_account); store country
