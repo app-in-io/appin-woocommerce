@@ -6,6 +6,29 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **Search by the code of a variation and by EAN.** The plugin sends the SKU of each published
+  variation and the field "GTIN, UPC, EAN or ISBN" of the product and its variations as `codes`
+  (`ProductMapper::resolveCodes()`), at most 500. Before, only the SKU of the product itself was
+  sent, so a shopper who typed the code of a size or a colour did not find the product
+  (app-in-io/api#571). The GTIN field needs WooCommerce 9.1 or newer.
+- **One automatic full sync after this update** (`Sync/CatalogResync.php`). A store that has
+  auto-sync on and did a full sync before sends all products once, in the background, at a random
+  time within 24 hours. Without it the products would get their codes only when they change. It
+  does not run when auto-sync is off, when the owner deleted all products from the search, or
+  when the owner starts a full sync first. A new store sends its catalog once, as before. A sync
+  that could not send all products is planned again, at most 6 times in a month. A copy of the
+  store on another address, or in a folder of it (staging), does not sync by itself: it holds the
+  key of the live store. The sync waits 2 seconds after each batch, because the results page uses
+  the same key and the same limit per minute, and it does not start with a used-up plan.
+
+### Fixed
+
+- **A new full sync cancels the batches of an old one** (`BulkSync::startBulk()`). It looked for
+  batches without an argument, and every batch has its page number. So a sync that was started
+  while an old one waited for its next try ran next to it and sent every product twice.
+
 ## [1.9.0] - 2026-12-20
 
 ### Changed

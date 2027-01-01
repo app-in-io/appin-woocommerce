@@ -82,6 +82,7 @@ class BulkSync
             $this->startBulk(self::OPERATION_DELETE, 'appinio_bulk_delete_batch');
         } else {
             $this->startBulk(self::OPERATION_SYNC, 'appinio_bulk_sync_batch');
+            CatalogResync::markStarted();
         }
 
         return true;
@@ -108,7 +109,8 @@ class BulkSync
     private function startBulk(string $operation, string $hook): void
     {
         if (\function_exists('as_unschedule_all_actions')) {
-            as_unschedule_all_actions($hook, [], 'appinio-search');
+            // null, not []: a batch has its page as an argument, and [] finds only actions without one.
+            as_unschedule_all_actions($hook, null, 'appinio-search');
             as_unschedule_all_actions('appinio_bulk_cleanup_batch', [], 'appinio-search');
         }
 
@@ -194,6 +196,11 @@ class BulkSync
                 // advance the chain so bulk still completes (finishSync runs, no stuck flag).
                 if ($this->retryPolicy->attempt('appinio_bulk_sync_batch', [$page], $result['status']) === RetryOutcome::Rescheduled) {
                     return;
+                }
+
+                // 422: the data of a product is invalid. Sending the catalog again cannot repair it.
+                if ($result['status'] !== 422) {
+                    CatalogResync::markIncomplete();
                 }
             }
         }
@@ -353,6 +360,7 @@ class BulkSync
         update_option('appinio_bulk_sync_running', false, false);
         delete_option('appinio_bulk_heartbeat');
         update_option('appinio_last_sync', current_time('mysql'), false);
+        CatalogResync::markEnded();
         // Bust the 30s remote-counts cache so the dashboard's next poll re-fetches fresh
         // indexed/pending figures for the work this run just queued (jobs may still be in
         // flight on the backend even though local queuing is done).

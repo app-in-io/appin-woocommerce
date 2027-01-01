@@ -33,6 +33,11 @@ $appinio_search_options = [
     'appinio_bulk_heartbeat',
     'appinio_last_delete_failed',
     'appinio_onboarding_pending',
+    'appinio_catalog_version',
+    'appinio_catalog_sending',
+    'appinio_catalog_resync_at',
+    'appinio_catalog_resync_tries',
+    'appinio_catalog_resync_running',
 ];
 
 $appinio_search_hooks = [
@@ -40,6 +45,7 @@ $appinio_search_hooks = [
     'appinio_delete_product',
     'appinio_bulk_sync_batch',
     'appinio_bulk_delete_batch',
+    'appinio_catalog_resync',
 ];
 
 // Options are stored per-site via update_option and Action Scheduler jobs live in

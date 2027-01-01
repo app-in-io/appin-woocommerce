@@ -588,4 +588,63 @@ class ProductMapperTest extends TestCase
 
         return $child;
     }
+
+    /**
+     * @param  array<int, array{sku?: string, gtin?: string, status?: string}>  $variations  By variation id.
+     * @param  array<string, mixed>  $overrides
+     */
+    private function variableProduct(array $variations, array $overrides = []): \WC_Product
+    {
+        $product = Mockery::mock('WC_Product_Variable, WC_Product_With_Gtin');
+        $this->applyWcProductStubs($product, [
+            'get_global_unique_id' => '',
+            'get_type' => 'variable',
+            'get_variation_prices' => ['price' => []],
+            'get_children' => array_keys($variations),
+            ...$overrides,
+        ]);
+
+        Functions\when('get_post_status')->alias(fn (int $id) => $variations[$id]['status'] ?? 'publish');
+        Functions\when('get_post_meta')->alias(fn (int $id, string $key): string => $variations[$id][
+            ['_sku' => 'sku', '_global_unique_id' => 'gtin'][$key]
+        ] ?? '');
+
+        return $product;
+    }
+
+    public function test_sends_the_codes_of_the_variations_and_every_gtin(): void
+    {
+        Functions\when('get_the_terms')->justReturn(false);
+        $product = $this->variableProduct([
+            11 => ['sku' => 'JY577A', 'gtin' => '4006381333931'],
+            12 => [], // no own codes
+            13 => ['sku' => 'JY577C', 'gtin' => '4006381333931'],
+            14 => ['sku' => 'JY577-OFF', 'status' => 'private'], // the owner disabled it
+        ], ['get_sku' => 'JY577', 'get_global_unique_id' => '4006381333900']);
+
+        $data = (new ProductMapper)->toApiData($product);
+
+        self::assertSame('JY577', $data['sku']);
+        self::assertSame(['4006381333900', 'JY577A', '4006381333931', 'JY577C'], $data['codes']);
+    }
+
+    public function test_a_product_without_more_codes_sends_no_list(): void
+    {
+        Functions\when('get_the_terms')->justReturn(false);
+        // Also WooCommerce before 9.1: the product has no get_global_unique_id().
+        self::assertArrayNotHasKey('codes', (new ProductMapper)->toApiData($this->makeWcProduct()));
+    }
+
+    public function test_sends_at_most_500_codes(): void
+    {
+        Functions\when('get_the_terms')->justReturn(false);
+        $variations = [];
+        foreach (range(1, 501) as $id) {
+            $variations[$id] = ['sku' => "V-{$id}"];
+        }
+
+        $data = (new ProductMapper)->toApiData($this->variableProduct($variations));
+
+        self::assertCount(500, $data['codes']);
+    }
 }

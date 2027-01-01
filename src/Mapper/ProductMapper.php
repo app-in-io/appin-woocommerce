@@ -15,6 +15,9 @@ if (! defined('ABSPATH')) {
 
 final class ProductMapper
 {
+    /** The API keeps this many codes of a product. */
+    private const MAX_CODES = 500;
+
     public function __construct(
         private LanguageResolver $lang = new LanguageResolver,
     ) {}
@@ -41,6 +44,7 @@ final class ProductMapper
             'on_sale' => $product->is_on_sale(),
             'product_type' => $product->get_type(),
             'sku' => $product->get_sku() ?: null,
+            'codes' => $this->resolveCodes($product),
             'rating' => (float) $product->get_average_rating(),
             'reviews_count' => (int) $product->get_review_count(),
             'category' => $this->resolveCategory($product),
@@ -180,6 +184,49 @@ final class ProductMapper
         }
 
         return $prices;
+    }
+
+    /**
+     * Every other code a shopper can search by: the GTIN, UPC, EAN or ISBN of the product, and
+     * the SKU and GTIN of its published variations.
+     *
+     * @return list<string>
+     */
+    private function resolveCodes(WC_Product $product): array
+    {
+        $codes = [$this->gtin($product)];
+
+        if ($product instanceof WC_Product_Variable) {
+            $variationIds = $product->get_children();
+            // Two queries for all of them. A product object for each is too heavy for hundreds.
+            _prime_post_caches($variationIds, false, true);
+
+            foreach ($variationIds as $variationId) {
+                if (\count($codes) >= self::MAX_CODES * 2) {
+                    break;
+                }
+                if (get_post_status($variationId) === 'publish') {
+                    array_push(
+                        $codes,
+                        (string) get_post_meta($variationId, '_sku', true),
+                        (string) get_post_meta($variationId, '_global_unique_id', true),
+                    );
+                }
+            }
+        }
+
+        $codes = array_diff(array_unique($codes), ['', (string) $product->get_sku()]);
+
+        return \array_slice(array_values($codes), 0, self::MAX_CODES);
+    }
+
+    /**
+     * The field "GTIN, UPC, EAN or ISBN" exists since WooCommerce 9.1.
+     */
+    private function gtin(WC_Product $product): string
+    {
+        // @phpstan-ignore function.alreadyNarrowedType (the stubs are of a newer WooCommerce; the plugin supports 8.0)
+        return method_exists($product, 'get_global_unique_id') ? (string) $product->get_global_unique_id() : '';
     }
 
     private function resolveImageUrl(WC_Product $product): ?string

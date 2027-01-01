@@ -15,6 +15,7 @@ use Appinio\Frontend\SearchResults;
 use Appinio\Frontend\SearchWidget;
 use Appinio\Rest\Routes;
 use Appinio\Sync\BulkSync;
+use Appinio\Sync\CatalogResync;
 use Appinio\Sync\ProductSync;
 
 if (! defined('ABSPATH')) {
@@ -64,6 +65,7 @@ final class Plugin
 
         (new ProductSync)->register();
         (new BulkSync)->register();
+        (new CatalogResync)->register();
         (new SearchResults)->register();
         (new QuotaNotice)->register();
     }
